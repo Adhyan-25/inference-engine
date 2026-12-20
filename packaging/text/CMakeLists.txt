@@ -41,3 +41,12 @@ install(TARGETS engine-diagnostic RUNTIME DESTINATION bin)
 enable_testing()
 add_test(NAME miniature COMMAND text-consumer)
 set_tests_properties(miniature PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+
+option(ENGINE_REAL_TEXT "Run the local pinned Qwen prompt checks" OFF)
+if(ENGINE_REAL_TEXT)
+  find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+  add_executable(prompt-check "${root}/tests/text/prompt.cpp")
+  target_link_libraries(prompt-check PRIVATE text-codec)
+  add_test(NAME qwen-text COMMAND Python3::Interpreter -B
+    "${root}/tests/text/check.py" $<TARGET_FILE:prompt-check>)
+endif()

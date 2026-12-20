@@ -3,7 +3,8 @@
 param(
     [string]$ToolRoot = (Join-Path $env:LOCALAPPDATA 'inference-engine\toolchains'),
     [string]$Install = 'build/text-dist',
-    [switch]$Provision
+    [switch]$Provision,
+    [switch]$RealText
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -78,7 +79,7 @@ $inventory = foreach ($package in $meta.packages | Sort-Object name,version) {
     "$($package.name)`t$($package.version)`t$($package.license)`t$enabled"
 }
 
-cmake -S packaging/text -B build/tokenizer -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres
+cmake -S packaging/text -B build/tokenizer -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres "-DENGINE_REAL_TEXT=$($RealText.IsPresent)"
 if ($LASTEXITCODE) { throw 'Text configuration failed' }
 cmake --build build/tokenizer --parallel 3
 if ($LASTEXITCODE) { throw 'Text build failed' }
