@@ -13,6 +13,14 @@ int main() {
     auto v = fixture::golden("b0.v_store",6);
     auto y = cpu::causal(q,k,v,8);
     fixture::match(y, fixture::golden("b0.attention",6));
+    Matrix suffix(2,q.cols());
+    for (unsigned row = 0; row < 2; ++row)
+        std::ranges::copy(q.row(4+row),suffix.row(row).begin());
+    const auto tail = cpu::causal(suffix,k,v,8,4);
+    CHECK(std::ranges::equal(y.data().last(2*q.cols()),tail.data()));
+    rejects<std::invalid_argument>([&]{ cpu::causal(suffix,k,v,8,3); });
+    rejects<std::invalid_argument>([&]{ cpu::causal(suffix,k,v,8,SIZE_MAX); });
+    std::puts("PASS absolute suffix [4,6), mismatched lengths and invalid past");
     std::ranges::fill(k.row(5), 0.f);
     std::ranges::fill(v.row(5), 1e4f);
     auto changed = cpu::causal(q,k,v,8);

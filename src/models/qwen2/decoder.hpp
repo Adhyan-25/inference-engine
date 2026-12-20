@@ -82,7 +82,8 @@ class BasicDecoder {
     }
 
     template<class Backend, class Trace, class Rotation>
-    Matrix block(Backend& ops, const Matrix& x, std::size_t layer, Trace& trace, Rotation& rot) const {
+    Matrix block(Backend& ops, const Matrix& x, std::size_t layer, std::size_t past,
+                 Trace& trace, Rotation& rot) const {
         const auto& b = model_.blocks[layer];
         auto record = [&](std::string_view name, Matrix value) {
             trace(layer, name, std::as_const(value));
@@ -92,8 +93,8 @@ class BasicDecoder {
         auto q = record("q", ops.project(h,b.q,b.q_bias.data()));
         auto k = record("k", ops.project(h,b.k,b.k_bias.data()));
         auto v = record("v", ops.project(h,b.v,b.v_bias.data()));
-        auto qr = record("q_rot", rot(q,model_.head_width,0));
-        auto kr = record("k_rot", rot(k,model_.head_width,0));
+        auto qr = record("q_rot", rot(q,model_.head_width,past));
+        auto kr = record("k_rot", rot(k,model_.head_width,past));
         auto keys = record("k_store", stored(kr));
         auto values = record("v_store", stored(v));
         auto context = record("attention", ops.attention(qr,keys,values,model_.head_width));
@@ -119,10 +120,26 @@ public:
     template<class Backend, class Trace = NoTrace, class Rotation = decltype(&rotate)>
     Matrix forward(std::span<const std::uint32_t> ids, Backend& ops,
                    Trace&& trace = {}, Rotation rot = &rotate) const {
+        auto scores = step(ids,ops,0,true,trace,std::move(rot));
+        return std::move(scores.value());
+    }
+
+    // Cache-aware callers supply a backend that exposes the committed prefix
+    // to attention. Intermediate prefill has no final norm or vocabulary head.
+    template<class Backend, class Trace = NoTrace, class Rotation = decltype(&rotate)>
+    std::optional<Matrix> step(std::span<const std::uint32_t> ids, Backend& ops,
+                               std::size_t past, bool predict,
+                               Trace&& trace = {}, Rotation rot = &rotate) const {
+        if constexpr (requires { ops.prefix_length(); }) {
+            if (ops.prefix_length() != past)
+                throw std::invalid_argument("decoder position differs from backend prefix");
+        } else if (past) {
+            throw std::invalid_argument("a nonzero position requires cached attention");
+        }
         numeric::ScopedFp32 guard;
         std::optional<Matrix> state;
         std::size_t layer = 0;
-        execution_.run({generation_,ids}, [&](const plan::Segment& segment, plan::Step step) {
+        execution_.run({generation_,ids,past}, [&](const plan::Segment& segment, plan::Step step) {
             for (auto& op : segment.ops) {
                 switch (op.op) {
                 case plan::Op::embedding:
@@ -130,13 +147,15 @@ public:
                     trace(layer, "embedding", std::as_const(*state));
                     break;
                 case plan::Op::block:
-                    state = block(ops, *state, layer++, trace, rot);
+                    state = block(ops, *state, layer++, step.past, trace, rot);
                     break;
                 case plan::Op::final_norm:
+                    if (!predict) { state.reset(); break; }
                     state = ops.norm(*state,model_.final_norm);
                     trace(layer, "final_norm", std::as_const(*state));
                     break;
                 case plan::Op::head:
+                    if (!predict) break;
                     state = ops.head(*state,model_.head(),
                                      std::array{checked::narrow<std::uint32_t>(step.ids.size()-1)});
                     for (float score : state->data())
@@ -146,7 +165,7 @@ public:
                 }
             }
         });
-        return std::move(*state);
+        return state;
     }
 };
 

@@ -5,6 +5,11 @@
 namespace inference::cpu {
 
 struct Half : Scalar {
+    Matrix attention_suffix(const Matrix& q, const Matrix& k, const Matrix& v,
+                            std::size_t width, std::size_t past) const {
+        return causal(q,k,v,width,past);
+    }
+
     template<class Table>
     Matrix embed(const Table& table, std::span<const std::uint32_t> ids) const {
         Matrix out(ids.size(),table.cols());

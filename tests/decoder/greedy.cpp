@@ -15,6 +15,13 @@ int main() {
     const auto golden = fixture::golden("logits",6);
     for (unsigned i=0; i<64; ++i) fixture::close(actual.data()[i], golden.row(5)[i]);
     rejects<std::invalid_argument>([&]{ decoder.forward({},backend); });
+    rejects<std::invalid_argument>([&]{ decoder.step(fixture::prefix,backend,1,true); });
+    struct WrongPrefix : cpu::Scalar {
+        std::size_t prefix_length() const { return 2; }
+    } mismatched;
+    rejects<std::invalid_argument>([&]{ decoder.step(fixture::prefix,mismatched,1,true); });
+    CHECK(!decoder.step(fixture::prefix,backend,0,false));
+    std::puts("PASS reject uncached offset, prefix mismatch and suppress intermediate scores");
     rejects<std::out_of_range>([&]{ decoder.forward(std::array{64u},backend); });
     model.blocks[0].v = tensor::Matrix(16,16);
     rejects<std::invalid_argument>([&]{ qwen2::Decoder bad(model,6); });
