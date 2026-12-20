@@ -1,0 +1,65 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "026",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "026-win11-x64-text-03",
+  "prerequisite_results": [
+    "025-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "CPU-only pool admitted the exact 993377792-byte test including a 5312128-byte incremental reservation. Waiting input IDs remain charged. Two exact concurrent allocations fit, while isolated cap, process-headroom and ID limits prevented overcommit. The 1 GiB fixture had +256 and -12032 bytes of slack at 1511 and 1512 positions. Independent review cleared the revised baseline.",
+  "identity": {
+    "revision": "1a6ddc1219310fa25423f1d004c4256b1d68d9ab",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/runtime/planning/request.hpp sha256:de52f6302d9c00d7b8a463351d9f3fe269d7c52311563ae41ef27ad3dd871ef5",
+      "tests/memory/request.cpp sha256:6564a011b8a82c79d2296b743027826394a7e4ce6d570798bb196f937f7bb79f",
+      "docs/superpowers/plans/engine-v3/tasks/026.json sha256:48f6369bcebe2d0a5d4ab13f38177ae44e355ab7f9495918cfe0937aa8c3e4f2"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Admit the complete request",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "An exact fit passes planning. One byte less fails for a fixed chunk. Failed physical allocation rolls back every reservation. Never silently truncate or reduce output length.",
+      "expected": "Apply the two budgets in the memory contract. Include aligned KV, simultaneous scratch, input IDs, output queue and device staging where needed. Reserve prompt plus maximum output. Try smaller scratch chunks down to one token only if explicitly reported.",
+      "actual": "CPU-only pool admitted the exact 993377792-byte test including a 5312128-byte incremental reservation. Waiting input IDs remain charged. Two exact concurrent allocations fit, while isolated cap, process-headroom and ID limits prevented overcommit. The 1 GiB fixture had +256 and -12032 bytes of slack at 1511 and 1512 positions. Independent review cleared the revised baseline.",
+      "units": "pass/fail",
+      "negative_control": "One byte below the cap or incremental headroom failed. Forced allocation failure after cache and queue construction released all credits. A fixed 32-token choice could not silently shrink. An explicitly allowed fallback reported 1 and preserved 17+3 positions.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "90612ced0c4337a5dc33eb811a0b1f085ca9c86adc308297c781e1a299528661"
+  },
+  "reproduction": "Run tools/build/text.ps1 with the pinned tools. Configure cmake -S tests/runtime -B build/runtime -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release -DENGINE_ADMISSION=ON, then cmake --build build/runtime and ctest --test-dir build/runtime -V -R request-memory",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "027"
+}

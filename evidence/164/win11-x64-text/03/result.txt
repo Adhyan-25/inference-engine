@@ -1,0 +1,9 @@
+Start 2: client-events
+
+2: Test command: "<repo>/build/runtime/client-events.exe"
+2: Working Directory: <repo>/build/runtime
+2: Test timeout computed to be: 10000000
+2: invisible_gap ttft=90ms tpot=14.285714285714ms max_gap=300ms gap_pass=false ids=64 dropped_diagnostics=2
+2: disjoint_misses offered=10000 individual=9940/9940/9940 joint=9820 fraction=0.982 gate_pass=false drain=721ms
+2: PASS synthetic client timing, empty/single, deadlines, lags and required event loss
+2/4 Test #2: client-events ....................   Passed    0.19 sec

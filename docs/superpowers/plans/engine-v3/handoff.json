@@ -5,7 +5,7 @@
   "default_route": "routes/cpu-candidate.json",
   "profile": "win11-x64-text",
   "first_packaging_target": "Windows 11 x64",
-  "next": "tasks/026.json",
+  "next": "tasks/027.json",
   "completed_tasks": [
     "001",
     "002",
@@ -35,7 +35,9 @@
     "161",
     "024",
     "025",
-    "030"
+    "026",
+    "030",
+    "164"
   ],
   "completed_evidence": [
     "001-win11-x64-tiny-02",
@@ -66,7 +68,9 @@
     "161-win11-x64-tiny-03",
     "024-win11-x64-text-03",
     "025-win11-x64-text-03",
-    "030-win11-x64-text-03"
+    "026-win11-x64-text-03",
+    "030-win11-x64-text-03",
+    "164-win11-x64-text-03"
   ],
   "evidence_path": "evidence/<task>/<profile>/<run>/record.json",
   "qualified_profiles": [],
@@ -75,7 +79,7 @@
   "team_guide": "AGENT-GUIDE.md",
   "maximum_subagents": 6,
   "pending_reviews": [],
-  "next_action": "Admit the full prompt and output reservation against configured and incremental limits before allocating the cache. Output queue checks passed independently.",
+  "next_action": "Allocate an epoch-bound contiguous FP16 KV buffer after admission. Verify the exact write interval and cache reuse.",
   "completed_routes": [
     "tiny",
     "text",

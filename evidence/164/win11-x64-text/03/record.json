@@ -1,0 +1,67 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "164",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "164-win11-x64-text-03",
+  "prerequisite_results": [
+    "005-win11-x64-tiny-02",
+    "012-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Synthetic client events yielded TTFT 90 ms, TPOT 14.285714 ms and maximum gap 300 ms. Independent constraints each admitted 9940/10000, while joint success was 9820/10000. Both counterexample gates rejected as expected. Two dropped diagnostics preserved 64 IDs and text. Independent review cleared the synthetic calculations only.",
+  "identity": {
+    "revision": "1a6ddc1219310fa25423f1d004c4256b1d68d9ab",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "benchmarks/events/client.hpp sha256:5314779973464068f5901ea4ef69a9b593c9887ee28135894be9f156e46c3a8e",
+      "benchmarks/events/README.md sha256:9d1d9f3b9fea435f5ac7183380e641d1783076b7bff943e909e9706310b5fd97",
+      "tests/timing/events.cpp sha256:94d4cef0de241dd4524c13826d774808ebaf460db1241ead47993cd6eb8539ed",
+      "docs/superpowers/plans/engine-v3/tasks/164.json sha256:32d07173bf30261af49588be3acb716e33d5dc5037105f4300bb3f6e831b6ced"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Establish event accounting before tuning",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "The four-burst and disjoint-miss fixtures reproduce expected values. A dropped required client event invalidates the measurement. Disabling tracing leaves IDs unchanged.",
+      "expected": "Freeze event identities and one monotonic client timeline. Implement a test sink and synthetic arrivals before the CLI benchmark. Allow a bounded lossy diagnostics ring with a dropped-record counter separate from token output.",
+      "actual": "Synthetic client events yielded TTFT 90 ms, TPOT 14.285714 ms and maximum gap 300 ms. Independent constraints each admitted 9940/10000, while joint success was 9820/10000. Both counterexample gates rejected as expected. Two dropped diagnostics preserved 64 IDs and text. Independent review cleared the synthetic calculations only.",
+      "units": "pass/fail",
+      "negative_control": "Required-event loss, gaps, incomplete timelines, duplicates and submission lag invalidated measurements. No live timing claim.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "3b0ae10a9965397d09cc24bc376f45bceadc406b566f91e508470f636dcde278"
+  },
+  "reproduction": "Run tools/build/text.ps1 with the pinned tools. Configure cmake -S tests/runtime -B build/runtime -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release -DENGINE_ADMISSION=ON, then cmake --build build/runtime and ctest --test-dir build/runtime -V -R client-events",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "033"
+}
