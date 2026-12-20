@@ -16,6 +16,16 @@ runtime_check(client-events timing/events.cpp)
 runtime_check(request-memory memory/request.cpp)
 runtime_check(contiguous-cache cache/contiguous.cpp)
 
+option(ENGINE_REAL_CACHE "Check chunked CPU prefill on the pinned Qwen checkpoint" OFF)
+if(ENGINE_REAL_CACHE)
+  find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+  add_executable(prefill "${root}/tests/cache/prefill.cpp" "${root}/src/store/safetensors/source.cpp")
+  target_include_directories(prefill PRIVATE "${root}/src" "${root}/include")
+  target_link_libraries(prefill PRIVATE engine_portable bcrypt)
+  add_test(NAME prefill COMMAND Python3::Interpreter -I -B
+    "${root}/tests/cache/prefixes.py" $<TARGET_FILE:prefill>)
+endif()
+
 option(ENGINE_ADMISSION "Include real tokenizer admission checks on Windows" OFF)
 if(ENGINE_ADMISSION)
   find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)

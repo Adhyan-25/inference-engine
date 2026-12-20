@@ -16,6 +16,11 @@ a source API consumer and the CPU diagnostic under `build/text-dist`.
 For the real Qwen text cases, see the [setup and checks](docs/verification/text.md).
 Downloaded weights stay outside Git.
 
+The [runtime checks](docs/verification/runtime.md) cover admission, memory
+reservations, contiguous FP16 KV, chunked prefill, UTF-8 output and synthetic
+client timing. The real checkpoint tests run separately from the small
+diagnostic and require the pinned local assets.
+
 ## Build the CPU diagnostic
 
 Use CMake 3.25+, Ninja and an x64 C++20 compiler on PATH. The current scalar
