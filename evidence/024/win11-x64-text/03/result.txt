@@ -1,0 +1,50 @@
+Start 1: real-forward
+
+1: Test command: <python>/python.exe "-I" "-B" "<repo>/tests/decoder/real/check.py" "<repo>/build/real/real-forward.exe"
+1: Working Directory: <repo>/tests/decoder/real/../../..
+1: Test timeout computed to be: 10000000
+1: PASS moved views retain the allocation after source and owner destruction
+1: CPU weight_bytes=988065536 peak_with_reserves=1067862332 cap=1073741824 scratch_reserve=73400320
+1: uncached_plan_scratch=68392256
+1: CPU fault=bias prefix=1 first=b0.q[0,0] shape=1x896 worst_abs=78.99999923
+1: CPU fault=rotation prefix=2 first=b0.q_rot[1,0] shape=2x896 worst_abs=7.665941954
+1: CPU fault=future prefix=2 first=b0.attention[0,0] shape=2x896 worst_abs=0.09240100067
+1: CPU fault=group prefix=1 first=b0.attention[0,64] shape=1x896 worst_abs=0.1305236816
+1: anchor=raw prefix=1 ids=9707
+1: intermediate worst=embedding[0,0] abs=0
+1: intermediate worst=b12.residual[0,53] abs=7.629394531e-06
+1: intermediate worst=final_norm[0,190] abs=0.0002517700195
+1: raw=151936 worst=27064 max_abs=7.009506226e-05 relative_l2=3.859999584e-06 cosine=0.999999999993
+1: expected=271 second=198 margin=1.240056038 chosen=271 decisive match
+1: PASS 24 layers, 53 checkpoints and deterministic repeat
+1: anchor=uneven prefix=9 ids=785 3974 13876 38835 34208 916 279 15678 5562
+1: intermediate worst=b0.gated[6,2290] abs=1.907348633e-06
+1: intermediate worst=b12.attn_norm[6,844] abs=0.006553649902
+1: intermediate worst=final_norm[7,674] abs=0.03868865967
+1: raw=151936 worst=47283 max_abs=0.009028911591 relative_l2=0.0006213690266 cosine=0.999999816454
+1: expected=13 second=11 margin=0.01336860657 chosen=13 near-tie match
+1: PASS 24 layers, 53 checkpoints and deterministic repeat
+1: anchor=uneven prefix=17 ids=785 3974 13876 38835 34208 916 279 15678 5562 13 1084 1221 10613 1119 279 13638 13
+1: intermediate worst=b0.ffn_norm[13,842] abs=1.907348633e-06
+1: intermediate worst=b12.attn_norm[6,844] abs=0.006553649902
+1: intermediate worst=final_norm[13,674] abs=0.04437255859
+1: raw=151936 worst=99930 max_abs=0.005281060934 relative_l2=0.0004225425238 cosine=0.999999917948
+1: expected=3555 second=576 margin=0.4965438843 chosen=3555 decisive match
+1: PASS 24 layers, 53 checkpoints and deterministic repeat
+1: anchor=chat prefix=30 ids=151644 8948 198 2610 525 1207 16948 11 3465 553 54364 14817 13 1446 525 264 10950 17847 13 151645 198 151644 872 198 9707 151645 198 151644 77091 198
+1: intermediate worst=b0.ffn_norm[19,674] abs=3.814697266e-06
+1: intermediate worst=b12.attn_norm[25,580] abs=0.008114814758
+1: intermediate worst=final_norm[21,439] abs=0.1175122261
+1: raw=151936 worst=36407 max_abs=0.008455753326 relative_l2=0.0004986352136 cosine=0.99999987795
+1: expected=9707 second=108386 margin=5.535951614 chosen=9707 decisive match
+1: PASS 24 layers, 53 checkpoints and deterministic repeat
+1: PASS independent top two and margin checks
+1: PASS reverified 163 stored-precision arrays
+1/1 Test #1: real-forward .....................   Passed   76.17 sec
+
+The following tests passed:
+	real-forward
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  76.20 sec

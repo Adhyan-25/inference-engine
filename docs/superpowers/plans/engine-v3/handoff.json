@@ -2,10 +2,10 @@
   "plan": "engine-v3",
   "mode": "implementation",
   "implementation": "in_progress",
-  "default_route": "routes/checkpoint.json",
+  "default_route": "routes/cpu-candidate.json",
   "profile": "win11-x64-text",
   "first_packaging_target": "Windows 11 x64",
-  "next": "tasks/024.json",
+  "next": "tasks/025.json",
   "completed_tasks": [
     "001",
     "002",
@@ -32,7 +32,8 @@
     "022",
     "163",
     "023",
-    "161"
+    "161",
+    "024"
   ],
   "completed_evidence": [
     "001-win11-x64-tiny-02",
@@ -60,19 +61,21 @@
     "022-win11-x64-tiny-02",
     "163-win11-x64-tiny-02",
     "023-win11-x64-tiny-03",
-    "161-win11-x64-tiny-03"
+    "161-win11-x64-tiny-03",
+    "024-win11-x64-text-03"
   ],
   "evidence_path": "evidence/<task>/<profile>/<run>/record.json",
   "qualified_profiles": [],
   "missing_evidence": "No native ARM64 or GPU qualification. Task 007 uses a simulated provider. CUDA compiler and SM75 launch remain open. No session, benchmark or release qualification yet.",
-  "scope": "Phase I Windows x64 native development. Tiny and text routes passed. Installed public headers and miniature tokenizer also ran in an offline Windows Server Core container.",
+  "scope": "Phase I Windows x64 development. Tiny, text and checkpoint routes passed. Real 24-layer uncached CPU predictions checked against four stored-precision rows. Working toward the CPU candidate.",
   "team_guide": "AGENT-GUIDE.md",
   "maximum_subagents": 6,
   "pending_reviews": [],
-  "next_action": "Run the uncached 24-layer decoder against the stored-precision anchors. Record raw logits, masks and four first-divergence controls.",
+  "next_action": "Bound admission before tokenization. Count actual rendered IDs, then reserve memory for the complete request.",
   "completed_routes": [
     "tiny",
-    "text"
+    "text",
+    "checkpoint"
   ],
   "evidence_profiles": [
     "win11-x64-tiny",
