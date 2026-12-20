@@ -15,6 +15,8 @@ jobs:
         run: |
           ./tools/build/text.ps1 -Provision
           Get-Content build/text-dist/rust-licenses.tsv
+          python tests/build/inspect_package.py build/text-dist
+          if ($LASTEXITCODE) { throw 'Package inspection failed' }
       - name: Move only the installed files to an offline Windows container
         shell: pwsh
         run: ./tests/build/offline.ps1

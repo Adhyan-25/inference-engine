@@ -18,12 +18,10 @@ endif()
 set(adapter "${root}/adapters/tokenizer")
 find_program(CARGO cargo REQUIRED)
 set(archive "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/libinference_tokenizer.a")
-add_custom_command(OUTPUT "${archive}"
+add_custom_target(rust-codec
   COMMAND "${CARGO}" build --release --frozen --target-dir "${CMAKE_CURRENT_BINARY_DIR}/cargo"
-  DEPENDS "${adapter}/Cargo.toml" "${adapter}/Cargo.lock"
-          "${adapter}/rust-toolchain.toml" "${adapter}/src/lib.rs"
+  BYPRODUCTS "${archive}"
   WORKING_DIRECTORY "${adapter}" VERBATIM)
-add_custom_target(rust-codec DEPENDS "${archive}")
 add_library(text-codec INTERFACE)
 add_dependencies(text-codec rust-codec)
 target_include_directories(text-codec INTERFACE "${adapter}" "${root}/src")
@@ -34,6 +32,12 @@ add_executable(text-consumer "${root}/tests/build/text_consumer.cpp")
 target_link_libraries(text-consumer PRIVATE text-codec)
 install(TARGETS text-consumer RUNTIME DESTINATION bin)
 install(FILES mini.json DESTINATION bin)
+install(FILES "${root}/include/inference/session.hpp" DESTINATION include/inference)
+add_executable(engine-diagnostic "${root}/apps/diagnostic/main.cpp")
+target_include_directories(engine-diagnostic PRIVATE "${root}/src")
+target_compile_options(engine-diagnostic PRIVATE "-ffile-prefix-map=${root}=.")
+target_link_libraries(engine-diagnostic PRIVATE engine_portable)
+install(TARGETS engine-diagnostic RUNTIME DESTINATION bin)
 enable_testing()
 add_test(NAME miniature COMMAND text-consumer)
 set_tests_properties(miniature PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

@@ -52,7 +52,10 @@ if ($Provision) {
 $env:RUSTUP_AUTO_INSTALL = '0'
 $env:CARGO_NET_OFFLINE = 'true'
 $env:Path = "$(rustc --print sysroot)\lib\rustlib\$($rust.host)\bin\self-contained;$env:Path"
-$env:RUSTFLAGS = '-C link-self-contained=yes -C dlltool=llvm-dlltool.exe -C target-cpu=x86-64'
+$env:CARGO_ENCODED_RUSTFLAGS = @(
+    '-C', 'link-self-contained=yes', '-C', 'dlltool=llvm-dlltool.exe', '-C', 'target-cpu=x86-64',
+    "--remap-path-prefix=$env:CARGO_HOME=/cargo", "--remap-path-prefix=$root=/source"
+) -join [char]31
 $env:CC_x86_64_pc_windows_gnu = "$llvm\bin\clang.exe"
 $env:CXX_x86_64_pc_windows_gnu = "$llvm\bin\clang++.exe"
 $info = rustc -vV
@@ -85,6 +88,13 @@ ctest --test-dir build/tokenizer --output-on-failure
 if ($LASTEXITCODE) { throw 'Text tests failed' }
 cmake --install build/tokenizer --prefix $Install
 if ($LASTEXITCODE) { throw 'Text install failed' }
+$prefix = (Resolve-Path -LiteralPath $Install).Path
+cmake -S tests/build/api -B build/api-check -G Ninja --fresh "-DENGINE_PREFIX=$prefix" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres
+if ($LASTEXITCODE) { throw 'API configuration failed' }
+cmake --build build/api-check
+if ($LASTEXITCODE) { throw 'API consumer build failed' }
+cmake --install build/api-check --prefix $prefix
+if ($LASTEXITCODE) { throw 'API consumer install failed' }
 $inventory | Set-Content -Encoding utf8 "$Install/rust-licenses.tsv"
 $imports = llvm-readobj --coff-imports "$Install/bin/text-consumer.exe" | Select-String '^(Format:|Arch:|  Name:)'
 if ($LASTEXITCODE -or !($imports -match 'Arch: x86_64')) { throw 'Invalid text binary' }
@@ -92,6 +102,10 @@ $imports.Line | Set-Content -Encoding utf8 "$Install/imports.txt"
 $imports.Line
 Push-Location "$Install/bin"
 try {
+    ./api-consumer.exe
+    if ($LASTEXITCODE) { throw 'Installed API consumer failed' }
+    ./engine-diagnostic.exe
+    if ($LASTEXITCODE) { throw 'Installed CPU diagnostic failed' }
     ./text-consumer.exe
     if ($LASTEXITCODE) { throw 'Installed text consumer failed' }
     Get-FileHash text-consumer.exe,mini.json | Format-Table Hash,Path -AutoSize

@@ -1,0 +1,71 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "010",
+  "route": "checkpoint",
+  "profile": "win11-x64-text",
+  "run_id": "010-win11-x64-text-03",
+  "prerequisite_results": [
+    "009-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "290 BF16 tensors, 494032768 values in 1173 tiles. The output head and embedding share storage. The retained Windows handle survived path replacement. Independent review cleared.",
+  "identity": {
+    "revision": "b2aa2daca3a05b95c1f532062671b4908442bbc0",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "Windows CNG, Clang 20.1.7, LLVM-MinGW 20250613, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": {
+      "tile": 1048576,
+      "header": 1048576
+    }
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/store/safetensors/directory.hpp sha256:92fee9648bd01024a8702232ed7c94dc9a31ef56427b1a94f803e08ea686cb39",
+      "src/store/safetensors/source.cpp sha256:4e045eaa8606e6501950c65836a8244a0d1a7e64d30238c33921d86a1345f327",
+      "src/store/safetensors/source.hpp sha256:8df3c72ae5e101563a0e8c67d67beecdb002b3d353a78c62ee4af7199cb7a380",
+      "tests/model/CMakeLists.txt sha256:e308f95c792b5e17415a96455a0a8f2900415ab749d8cb585350b2540593076f",
+      "tests/model/source.cpp sha256:67558baff3cbfbefbc55ef58d5eb8f1d271bd8c497ad69fa0387dffcf7de0330",
+      "docs/superpowers/plans/engine-v3/tasks/010.json sha256:f95eb366be6f26526b5b4ca14a661c3e95819f1670ba1e186ef98f155cd8b3aa"
+    ],
+    "tokenizer": null,
+    "layout_precision": "BF16 little-endian",
+    "workload": "Validate and retain the tensor source",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "The directory totals 494,032,768 values. Truncation, overflow, duplicate output weights and file replacement or in-place mutation cannot introduce unchecked weights.",
+      "expected": "Use checked spans from 03. Cap the header at 1 MiB. Interpret offsets relative to payload start. Reject duplicate keys, holes, overlap, extra bytes, wrong shape, dtype or role. Require 290 BF16 tensors and one tied matrix. Keep the verified handle open through conversion and recheck payload identity before use.",
+      "actual": "290 BF16 tensors, 494032768 values in 1173 tiles. The output head and embedding share storage. The retained Windows handle survived path replacement. Independent review cleared.",
+      "units": "pass/fail",
+      "negative_control": "Corrupt extents, duplicate and unexpected keys, integer overflow, in-place first and second tile changes, truncation and oversized headers were rejected before affected data reached the visitor.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "9d1a328889f0328b17e057b2cc30aab0087f23a82f09dccdd9df7af81f4030da"
+  },
+  "reproduction": "From the root with the pinned 0.5B snapshot and locked tools on PATH, cmake -S tests/model -B build/model -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release && cmake --build build/model --parallel 2 && ctest --test-dir build/model -V",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed or dataset split.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "162"
+}

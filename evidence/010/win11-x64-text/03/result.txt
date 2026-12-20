@@ -1,0 +1,37 @@
+-- The CXX compiler identification is Clang 20.1.7
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: <tools>/llvm-mingw-20250613-ucrt-x86_64/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/model
+[1/4] Building CXX object CMakeFiles/checkpoint.dir/C_/Users/adhya/OneDrive/Documents/ChatGPT/inference_engine/src/store/safetensors/source.cpp.obj
+[2/4] Building CXX object CMakeFiles/model-source.dir/source.cpp.obj
+[3/4] Linking CXX static library libcheckpoint.a
+[4/4] Linking CXX executable model-source.exe
+Internal ctest changing into directory: <repo>/build/model
+UpdateCTestConfiguration  from :<repo>/build/model/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/model/DartConfiguration.tcl
+Test project <repo>/build/model
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: model-source
+
+1: Test command: "<repo>/build/model/model-source.exe"
+1: Working Directory: <repo>
+1: Test timeout computed to be: 10000000
+1: PASS pinned SHA-256, 290 BF16 tensors, 494032768 values, 1173 tiles and one tied matrix
+1: PASS late tile mutation blocked before second visitor call
+1: PASS header and extent errors, retained handle, replacement, in-place mutation and truncation
+1/1 Test #1: model-source .....................   Passed   31.64 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  31.69 sec
