@@ -1,0 +1,74 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "033",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "033-win11-x64-text-03",
+  "prerequisite_results": [
+    "032-win11-x64-text-02",
+    "164-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Windows x64 public session and CLI agreed on raw Hello ID 271 and Chinese single-user ID 108386, exact UTF-8 bytes and both complete 151936-score FP32 rows. All 151643 ordinary byte-vocabulary entries matched independent batch decoding. Inspection reported the pinned shape and planned bytes. A subsequent valid request succeeded on the same handle after sink failure.",
+  "identity": {
+    "revision": "4c61abc5ab633d4b0bcce95911ba1beccda168cf",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "Clang 20.1.7, LLVM-MinGW 20250613, Rust 1.90.0 Tokenizers 0.21.4 with fancy-regex, CPython 3.13.18 for the harness",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": 1610612736
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "include/inference/cpu.hpp sha256:c3ce0e0ed9d9a1d2e54c905cf060666b84b9108e5516ba42477f892b727511f7",
+      "src/entry/cpu.cpp sha256:73e93ca8d028df54936a245249aef6e36a8870f31bdbe9fff7e0996534080809",
+      "src/text/byte_vocab.hpp sha256:0e81e8e9e7d8774394c559cbd8e6e22ee5f670cd6c17875ef7973d3972060460",
+      "src/platform/snapshot.hpp sha256:270790d79f6707e591f2f407401b265b9ef06f5fb39168dde35ec44bb0c5be9b",
+      "apps/cli/main.cpp sha256:cc25ea7d9fda6af6582bf56f48633b82da503c7cf462ffa40aa857b4e766a877",
+      "apps/cli/README.md sha256:c7fefcec94109e247614e7c30929ac97b025e831873fcaba993eae40fb1cfe07",
+      "tests/api/bytes.cpp sha256:cd250091185000931855f4e96c31821de665475ecc98896db16c5ab650b7bb93",
+      "tests/api/cpu_consumer.cpp sha256:15366480d725b833f76ce2b5a27b2dc55cf8721a8f8519e19fc5eb5107cc71b0",
+      "tests/api/cli.py sha256:52e92621d989d7435f2ed1824016621931d6574f5e83e4ae7e40896a8070db05",
+      "packaging/cpu/CMakeLists.txt sha256:6ece95315bed6fb72b849f3619c1d307ba7c0365b3f38119a79f908effd4f811",
+      "docs/superpowers/plans/engine-v3/tasks/033.json sha256:ec5ecc0ea3a0800a8a3949465ec793d4a254522ee59bad43757a6f4292dcad9b"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": "FP16 weights and contiguous KV with FP32 computation, 32-token chunks",
+    "workload": "Expose the session and CLI",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "API and CLI agree on IDs. Redirected output preserves UTF-8 bytes. Disconnect produces a clear failure without duplicated output or leaked session resources.",
+      "expected": "Offer inspection, opt-in last-row scores and raw or chat generation. Record model path, backend, context, output and memory limits. Send only generated text to standard output. Send diagnostics to standard error. Map busy, invalid input, unsupported, I/O and execution errors to documented outcomes.",
+      "actual": "Windows x64 public session and CLI agreed on raw Hello ID 271 and Chinese single-user ID 108386, exact UTF-8 bytes and both complete 151936-score FP32 rows. All 151643 ordinary byte-vocabulary entries matched independent batch decoding. Inspection reported the pinned shape and planned bytes. A subsequent valid request succeeded on the same handle after sink failure.",
+      "units": "pass/fail",
+      "negative_control": "Exercised busy reentry, refused output with no replay, closed pipe, invalid arguments, missing checkpoint, unsupported CUDA and a one-byte cap. Interactive console behavior remains unverified.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "4c309942df76820598ecce0cfdba8eacead495fdda6f23fcc8f5ccfc5cf5297b"
+  },
+  "reproduction": "Follow README.md with ENGINE_CPU_TESTS=ON. Run ctest --test-dir build/cpu -V. Keep model files external.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "034"
+}

@@ -5,7 +5,7 @@
   "default_route": "routes/cpu-candidate.json",
   "profile": "win11-x64-text",
   "first_packaging_target": "Windows 11 x64",
-  "next": "tasks/033.json",
+  "next": "tasks/034.json",
   "completed_tasks": [
     "001",
     "002",
@@ -42,7 +42,8 @@
     "030",
     "031",
     "032",
-    "164"
+    "164",
+    "033"
   ],
   "completed_evidence": [
     "001-win11-x64-tiny-02",
@@ -80,16 +81,17 @@
     "030-win11-x64-text-05",
     "031-win11-x64-text-03",
     "032-win11-x64-text-02",
-    "164-win11-x64-text-03"
+    "164-win11-x64-text-03",
+    "033-win11-x64-text-03"
   ],
   "evidence_path": "evidence/<task>/<profile>/<run>/record.json",
   "qualified_profiles": [],
   "missing_evidence": "Native ARM64, GPU selection and SM75 launch are unverified. Task 007 uses a simulated provider. No benchmark or release qualification.",
-  "scope": "Phase I Windows x64 development. Tiny, text and checkpoint routes passed. Independent review cleared synchronous CPU generation, ordered cancellation and bounded pull delivery. The runtime suite passed 11 native checks.",
+  "scope": "Phase I Windows x64 development. Tiny, text and checkpoint routes passed. Independent review cleared synchronous CPU generation, ordered cancellation and bounded pull delivery. Public C++ session, redirected CLI and opt-in scores passed. The package still needs isolated verification.",
   "team_guide": "AGENT-GUIDE.md",
   "maximum_subagents": 6,
   "pending_reviews": [],
-  "next_action": "Verify the public CPU session and CLI against real raw and chat requests.",
+  "next_action": "Install and relocate the CPU package. Run both modes without networking or development tools and capture the target-specific notices.",
   "completed_routes": [
     "tiny",
     "text",

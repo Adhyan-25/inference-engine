@@ -1,0 +1,31 @@
+Start 1: cpu-cli
+
+1: Test command: <python>/python.exe "-I" "-B" "<repo>/tests/api/cli.py" "<repo>/build/cpu/cpu-consumer.exe" "<repo>/build/cpu/inference.exe" "<repo>/assets/weights/qwen2.5-0.5b"
+1: Working Directory: <repo>/build/cpu
+1: Test timeout computed to be: 10000000
+1: prompt=1 chunk=32 ids=271 scores=151936 text=0a0a status=length_limit
+1: prompt=33 chunk=32 ids=108386 scores=151936 text=e4bda0e5a5bd status=length_limit
+1: PASS public API inspection, busy reentry, refusal and same-session recovery
+1: PASS raw IDs, bytes and 151936 FP32 scores b3e1d14d24c581891017fe3cd3cd6fec4bde8c60c21049a11bc4eb742e335c41
+1: PASS chat IDs, bytes and 151936 FP32 scores 44c874a47e3c6ab9091da88865f976b7c05f76875422fa53440b3c7c96347a0a
+1: PASS inspect, invalid input, unsupported backend, missing checkpoint, memory limit and broken pipe
+1/1 Test #1: cpu-cli ..........................   Passed   81.57 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  81.62 sec
+
+    Start 2: byte-vocabulary
+
+2: Test command: <python>/python.exe "-I" "-B" "<repo>/tests/api/verify_admission.py" "<repo>/build/cpu/byte-vocabulary.exe"
+2: Working Directory: <repo>/build/cpu
+2: Test timeout computed to be: 10000000
+2: PASS all 151643 plain ByteLevel IDs in batches, split Unicode and control ID exclusion
+1/1 Test #2: byte-vocabulary ..................   Passed    3.17 sec
+
+The following tests passed:
+	byte-vocabulary
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   3.21 sec
