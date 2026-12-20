@@ -1,0 +1,127 @@
+{
+  "checkpoints": [
+    0,
+    12,
+    23
+  ],
+  "code_sha256": {
+    "freeze.py": "1a80948316a73347db62e9bf4c4ace3a6876617523cbf0a57be87871d9335bea",
+    "oracle.py": "94e2c79dd0a558e62169bca44b8480170aab204fca2e0a84f7725e4c00619a73"
+  },
+  "dtype": "little-endian FP32, C row order",
+  "environment": {
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pools": [
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.29"
+      }
+    ],
+    "python": "3.13.18 (main, Dec  1 2026, 16:01:25) [MSC v.1944 64 bit (AMD64)]",
+    "threadpoolctl": "3.6.0"
+  },
+  "index_sha256": {
+    "source": "05f56950597c8aca13b2581759bf76f6b943b1117d45ef92e94a95ba7f7583ca",
+    "stored": "3332ecd5e71ed6d04902fb84aff93d101c972e2a592f4f980d5382629de22508"
+  },
+  "inputs_sha256": "08564bd3e9b667c33c7611d2eb117214f6edca7e55413aa43bed99d5c7741b83",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "rounding": {
+    "source": "BF16 widened to FP32. Rotated keys and projected values remain FP32.",
+    "stored": "BF16 widened to FP32. Round all weights and biases to FP16, then widen. Also round rotated keys and projected values to FP16, then widen."
+  },
+  "storage_drift": {
+    "chat/logits.f32": {
+      "max_abs": 0.021069049835205078,
+      "position": 29,
+      "review_required": false,
+      "source": {
+        "margin": 5.536933898925781,
+        "nonfinite": 0,
+        "second": 108386,
+        "top": 9707
+      },
+      "stored": {
+        "margin": 5.535951614379883,
+        "nonfinite": 0,
+        "second": 108386,
+        "top": 9707
+      },
+      "top_changed": false,
+      "worst_logit": 68039
+    },
+    "raw/logits.f32": {
+      "max_abs": 0.002902984619140625,
+      "position": 0,
+      "review_required": false,
+      "source": {
+        "margin": 1.2398357391357422,
+        "nonfinite": 0,
+        "second": 198,
+        "top": 271
+      },
+      "stored": {
+        "margin": 1.240056037902832,
+        "nonfinite": 0,
+        "second": 198,
+        "top": 271
+      },
+      "top_changed": false,
+      "worst_logit": 32152
+    },
+    "uneven/logits.f32": {
+      "max_abs": 0.0336766242980957,
+      "position": 16,
+      "review_required": false,
+      "source": {
+        "margin": 0.4972820281982422,
+        "nonfinite": 0,
+        "second": 576,
+        "top": 3555
+      },
+      "stored": {
+        "margin": 0.49654388427734375,
+        "nonfinite": 0,
+        "second": 576,
+        "top": 3555
+      },
+      "top_changed": false,
+      "worst_logit": 100768
+    },
+    "uneven/logits.p8.f32": {
+      "max_abs": 0.0715489387512207,
+      "position": 8,
+      "review_required": false,
+      "source": {
+        "margin": 0.02643585205078125,
+        "nonfinite": 0,
+        "second": 11,
+        "top": 13
+      },
+      "stored": {
+        "margin": 0.013368606567382812,
+        "nonfinite": 0,
+        "second": 11,
+        "top": 13
+      },
+      "top_changed": false,
+      "worst_logit": 136647
+    }
+  },
+  "valid_ids": [
+    [
+      0,
+      151643
+    ],
+    [
+      151645,
+      151645
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw": {
+    "mode": "raw",
+    "text": "Hello",
+    "split": "calibration",
+    "ids": [9707]
+  },
+  "chat": {
+    "mode": "single_user",
+    "text": "Hello",
+    "split": "held_out",
+    "ids": [151644, 8948, 198, 2610, 525, 1207, 16948, 11, 3465, 553, 54364, 14817, 13, 1446, 525, 264, 10950, 17847, 13, 151645, 198, 151644, 872, 198, 9707, 151645, 198, 151644, 77091, 198]
+  },
+  "uneven": {
+    "mode": "raw",
+    "text": "The quick brown fox jumps over the lazy dog. It then ran into the forest.",
+    "split": "calibration",
+    "ids": [785, 3974, 13876, 38835, 34208, 916, 279, 15678, 5562, 13, 1084, 1221, 10613, 1119, 279, 13638, 13]
+  }
+}
