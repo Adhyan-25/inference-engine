@@ -1,0 +1,70 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "009",
+  "route": "text",
+  "profile": "win11-x64-text",
+  "run_id": "009-win11-x64-text-03",
+  "prerequisite_results": [
+    "003-win11-x64-tiny-02",
+    "005-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Verified all five lengths and SHA-256 digests including the 988097824-byte checkpoint. Two independent regenerations matched eight raw and chat cases, Hello anchors and the split emoji.",
+  "identity": {
+    "revision": "1e1871886da049117edd0bdeac3b3fcb46a3fa13",
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": "CPython 3.13.18, tokenizers 0.21.4, Jinja2 3.1.6, MarkupSafe 3.0.3",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "offline Python",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "assets/manifests/qwen2.5-0.5b.json sha256:3067e2119bdeeeae6a1e665a32e9e15f349985556ff5de72474280518b5f8129",
+      "tools/assets/README.md sha256:47bdc63ff2955158810aa9f3ead23c11fc3f9b96dd4d4dbdf561e01213e51a6e",
+      "tools/assets/test_verify.py sha256:dce984c327b443be8e839f706f50406e566035da1bd09e6044224b229a5082b5",
+      "tools/assets/text.py sha256:08d5236531df411be371ca8d34d6bb9768c2dfb4fb3dff8211281e251646b8ac",
+      "tools/assets/verify.py sha256:5b5e48d2cb91ab666a9cdb4521d1f33633d25ba24e6176b0ac5ae6bbdbba0cee",
+      "tests/fixtures/text/qwen2.5-0.5b.json sha256:d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3",
+      "docs/superpowers/plans/engine-v3/tasks/009.json sha256:9a1f07123358bde8a61c3a29bbfb3e671a27fc412bea8b9e78cdacda1d2fa23b"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": null,
+    "workload": "Pin the model and expected text",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Missing or modified files fail. Offline preparation is separate. Installed inference never fetches model files. A changed adapter cannot regenerate its own expected output.",
+      "expected": "Record the pinned revision, file lengths and digests for model, configuration, generation settings and both tokenizer files. Freeze the eight text cases in the text and token trace independently of the product. Bound metadata reads and stream the digest through a fixed buffer.",
+      "actual": "Verified all five lengths and SHA-256 digests including the 988097824-byte checkpoint. Two independent regenerations matched eight raw and chat cases, Hello anchors and the split emoji.",
+      "units": "pass/fail",
+      "negative_control": "Oversized and altered manifests, missing and truncated files, appended bytes and a modified tail all failed.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "af9f1cf8055868f01ee2fa53b6a0f31297003496d6a31da265711d5bc2992d18"
+  },
+  "reproduction": "Follow tools/assets/README.md and run verify.py, test_verify.py -v and text.py twice. Downloaded files stay outside source control.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed or dataset split.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "010"
+}

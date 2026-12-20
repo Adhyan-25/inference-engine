@@ -1,0 +1,17 @@
+Qwen/Qwen2.5-0.5B-Instruct 7ae557604adf67be50417f59c2c2f167def9a775
+config.json 659 18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45
+generation_config.json 242 e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6
+tokenizer_config.json 7305 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+tokenizer.json 7031645 c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+model.safetensors 988097824 fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+test_missing_truncated_extra_and_changed_tail (__main__.VerifyTests.test_missing_truncated_extra_and_changed_tail) ... ok
+test_wrong_revision_and_oversized_manifest (__main__.VerifyTests.test_wrong_revision_and_oversized_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.180s
+
+OK
+8 raw and single-user cases, three streaming events
+qwen2.5-0.5b.json 10723 d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3
+8 raw and single-user cases, three streaming events
+qwen2.5-0.5b.json 10723 d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3

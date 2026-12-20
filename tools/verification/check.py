@@ -19,8 +19,13 @@ def verify():
     if len(current) != len(handoff["completed_tasks"]):
         raise ValueError("Duplicate task")
     for task, run_id in current.items():
-        profile = handoff["profile"]
-        directory = ROOT / "evidence" / task / profile / run_id.split("-")[-1]
+        declared, _, suffix = run_id.partition("-")
+        profile, _, attempt = suffix.rpartition("-")
+        if declared != task or not attempt.isdecimal() or profile not in handoff.get(
+            "evidence_profiles", [handoff["profile"]]
+        ):
+            raise ValueError(f"Malformed run ID at {task}")
+        directory = ROOT / "evidence" / task / profile / attempt
         record = read(directory / "record.json")
         spec = read(PLAN / "tasks" / f"{task}.json")
         route = read(PLAN / "routes" / (record["route"] + ".json"))
@@ -46,8 +51,8 @@ def verify():
         if set(route["order"]) - current.keys():
             raise ValueError(f"Incomplete route {name}")
     route = read(PLAN / handoff["default_route"])
-    first = next(i for i in route["order"] if i not in current)
-    if handoff["next"] != f"tasks/{first}.json":
+    first = next((i for i in route["order"] if i not in current), None)
+    if handoff["next"] != (f"tasks/{first}.json" if first else None):
         raise ValueError(f"Next unresolved task is {first}")
     print(f"Verified {len(current)} current records, prerequisites, inputs and raw artifacts.")
     print(f"Next on {route['route']}: {first}")
