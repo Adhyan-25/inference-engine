@@ -1,0 +1,6 @@
+{
+  "host": "x86_64-pc-windows-gnu",
+  "rust": "1.90.0",
+  "rustup": "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-gnu/rustup-init.exe",
+  "sha256": "3363f8d4543cb7fc4fccd01acfd3cab48d17d6c2243e4fd8e8cc82db71ad5def"
+}

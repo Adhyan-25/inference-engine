@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.25)
+project(inference_text_probe LANGUAGES CXX)
+if(CMAKE_CROSSCOMPILING OR NOT WIN32 OR NOT MINGW)
+  message(FATAL_ERROR "Text probe requires native Windows x64 LLVM-MinGW")
+endif()
+get_filename_component(root "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+include("${root}/cmake/Portable.cmake")
+file(READ "${root}/dependencies.lock.json" lock)
+string(JSON version GET "${lock}" clang)
+execute_process(COMMAND "${CMAKE_CXX_COMPILER}" -dumpmachine
+  OUTPUT_VARIABLE triple OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR
+   NOT CMAKE_CXX_COMPILER_VERSION VERSION_EQUAL version OR
+   NOT triple STREQUAL "x86_64-w64-windows-gnu")
+  message(FATAL_ERROR "Expected locked x64 Clang ${version}")
+endif()
+
+set(adapter "${root}/adapters/tokenizer")
+find_program(CARGO cargo REQUIRED)
+set(archive "${CMAKE_CURRENT_BINARY_DIR}/cargo/release/libinference_tokenizer.a")
+add_custom_command(OUTPUT "${archive}"
+  COMMAND "${CARGO}" build --release --frozen --target-dir "${CMAKE_CURRENT_BINARY_DIR}/cargo"
+  DEPENDS "${adapter}/Cargo.toml" "${adapter}/Cargo.lock"
+          "${adapter}/rust-toolchain.toml" "${adapter}/src/lib.rs"
+  WORKING_DIRECTORY "${adapter}" VERBATIM)
+add_custom_target(rust-codec DEPENDS "${archive}")
+add_library(text-codec INTERFACE)
+add_dependencies(text-codec rust-codec)
+target_include_directories(text-codec INTERFACE "${adapter}" "${root}/src")
+target_link_libraries(text-codec INTERFACE engine_portable "${archive}"
+  userenv ws2_32 ntdll bcrypt dbghelp)
+target_compile_options(text-codec INTERFACE "-ffile-prefix-map=${root}=.")
+add_executable(text-consumer "${root}/tests/build/text_consumer.cpp")
+target_link_libraries(text-consumer PRIVATE text-codec)
+install(TARGETS text-consumer RUNTIME DESTINATION bin)
+install(FILES mini.json DESTINATION bin)
+enable_testing()
+add_test(NAME miniature COMMAND text-consumer)
+set_tests_properties(miniature PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

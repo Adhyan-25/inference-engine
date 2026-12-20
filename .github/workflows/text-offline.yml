@@ -1,0 +1,20 @@
+name: Offline Windows tokenizer
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  text:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and install the pinned text consumer
+        shell: pwsh
+        run: |
+          ./tools/build/text.ps1 -Provision
+          Get-Content build/text-dist/rust-licenses.tsv
+      - name: Move only the installed files to an offline Windows container
+        shell: pwsh
+        run: ./tests/build/offline.ps1
