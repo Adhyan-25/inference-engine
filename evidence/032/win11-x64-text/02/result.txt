@@ -1,0 +1,11 @@
+Start  8: output-pull
+
+8: Test command: "<repo>/build/cpu-recheck/output-pull.exe"
+8: Working Directory: <repo>/build/cpu-recheck
+8: Test timeout computed to be: 30
+8: PASS stalled A, 16 queued, zero extra dispatch, disconnect or cancel, release and reuse before write returns
+8: PASS 16 one-byte slots, drain one, admit exactly one, ordered events and IDs
+8: PASS 65536 - 65280 < 512, live 256-byte deficit, drain while staged and exact fit
+8: PASS terminal space at limit and UTF-8 stop, oversized rendered output rolls back
+8: PASS disconnect during decode, before commit and after length limit
+ 8/11 Test  #8: output-pull ......................   Passed    0.22 sec

@@ -1,0 +1,92 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "032",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "032-win11-x64-text-02",
+  "prerequisite_results": [
+    "031-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "A stalled writer holding an owned event left cancellation and session reuse available. Enforced byte and slot credits and preserved the first terminal decision independently of delivery errors.",
+  "identity": {
+    "revision": "4b1541baa1593edb328bf7f5a0bd558f67928ee8",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "Owned pull events",
+      "Byte and slot credits before decode",
+      "Disconnect and independent terminal status"
+    ],
+    "placement": null,
+    "limits_bytes": 16777216,
+    "source_scope": "Windows x64 native integration. The source and test digests matched the pending review record before the clean recheck.",
+    "runtime_cmake": "tests/runtime/CMakeLists.txt sha256:9c366939b67159f9154659b6eae40faf1f95f7b837e6ba2576b5144ebaddff3d"
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/runtime/output/queue.hpp sha256:6d011a19c676e6408fb063a07d71a4420bbe7065af9dfee0cd0431a31f395c28",
+      "src/runtime/session/generation.hpp sha256:a0c312d2abc913ad6916cff5443db3b4bd1bc20f64c89de8bad5378848e5c461",
+      "src/runtime/session/lifecycle.hpp sha256:b987652fec181fed95fff0f9aa2ca981561b2c342b3fa5f3812632e7ab0da717",
+      "src/runtime/cache/contiguous.hpp sha256:3c03d21f18606b79f8de73666e074f0e796ebfc91533bd8218d956ecb3fe82a7",
+      "src/runtime/planning/request.hpp sha256:de52f6302d9c00d7b8a463351d9f3fe269d7c52311563ae41ef27ad3dd871ef5",
+      "tests/stream/backpressure.cpp sha256:d7c41e9ba2a148cb593263858742e344640a2310c08e69e2a84f612e908b9005",
+      "tests/lifecycle/script.hpp sha256:3b5f2c3fdc3aca8de08b4b8e05c4385643ff998315465273a953055573d3bca6",
+      "docs/superpowers/plans/engine-v3/fixtures/generation.json sha256:7bcf447e13756ce9f9b658867b508d17f7da2b9c5f28d356576f89132e05b0b7",
+      "docs/superpowers/plans/engine-v3/fixtures/counterexamples.json sha256:9e617d9474b8a0bbf89cf8d26facaba8ac62766fe2228ec7f1a366569c335203",
+      "src/runtime/output/credits.hpp sha256:4497e22c0996284ff03f7e72f1270c68bed9cab574d2d1d1dd7abcbe6f963d70",
+      "src/text/stream/utf8.hpp sha256:c591bbf15c3b224b7ce84dbe015cfedefa509f5288c340102dda26d137414946",
+      "include/inference/session.hpp sha256:38a9710a27cae69169542b29842630ce96c902f59ebac6ed3d188c9c10bc7154",
+      "tests/check.hpp sha256:0900791861c44e313116ab2d6b88e63ad2645ba67942f8be18d4cf1ec1c0fa85",
+      "cmake/Portable.cmake sha256:427bbc40b027d6a6de8a775223875f02e5a88141ba376d7b981bca920cf96b3d",
+      "docs/superpowers/plans/engine-v3/tasks/032.json sha256:6593fc60adaa113e37319b22bea1bbcee274539cc07ef2d9170c237f6078d40f"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Scripted 24-layer writes to contiguous FP16 KV using Generation and Queue",
+    "workload": "One CPU request at a time on a 16 MiB test pool. Scripted 24-layer decoder, 16 slots of 4096 bytes and one stalled reader. Generation fixtures stalled_sink, byte_budget and slot_budget plus counterexample backpressure.",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A stalled reader cannot grow the queue or prevent cancellation. A closed sink leaves a retrievable terminal reason. An already handed-off fragment is never replayed.",
+      "expected": "Deliver pull-based events outside the state lock. Pause dispatch on a full queue. Keep terminal status separately retrievable. Propagate disconnects. Keep the engine independent of any blocked client write.",
+      "actual": "A stalled writer holding an owned event left cancellation and session reuse available. Enforced byte and slot credits and preserved the first terminal decision independently of delivery errors.",
+      "units": "pass/fail",
+      "negative_control": "With 512 bytes required, 65024 queued bytes fit and 65025 failed. Live controls reproduced the 256-byte deficit. The reviewed mutations separately bypassed accounting, backlog discard and size validation.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "d4d2c28491f88d05c5227b2e134e5f0bcfd1cefc5cfb92d6702d4923be9b573e"
+  },
+  "reproduction": "Follow docs/verification/runtime.md with both options enabled and build directory build/cpu-recheck. See the preceding immutable record for the reviewed negative controls.",
+  "unknowns": [
+    "The exact byte counterexample is an input to the production credit predicate. With a free slot the ring holds at most 61440 text bytes. The integration case reduces the budget to preserve the same 256-byte shortfall.",
+    "Only the internal CPU protocol is covered. The reader owns at most one outstanding write and must not retain a borrowed request. Blocking writes take place outside the driver. No public API, network transport, race detector, GPU, release or throughput claim.",
+    "The scripted checks require no model, tokenizer, seeds, calibration, held-out split or device placement. The separate full-suite regression includes the pinned checkpoint."
+  ],
+  "next": "033",
+  "supersedes": "032-win11-x64-text-01",
+  "review": {
+    "role": "astra-review",
+    "verdict": "clear",
+    "independent": true,
+    "reviewed_record": "evidence/032/win11-x64-text/01/record.json",
+    "scope": "Matched source hashes, prerequisite identities, test controls and raw results. One producer and one ordered reader. No borrowing beyond the synchronous driver lifetime."
+  }
+}

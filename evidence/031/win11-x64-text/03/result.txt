@@ -1,0 +1,19 @@
+Start  6: generation-lifecycle
+
+6: Test command: "<repo>/build/cpu-recheck/generation-lifecycle.exe"
+6: Working Directory: <repo>/build/cpu-recheck
+6: Test timeout computed to be: 30
+6: PASS cancellation before and after commit
+6: PASS cancelled prefill, busy until retirement, duplicate stale tickets, ABC on reuse
+6: PASS close during decode, repeated close and reentrant close
+6: PASS length_limit survives close, cancellation, refused text and throwing terminal sink
+6: PASS driver exception and early return release all claims
+ 6/11 Test  #6: generation-lifecycle .............   Passed    0.34 sec
+
+      Start  7: lifecycle-allocation
+
+7: Test command: "<repo>/build/cpu-recheck/lifecycle-allocation.exe"
+7: Working Directory: <repo>/build/cpu-recheck
+7: Test timeout computed to be: 10000000
+7: PASS admission precedes queue heap allocation and failed output copy preserves terminal
+ 7/11 Test  #7: lifecycle-allocation .............   Passed    0.24 sec

@@ -1,0 +1,96 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "029",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "029-win11-x64-text-03",
+  "prerequisite_results": [
+    "028-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Three cached generation steps matched all 151936 logits at lengths 17, 18 and 19 with IDs 3555, 1521 and 279. Scripted controls confirmed two decode steps for three outputs.",
+  "identity": {
+    "revision": "4b1541baa1593edb328bf7f5a0bd558f67928ee8",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "CPU generation commit",
+      "contiguous FP16 KV",
+      "greedy output"
+    ],
+    "placement": null,
+    "limits_bytes": 1342177280,
+    "source_scope": "Windows x64 native integration. The source and test digests matched the pending review record before the clean recheck.",
+    "runtime_cmake": "tests/runtime/CMakeLists.txt sha256:9c366939b67159f9154659b6eae40faf1f95f7b837e6ba2576b5144ebaddff3d"
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/runtime/session/generation.hpp sha256:a0c312d2abc913ad6916cff5443db3b4bd1bc20f64c89de8bad5378848e5c461",
+      "tests/generation/commit.cpp sha256:7a7832e4d99c894e0627f9783bc038e9b7c6930fe9ea63a5038ede8af4273697",
+      "tests/generation/checkpoint.cpp sha256:091ff017914d6b0310ee585a9e777d8498a8328cb9ea77f867161342f34733d8",
+      "src/runtime/prefill/chunks.hpp sha256:99b1b9bf50c9346a8696cad11eeefc936eb24bacef65e082c41a25befbea53d3",
+      "src/runtime/cache/contiguous.hpp sha256:3c03d21f18606b79f8de73666e074f0e796ebfc91533bd8218d956ecb3fe82a7",
+      "src/runtime/output/queue.hpp sha256:6d011a19c676e6408fb063a07d71a4420bbe7065af9dfee0cd0431a31f395c28",
+      "src/runtime/sampling/greedy.hpp sha256:d901dc4494d1afb4240e1c2a533dc951a1e806ee67f0129dacccb3b56fbff833",
+      "src/runtime/planning/request.hpp sha256:de52f6302d9c00d7b8a463351d9f3fe269d7c52311563ae41ef27ad3dd871ef5",
+      "tests/cache/prefixes.py sha256:b5cf1a7590ccb1b9a00aacb532c65ac6bc0e869b15a4d4aa83a84e434fde06c1",
+      "tests/fixtures/qwen/inputs.json sha256:08564bd3e9b667c33c7611d2eb117214f6edca7e55413aa43bed99d5c7741b83",
+      "tests/fixtures/text/qwen2.5-0.5b.json sha256:d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3",
+      "docs/superpowers/plans/engine-v3/fixtures/generation.json sha256:7bcf447e13756ce9f9b658867b508d17f7da2b9c5f28d356576f89132e05b0b7",
+      "src/runtime/output/credits.hpp sha256:4497e22c0996284ff03f7e72f1270c68bed9cab574d2d1d1dd7abcbe6f963d70",
+      "src/text/stream/utf8.hpp sha256:c591bbf15c3b224b7ce84dbe015cfedefa509f5288c340102dda26d137414946",
+      "include/inference/session.hpp sha256:38a9710a27cae69169542b29842630ce96c902f59ebac6ed3d188c9c10bc7154",
+      "tests/check.hpp sha256:0900791861c44e313116ab2d6b88e63ad2645ba67942f8be18d4cf1ec1c0fa85",
+      "cmake/Portable.cmake sha256:427bbc40b027d6a6de8a775223875f02e5a88141ba376d7b981bca920cf96b3d",
+      "docs/superpowers/plans/engine-v3/tasks/029.json sha256:f925c465d7581e43ffc5d96255573f0ba4fd9012dbeab0871c766927bb36fde6"
+    ],
+    "tokenizer": "Pinned input IDs. Scripted letters or decimal output IDs isolate publication from tokenizer decoding.",
+    "layout_precision": "FP16 weights and KV, FP32 activations and raw logits",
+    "workload": "17 prompt IDs, 3 outputs. Scripted chunks 1, 7, 16, 32. Real checkpoint chunk 16.",
+    "seeds": [],
+    "calibration_split": [
+      "uneven"
+    ],
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Reproduce the 17 + 3 token trace. A stale or duplicate completion changes nothing. A first-ID stop gives one terminal event. Three output tokens require two decode calls after prefill.",
+      "expected": "Serialize completion, cancellation and commit. Verify epoch, operation status and destination interval. Advance valid KV and set the next pending ID together. Intermediate prefill chunks advance KV only. A stop emits no token. Never cache a final ID solely to end the request.",
+      "actual": "Three cached generation steps matched all 151936 logits at lengths 17, 18 and 19 with IDs 3555, 1521 and 279. Scripted controls confirmed two decode steps for three outputs.",
+      "units": "pass/fail",
+      "negative_control": "Injected stale and duplicate operations, cancellation before publication, invalid output and a partial failed layer.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "d206a0b91f48b9f319c7c7255351e42636e678ff8a2b462322e27f1cfe659eff"
+  },
+  "reproduction": "Follow docs/verification/runtime.md with both options enabled and build directory build/cpu-recheck. See the preceding immutable record for the reviewed negative controls.",
+  "unknowns": [
+    "Recomputation uses the same scalar kernels. The comparison isolates cache and commit behavior.",
+    "No end-to-end text generation, session close, full cancellation matrix, GPU, package qualification or throughput claim."
+  ],
+  "next": "031",
+  "supersedes": "029-win11-x64-text-02",
+  "review": {
+    "role": "astra-review",
+    "verdict": "clear",
+    "independent": true,
+    "reviewed_record": "evidence/029/win11-x64-text/02/record.json",
+    "scope": "Matched source hashes, prerequisite identities, test controls and raw results. One producer and one ordered reader. No borrowing beyond the synchronous driver lifetime."
+  }
+}

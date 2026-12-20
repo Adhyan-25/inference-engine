@@ -1,0 +1,7 @@
+Start  1: output-queue
+
+1: Test command: "<repo>/build/cpu-recheck/output-queue.exe"
+1: Working Directory: <repo>/build/cpu-recheck
+1: Test timeout computed to be: 10000000
+1: PASS UTF-8 carry, replacement, cancellation, ID counts, 16 x 4096 credits, stale publication and single terminal
+ 1/11 Test  #1: output-queue .....................   Passed    0.20 sec
