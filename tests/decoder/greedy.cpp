@@ -25,6 +25,14 @@ int main() {
     rejects<std::invalid_argument>([&]{ greedy(scores,valid,fixture::stops); });
     valid.fill(1);
     CHECK(greedy(actual.data(),valid,fixture::stops).id == 61);
+    // Binding an rvalue must not keep writable aliases to the source vectors.
+    auto original = fixture::model("identity");
+    auto retained = original.embedding.row(5);
+    qwen2::Decoder snapshot(std::move(original),1);
+    std::ranges::fill(retained,0.f);
+    auto prediction = snapshot.forward(std::array{3u},backend);
+    CHECK(greedy(prediction.data(),valid,fixture::stops).id == 5);
+    std::puts("PASS decoder binding isolates retained writable rows");
     scores[5] = scores[4] = 2;
     scores[63] = 3;
     valid[63] = 0;

@@ -1,0 +1,11 @@
+{
+  "manifest_sha256": "5b8ebf458cb0e2bf1e323c06761abbcb5bc238bbccbc128abc042225e074eddb",
+  "text_fixture_sha256": "d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3",
+  "chunk_size": 16,
+  "layers": [0, 12, 23],
+  "anchors": {
+    "raw": {"split": "calibration", "tokens": 1, "positions": [0]},
+    "chat": {"split": "held_out", "tokens": 30, "positions": [29]},
+    "uneven": {"split": "calibration", "tokens": 17, "positions": [8, 16]}
+  }
+}

@@ -8,36 +8,51 @@
 
 namespace inference::qwen2 {
 
-struct Block {
-    Matrix attn_norm, q, q_bias, k, k_bias, v, v_bias, o;
-    Matrix ffn_norm, gate, up, down;
+template<class Weight>
+struct BasicBlock {
+    Matrix attn_norm;
+    Weight q;
+    Matrix q_bias;
+    Weight k;
+    Matrix k_bias;
+    Weight v;
+    Matrix v_bias;
+    Weight o;
+    Matrix ffn_norm;
+    Weight gate, up, down;
 };
 
-struct Model {
-    Matrix embedding;
-    std::vector<Block> blocks;
+template<class Weight>
+struct BasicModel {
+    Weight embedding;
+    std::vector<BasicBlock<Weight>> blocks;
     Matrix final_norm;
     std::size_t head_width;
 
-    const Matrix& head() const { return embedding; }
+    const Weight& head() const { return embedding; }
 };
+
+using Block = BasicBlock<Matrix>;
+using Model = BasicModel<Matrix>;
 
 struct NoTrace {
     void operator()(std::size_t, std::string_view, const Matrix&) const {}
 };
 
-class Decoder {
-    const Model model_;
+template<class Weight>
+class BasicDecoder {
+    using Weights = BasicModel<Weight>;
+    const Weights model_;
     const std::uint64_t generation_;
     const plan::Plan execution_;
 
-    static std::vector<plan::Operation> describe(const Model& model, std::size_t rows) {
+    static std::vector<plan::Operation> describe(const Weights& model, std::size_t rows) {
         using namespace plan;
         auto width = model.embedding.cols();
         auto d = model.head_width;
         if (model.blocks.empty() || !d || d % 2 || width % d || !rows || rows > 4096)
             throw std::invalid_argument("decoder dimensions");
-        auto expect = [](const Matrix& m, std::size_t n, std::size_t w) {
+        auto expect = [](const auto& m, std::size_t n, std::size_t w) {
             if (!n || m.rows() != n || m.cols() != w)
                 throw std::invalid_argument("weight dimensions");
         };
@@ -54,14 +69,15 @@ class Decoder {
             expect(b.o,width,width);
             expect(b.ffn_norm,1,width);
             expect(b.gate,hidden,width); expect(b.up,hidden,width); expect(b.down,width,hidden);
-            // Upper bound on live dense temporaries plus a single row of scores.
+            // Dense temporaries, one row of scores and one widened projection row.
             auto channels = checked::add(checked::multiply(8,width), checked::multiply(5,kv));
             channels = checked::add(channels, checked::multiply(3,hidden));
             auto floats = checked::multiply(rows, checked::add(channels,1));
+            floats = checked::add(floats, std::max(width,hidden));
             ops.push_back({Op::block,width,Owner::cpu,checked::multiply(floats,sizeof(float))});
         }
         ops.push_back({Op::final_norm, width});
-        ops.push_back({Op::head,model.head().rows(),Owner::cpu,checked::multiply(width,sizeof(float))});
+        ops.push_back({Op::head,model.head().rows(),Owner::cpu,checked::multiply(width,2*sizeof(float))});
         return ops;
     }
 
@@ -92,11 +108,13 @@ class Decoder {
     }
 
 public:
-    // Snapshot the small diagnostic weights. A generation owns one immutable plan.
-    Decoder(const Model& model, std::size_t max_rows, std::uint64_t generation = 1)
+    // Own either the dense fixture or immutable views retaining the checkpoint.
+    BasicDecoder(const Weights& model, std::size_t max_rows, std::uint64_t generation = 1)
         : model_(model), generation_(generation),
           execution_(generation_, describe(model_,max_rows), max_rows,
                      [](const auto& op){ return op.owner == plan::Owner::cpu; }) {}
+
+    std::size_t scratch_bytes() const noexcept { return execution_.scratch_bytes(); }
 
     template<class Backend, class Trace = NoTrace, class Rotation = decltype(&rotate)>
     Matrix forward(std::span<const std::uint32_t> ids, Backend& ops,
@@ -131,5 +149,7 @@ public:
         return std::move(*state);
     }
 };
+
+using Decoder = BasicDecoder<Matrix>;
 
 } // namespace inference::qwen2

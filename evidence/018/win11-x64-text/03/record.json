@@ -1,0 +1,68 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "018",
+  "route": "checkpoint",
+  "profile": "win11-x64-text",
+  "run_id": "018-win11-x64-text-03",
+  "prerequisite_results": [
+    "010-win11-x64-text-03",
+    "017-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "All 290 aligned tensors occupied 988065536 bytes. The pinned weight-only load passed at a planned peak of 990267708 bytes, with no live tokenizer or decoder scratch. The tied head shared its embedding storage. Independent review cleared the cap arithmetic and restricted construction.",
+  "identity": {
+    "revision": "a561b7d985e7b397899d3866030686ac04597a50",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": 990267708
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/runtime/planning/load.hpp sha256:a2d65834bd38638ff15cce162184c99fede352be0f2cb82eb7fb81d3fdc8f427",
+      "src/store/weights/model.hpp sha256:fd2a31b1b527c069f4454c70307438dfde1f0a5ed8a6ca3e56beef0becd7d381",
+      "tests/memory/CMakeLists.txt sha256:5c80016f62d9637cdab09ae35e2a19df4c8615a2b77ff97472e6eab54a2d2389",
+      "tests/memory/load.cpp sha256:19ad40c79077b19c61c26d2606bdb221738371d28a67bd454577cdebf9373cfd",
+      "docs/superpowers/plans/engine-v3/tasks/018.json sha256:eeffa628f494f78a256f04f1386f1c29d8fd930f4d5e7cd43427a6e2da5817d7"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Dense aligned FP16, rounded from BF16 in bounded tiles",
+    "workload": "Plan the load, then materialize weights",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "One byte below the fixed plan fails before a large allocation. Bad values report role and offset. Forced allocation failure or changed bytes leave no live model.",
+      "expected": "Account for each aligned weight once plus the live tokenizer, read tile, conversion tile, metadata and scratch. Verify peak fit before allocating weights. Convert bounded tiles directly into the chosen storage. Verify consumed bytes against the pinned identity and release temporary storage.",
+      "actual": "All 290 aligned tensors occupied 988065536 bytes. The pinned weight-only load passed at a planned peak of 990267708 bytes, with no live tokenizer or decoder scratch. The tied head shared its embedding storage. Independent review cleared the cap arithmetic and restricted construction.",
+      "units": "pass/fail",
+      "negative_control": "One byte short and insufficient incremental headroom failed before weight allocation. Rejected bad BF16 values with tensor and element offset. Allocation failure, truncation and changing the last tile of a private file copy left no live weights. Checked the cpu_exact budget separately.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "293a4db6e21706dbca149f640f6f546488f3038a649f5ea0edcfddbded8db32a"
+  },
+  "reproduction": "cmake -S tests/memory -B build/memory -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release && cmake --build build/memory --parallel 2 && ctest --test-dir build/memory -V -R weight-",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "024"
+}
