@@ -1,0 +1,13 @@
+chunk=1 valid=17 pending=32 delivered=A
+chunk=1 valid=18 pending=33 delivered=AB
+chunk=1 valid=19 pending=none delivered=ABC
+chunk=7 valid=17 pending=32 delivered=A
+chunk=7 valid=18 pending=33 delivered=AB
+chunk=7 valid=19 pending=none delivered=ABC
+chunk=16 valid=17 pending=32 delivered=A
+chunk=16 valid=18 pending=33 delivered=AB
+chunk=16 valid=19 pending=none delivered=ABC
+chunk=32 valid=17 pending=32 delivered=A
+chunk=32 valid=18 pending=33 delivered=AB
+chunk=32 valid=19 pending=none delivered=ABC
+PASS 17+3, stale and duplicate tickets, both first stops, failed private write, scratch/ID/queue rejection, cancelled during selection and before commit

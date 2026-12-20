@@ -1,0 +1,206 @@
+Internal ctest changing into directory: <repo>/build/031-portable
+Test project <repo>/build/031-portable
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.24 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.12 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.20 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.20 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.19 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.17 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.17 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.14 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.10 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.16 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.14 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.14 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.14 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.14 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.14 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.15 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.10 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.08 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.13 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.10 sec
+    Start 6: generation-lifecycle
+    Test #6: generation-lifecycle .............   Passed    0.11 sec
+    Start 6: generation-lifecycle
+1/2 Test #6: generation-lifecycle .............   Passed    0.10 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.14 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.05 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.04 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+    Test #7: lifecycle-allocation .............   Passed    0.03 sec
+    Start 7: lifecycle-allocation
+2/2 Test #7: lifecycle-allocation .............   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   9.43 sec

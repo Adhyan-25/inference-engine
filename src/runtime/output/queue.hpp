@@ -27,7 +27,11 @@ public:
         friend class Queue;
         std::uint64_t owner_;
         std::uint64_t serial_;
-        Prepared(std::uint64_t owner, std::uint64_t serial) : owner_(owner), serial_(serial) {}
+        std::size_t bytes_;
+        Prepared(std::uint64_t owner, std::uint64_t serial, std::size_t bytes)
+            : owner_(owner), serial_(serial), bytes_(bytes) {}
+    public:
+        std::size_t rendered_bytes() const noexcept { return bytes_; }
     };
 
     Queue() = default;
@@ -36,6 +40,12 @@ public:
 
     std::size_t size() const noexcept { return size_; }
     std::size_t available() const noexcept { return capacity - size_; }
+    std::size_t queued_bytes() const noexcept { return slot_lengths(0,size_); }
+    bool has_carry() const noexcept {
+        // Probe a copy. A stop would flush one replacement before its terminal.
+        auto copy = decoder_;
+        return !copy.finish([](std::string_view){ return false; });
+    }
     std::uint64_t committed_ids() const noexcept { return ids_; }
     Status status() const noexcept { return status_; }
 
@@ -80,6 +90,10 @@ public:
         return end && publish(std::move(*end));
     }
 
+    void discard_terminal_backlog() noexcept {
+        if (status_ != Status::ok) size_ = 0;
+    }
+
     std::optional<NumberedEvent> pop() {
         if (!size_) return std::nullopt;
         const auto& front = slots_[head_];
@@ -105,6 +119,13 @@ private:
     text::Utf8 decoder_, pending_decoder_;
     Status status_ = Status::ok, pending_status_ = Status::ok;
     bool pending_id_ = false;
+
+    std::size_t slot_lengths(std::size_t offset, std::size_t count) const noexcept {
+        std::size_t total = 0;
+        for (std::size_t i = 0; i < count; ++i)
+            total += slots_[(head_ + offset + i) % capacity].length;
+        return total;
+    }
 
     Slot& slot(std::size_t offset) noexcept {
         return slots_[(head_ + size_ + offset) % capacity];
@@ -137,7 +158,7 @@ private:
         }
         if (after != Status::ok && after != Status::cancelled && pending_size_ == available())
             return std::nullopt;
-        return Prepared(owner_, serial_);
+        return Prepared(owner_,serial_,slot_lengths(size_,pending_size_));
     }
 };
 

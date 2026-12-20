@@ -1,0 +1,5 @@
+PASS stalled A, 16 queued, zero extra dispatch, disconnect or cancel, release and reuse before write returns
+PASS 16 one-byte slots, drain one, admit exactly one, ordered events and IDs
+PASS 65536 - 65280 < 512, live 256-byte deficit, drain while staged and exact fit
+PASS terminal space at limit and UTF-8 stop, oversized rendered output rolls back
+PASS disconnect during decode, before commit and after length limit

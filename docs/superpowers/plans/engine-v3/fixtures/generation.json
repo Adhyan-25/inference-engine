@@ -1,0 +1,163 @@
+{
+  "kind": "proposed_controls",
+  "units": "Zero-based KV positions and half-open intervals. Counts before retirement, unless explicitly noted.",
+  "legend": "A, B and C denote complete printable non-stop IDs. Track committed IDs, claimed deliveries and terminal status separately. Use controlled event barriers instead of sleeps.",
+  "029": [
+    {
+      "id": "prompt_17_output_3",
+      "capacity": 20,
+      "columns": [
+        "operation",
+        "private_interval",
+        "valid_rows_after",
+        "pending_for_next_decode",
+        "committed_ids",
+        "terminal_count"
+      ],
+      "trace": [
+        [
+          "prefill",
+          [
+            0,
+            16
+          ],
+          16,
+          null,
+          "",
+          0
+        ],
+        [
+          "final prefill",
+          [
+            16,
+            17
+          ],
+          17,
+          "A",
+          "A",
+          0
+        ],
+        [
+          "decode A",
+          [
+            17,
+            18
+          ],
+          18,
+          "B",
+          "AB",
+          0
+        ],
+        [
+          "decode B",
+          [
+            18,
+            19
+          ],
+          19,
+          null,
+          "ABC",
+          1
+        ]
+      ],
+      "expect": "No decode of C. Recheck chunks of 1, 7 and 32. Prefix grouping may change, final IDs and valid length must agree."
+    },
+    {
+      "id": "duplicate_same_epoch",
+      "order": [
+        "Commit decode A at step s",
+        "Begin decode B at step s+1",
+        "Replay s before s+1 completes",
+        "Finish s+1"
+      ],
+      "expect": "Replay leaves 18 valid rows, B pending, AB committed and no extra output or credit. Finish once with ABC."
+    },
+    {
+      "id": "first_stop",
+      "order": [
+        "Complete final prompt chunk",
+        "Select a stop",
+        "Replay completion"
+      ],
+      "expect": "Zero generated IDs, no decode, no visible text, one terminal decision. Duplicate changes nothing."
+    },
+    {
+      "id": "failed_private_write",
+      "order": [
+        "Preserve 16 committed rows",
+        "Write tentative row 16",
+        "Report operation failure before publish",
+        "Deliver a late success for the failed operation"
+      ],
+      "expect": "No new row, pending ID or text. Retain a single failure result. Release tentative storage only after the last reader or writer retires."
+    }
+  ],
+  "031": [
+    {
+      "id": "cancel_wins",
+      "order": [
+        "Commit 16 prompt rows",
+        "Select A privately",
+        "Cancel before commit",
+        "Resume and repeat the completion"
+      ],
+      "expect": "Before retirement, valid length remains 16. No sampling advancement, pending ID or visible text. Exactly one cancellation result."
+    },
+    {
+      "id": "commit_wins",
+      "order": [
+        "Hand A to the consumer",
+        "Commit B but leave its event queued",
+        "Cancel before the next step"
+      ],
+      "expect": "Keep A delivered. Suppress queued B. No replay or extra decode. Distinguish two committed IDs from one delivered ID."
+    },
+    {
+      "id": "epoch_rollover",
+      "order": [
+        "Delay request 9 epoch 41 completion",
+        "Cancel and attempt resubmission at 42",
+        "Retire old readers and writers",
+        "Deliver duplicate old notifications after 42 begins"
+      ],
+      "expect": "Wait or use different storage until safe. Epoch 41 credits return once. Stale messages cannot alter epoch 42 rows, events or credits."
+    },
+    {
+      "id": "terminal_wins",
+      "order": [
+        "Commit final output at the cap",
+        "Record the terminal reason under the lock",
+        "Race close, cancellation and disconnect"
+      ],
+      "expect": "Original terminal reason remains retrievable. A delivery failure is tracked separately. No second terminal decision."
+    }
+  ],
+  "032": [
+    {
+      "id": "stalled_sink",
+      "order": [
+        "Block the consumer after handing off A",
+        "Fill all remaining output slots with valid events",
+        "Attempt another decode",
+        "Disconnect while the consumer is blocked",
+        "Release the consumer"
+      ],
+      "expect": "No launch without credit. Cancellation or disconnect can complete independently. Suppress unclaimed data. Retain writer-owned storage until released and never replay A."
+    },
+    {
+      "id": "byte_budget",
+      "limit": 65536,
+      "queued": 65280,
+      "next_max": 512,
+      "short_by": 256,
+      "expect": "Pause before dispatch even if an event slot is free. Re-evaluate both credits after drain. No lost or duplicate committed ID."
+    },
+    {
+      "id": "slot_budget",
+      "slots": 16,
+      "occupied": 16,
+      "bytes_per_event": 1,
+      "expect": "Pause even with spare byte capacity. After one slot drains allow at most one additional one-slot reservation before the next drain."
+    }
+  ]
+}

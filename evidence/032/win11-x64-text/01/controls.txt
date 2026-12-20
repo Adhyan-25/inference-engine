@@ -1,0 +1,17 @@
+Mutation ignore-bytes in temporary runtime/session/generation.hpp
+Replaced queue_.available(),queue_.queued_bytes() with queue_.available(),0
+PASS stalled A, 16 queued, zero extra dispatch, disconnect or cancel, release and reuse before write returns
+PASS 16 one-byte slots, drain one, admit exactly one, ordered events and IDs
+tests/stream/backpressure.cpp: check failed: !issue(stream,"!",&calls)
+Observed exit 1 (expected 1)
+Mutation retain-backlog in temporary runtime/session/generation.hpp
+Replaced queue_.discard_terminal_backlog(); with (void)0;
+tests/stream/backpressure.cpp: check failed: !stream.try_pull() && !session.life.cancel()
+Observed exit 1 (expected 1)
+Mutation ignore-rendered in temporary runtime/session/generation.hpp
+Replaced !staged_ || !credits_.covers(staged_->rendered_bytes()) with !staged_
+tests/stream/backpressure.cpp: check failed: !issue(stream,"\xff")
+PASS stalled A, 16 queued, zero extra dispatch, disconnect or cancel, release and reuse before write returns
+PASS 16 one-byte slots, drain one, admit exactly one, ordered events and IDs
+PASS 65536 - 65280 < 512, live 256-byte deficit, drain while staged and exact fit
+Observed exit 1 (expected 1)

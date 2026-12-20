@@ -1,0 +1,20 @@
+Internal ctest changing into directory: <repo>/build/031-portable
+Test project <repo>/build/031-portable
+    Start 1: output-queue
+1/7 Test #1: output-queue .....................   Passed    0.04 sec
+    Start 2: client-events
+2/7 Test #2: client-events ....................   Passed    0.09 sec
+    Start 3: request-memory
+3/7 Test #3: request-memory ...................   Passed    0.04 sec
+    Start 4: contiguous-cache
+4/7 Test #4: contiguous-cache .................   Passed    0.06 sec
+    Start 5: generation-commit
+5/7 Test #5: generation-commit ................   Passed    0.10 sec
+    Start 6: generation-lifecycle
+6/7 Test #6: generation-lifecycle .............   Passed    0.39 sec
+    Start 7: lifecycle-allocation
+7/7 Test #7: lifecycle-allocation .............   Passed    0.27 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   1.05 sec

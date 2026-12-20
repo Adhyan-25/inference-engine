@@ -1,0 +1,82 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "030",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "030-win11-x64-text-04",
+  "prerequisite_results": [
+    "012-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "pending_review",
+  "reason": "Rechecked direct queue behavior after adding byte accounting and terminal backlog discard.",
+  "identity": {
+    "revision": "fd609e1ec3d64178e9d7e760d4175c540a7f043e",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "Bounded UTF-8 event queue"
+    ],
+    "placement": null,
+    "limits_bytes": null,
+    "runtime_cmake": "tests/runtime/CMakeLists.txt sha256:9c366939b67159f9154659b6eae40faf1f95f7b837e6ba2576b5144ebaddff3d",
+    "source_scope": "Base Git revision plus working-tree files identified by SHA-256 in inputs. The runtime CMake file is identified separately for this build."
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/runtime/output/queue.hpp sha256:6d011a19c676e6408fb063a07d71a4420bbe7065af9dfee0cd0431a31f395c28",
+      "src/text/stream/utf8.hpp sha256:c591bbf15c3b224b7ce84dbe015cfedefa509f5288c340102dda26d137414946",
+      "tests/stream/output.cpp sha256:4986befb4cc96e275d9d7bc79e691b82f1880aa24a77d9bd7577718ac1b2137c",
+      "docs/superpowers/plans/engine-v3/tasks/030.json sha256:4538919120f41554d6be785c5b564cd59d4223c2a669c07c86e7e4d0f116a73f",
+      "include/inference/session.hpp sha256:38a9710a27cae69169542b29842630ce96c902f59ebac6ed3d188c9c10bc7154",
+      "tests/check.hpp sha256:0900791861c44e313116ab2d6b88e63ad2645ba67942f8be18d4cf1ec1c0fa85",
+      "cmake/Portable.cmake sha256:427bbc40b027d6a6de8a775223875f02e5a88141ba376d7b981bca920cf96b3d"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Specify exact delivery and terminal rules",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Split an emoji across events. Exercise malformed output, normal stop and cancellation mid-character. The client receives valid UTF-8 and a single terminal result.",
+      "expected": "Start with 16 slots of 4 KiB each. Number events monotonically. Carry partial UTF-8 bytes between IDs. Replace invalid sequences with U+FFFD, including an incomplete suffix on normal end. Discard incomplete bytes on cancellation. Count committed IDs independently of visible text.",
+      "actual": "The 16-slot queue staged complete UTF-8 events with 4096 bytes per slot and independent committed-ID counts. Split emoji survived four IDs, incomplete normal termination emitted U+FFFD and cancellation discarded partial bytes. One numbered terminal event was delivered.",
+      "units": "pass/fail",
+      "negative_control": "Rejected superseded, repeated, foreign and reused-address publications. Exercised invalid scalars, overlong encodings, full queue cancellation, first-ID stop and atomic retry after insufficient credit.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "regression.txt",
+    "repeat.txt",
+    "ubsan.txt"
+  ],
+  "raw_sha256": {
+    "regression.txt": "25d3a8e13e21a494f693793647ee8ea0c119bcab17cdb4d74705830b8d4a6eb9",
+    "repeat.txt": "869164813e6a705e129794dbdf196a0d782bac06baace387404d9693605559e3",
+    "ubsan.txt": "cf9076b3b57f2777beca6772a5daa9edf8f4eab69fcf3aa15811b5b3276b2e24"
+  },
+  "reproduction": "Use the pinned Windows tools and docs/verification/runtime.md. Run ctest --test-dir build/runtime -V with both optional paths enabled. Configure a second Release build in build/032-portable with ENGINE_ADMISSION and ENGINE_REAL_CACHE off. Build and run CTest, then ctest --test-dir build/032-portable -R \"^(output-queue)$\" --repeat until-fail:25 --output-on-failure. Compile clang++ -std=c++20 -O1 -g -fno-fast-math -ffp-contract=off -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all -static -pthread -Iinclude -Isrc tests/stream/output.cpp -o build/runtime/032-030-ubsan.exe and run it. Logs redact local paths. Regression and repeat logs retain the matching CTest lines. The full verbose run is in 032-win11-x64-text-01.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "031",
+  "review": {
+    "role": "astra-review",
+    "verdict": "pending"
+  },
+  "supersedes": "030-win11-x64-text-03"
+}

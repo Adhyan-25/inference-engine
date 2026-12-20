@@ -1,0 +1,133 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "031",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "031-win11-x64-text-01",
+  "prerequisite_results": [
+    "029-win11-x64-text-01",
+    "030-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Controlled CPU completion and handoff orderings passed. The earlier generation and queue files retain their accepted identities.",
+  "identity": {
+    "revision": "fd609e1ec3d64178e9d7e760d4175c540a7f043e",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "Synchronous request ownership",
+      "Generation cancellation",
+      "Logical close and epoch retirement"
+    ],
+    "placement": null,
+    "limits_bytes": 16777216,
+    "source_scope": "Base Git revision plus working-tree files identified by SHA-256 in inputs. The runtime CMake file is identified separately for this build.",
+    "runtime_cmake": "tests/runtime/CMakeLists.txt sha256:9ff864f39e3a32be9e2b9323131242c4b4ed8a3ffe4eecb2893dfd0c2ce013d8"
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/runtime/session/lifecycle.hpp sha256:73aa19ad57206a4323da4b56d83c91c8a5b556d3f6cf850319deeceda70d50ca",
+      "tests/lifecycle/cancellation.cpp sha256:49045eadc548f2adb01be801d1f7e22ebb51868dbe649dbca73803526ad79f00",
+      "tests/lifecycle/allocation.cpp sha256:2318cc3a42365b4fdd8421c337a5c03dc4cace3ff965993e145b5aa3d3606a5b",
+      "tests/lifecycle/script.hpp sha256:3b5f2c3fdc3aca8de08b4b8e05c4385643ff998315465273a953055573d3bca6",
+      "src/runtime/session/generation.hpp sha256:5bee3649dd9584bee033f10f52b402e0881c9527807d83271fb251d5be75102c",
+      "src/runtime/cache/contiguous.hpp sha256:3c03d21f18606b79f8de73666e074f0e796ebfc91533bd8218d956ecb3fe82a7",
+      "src/runtime/output/queue.hpp sha256:1a329f7c15c80dda9c7a70d0376ce17227b473d45eee230b6cabb1ed3e3af5a0",
+      "src/runtime/planning/request.hpp sha256:de52f6302d9c00d7b8a463351d9f3fe269d7c52311563ae41ef27ad3dd871ef5",
+      "docs/superpowers/plans/engine-v3/tasks/031.json sha256:49b6a5b1e69adcb88dc4c6847736d8b6965ffad871e763ea1426fed43eaea310",
+      "docs/superpowers/plans/engine-v3/fixtures/generation.json sha256:7bcf447e13756ce9f9b658867b508d17f7da2b9c5f28d356576f89132e05b0b7"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Scripted 24-layer writes to contiguous FP16 KV using Generation and Queue",
+    "workload": "Task 031 controlled prefill, selection, publication, cancellation, reuse and terminal handoff cases on a 16 MiB CPU test pool",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Order cancellation on either side of publication",
+      "expected": "Keep only the committed prefix on cancellation before publish. Drop unclaimed text when cancellation follows a non-final commit.",
+      "actual": "16 rows survived a cancelled selection with zero committed IDs. Committing A and B, claiming only A, then cancelling delivered A and one cancellation terminal. Two committed IDs remained recorded.",
+      "units": "KV rows, IDs, events",
+      "negative_control": "Replay the cancelled completion twice, attempt a second cancellation and try an additional decode.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Quarantine active storage until driver retirement",
+      "expected": "Stay busy throughout a paused write. Return claims once and isolate the next epoch.",
+      "actual": "Cancelled a private prefill after layer four. Overlapping submission returned busy despite spare capacity. After retirement the pool returned to zero. A successor produced ABC and one length-limit event.",
+      "units": "pass/fail",
+      "negative_control": "Replay the prior epoch twice against an operation matching number, start and count. Require stable credits, state, no new event and successful live commit.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Preserve the first terminal decision through close and failed delivery",
+      "expected": "Close cancels unfinished work and prevents reopening. A final length limit survives a sink failure.",
+      "actual": "Close during a paused decode and reentrant close after handoff each preserved A and one cancellation event. Refused text and a throwing terminal callback preserved length_limit with a separate output_failure. Exception and early-return paths released all claims.",
+      "units": "pass/fail",
+      "negative_control": "Close repeatedly, cancel after final commit, attempt reuse with the callback still active and check that delivery cannot be retried.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Reproduce controlled checks and retain existing CPU results",
+      "expected": "Clean portable and real-model suites, repeated lifecycle checks and UBSan",
+      "actual": "All 10 runtime tests and all 7 tests without optional assets passed. Both lifecycle and allocation tests passed 50 consecutive repetitions each. The concurrent lifecycle fixture passed a separate UBSan build.",
+      "units": "CTest cases and repetitions",
+      "negative_control": "Disable both optional paths in a separate build. Enforce a 30-second timeout on the ordering test.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Reject duplicate callbacks and preserve a terminal decision on allocation failure",
+      "expected": "A deliberately duplicated terminal must fail the callback count/order control. A failed owned text copy must not reach the sink.",
+      "actual": "The isolated duplicate variant exited 1 at the external delivery invariant. The normal lifecycle test checked counts and output status outside callbacks. The allocation test preserved length_limit and reported output_failure with zero sink calls.",
+      "units": "pass/fail",
+      "negative_control": "Fail a 4096-byte text copy and check an over-budget request with a queue-sized allocation trap. Inject duplicate terminal delivery in a separate diagnostic build only.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "regression.txt",
+    "portable.txt",
+    "repeat.txt",
+    "ubsan.txt",
+    "duplicate.txt"
+  ],
+  "raw_sha256": {
+    "regression.txt": "9b5e24be8f9b65c24a8c037e78774de22194a6b1c7e87a36e46067ab5d7a7f7b",
+    "portable.txt": "61b6b0d382460d1c173263f323a26bcaf734076422b69e46125fb4cc1ffe3d8b",
+    "repeat.txt": "878d777f2c5bb832adc8811328acf62e0e75eec278eec82cde9d6f1afebbac72",
+    "ubsan.txt": "6bb8f2006c4ac0a253e707ae3526d47c013698000a21865206c88c8d0498aeaf",
+    "duplicate.txt": "d713ef97e4284c8c572b5569af292955e7d8b77720461c2606456728181eff8d"
+  },
+  "reproduction": "Use the pinned Windows environment and docs/verification/runtime.md. Run ctest --test-dir build/runtime -V. Configure a separate Release build under build/031-portable with ENGINE_ADMISSION and ENGINE_REAL_CACHE off. Build, run CTest, then ctest --test-dir build/031-portable -R \"^(generation-lifecycle|lifecycle-allocation)$\" --repeat until-fail:50 --output-on-failure. Compile clang++ -std=c++20 -O1 -g -fno-fast-math -ffp-contract=off -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all -static -pthread -Iinclude -Isrc tests/lifecycle/cancellation.cpp -o build/runtime/031-ubsan.exe and run it. Logs redact local paths. For duplicate.txt, in a temporary include copy of lifecycle.hpp invoke sink(*event) once extra for non-ok events immediately before the normal sink invocation. Compile tests/lifecycle/cancellation.cpp with that temporary include directory first. Expect exit 1 at the external sink verification. No mutation was applied to the runtime sources.",
+  "unknowns": [
+    "The lifecycle test uses deterministic synthetic work. The separate real checkpoint regression verifies the prior generation path.",
+    "No GPU, public session API, slow-client policy, throughput, race-detector or release qualification claim.",
+    "The caller retains the session and pool until all synchronous calls return. Logical close does not destroy them."
+  ],
+  "next": "032",
+  "review": {
+    "role": "astra-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "independent": true,
+    "scope": "Task 031, Windows x64 CPU development only",
+    "initial_verdict": "revise",
+    "corrections": "Moved callback checks outside the sink, counted retries and decoder entries, removed the pre-admission queue heap allocation and handled owned output copy failure without replacing the terminal reason.",
+    "verdict": "clear",
+    "findings": "No remaining P0 or P1 findings. The request releases its claim under the slot lock on return and unwind. Tests check terminal identity and delivery independently.",
+    "recheck": "The independent reviewer verified 39 digests across 029–031, reran five passing binaries, reproduced the duplicate control's expected exit 1 and reviewed the 10/10, 7/7 and 50-repeat logs.",
+    "residual_risk": "One synchronous driver must serialize delivery and finish all work before returning. Keep the session and pool alive for the duration of all calls."
+  }
+}

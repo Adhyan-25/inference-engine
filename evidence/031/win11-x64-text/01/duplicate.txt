@@ -1,0 +1,3 @@
+Mutation under build/ only: invoke the sink twice on a terminal event.
+Exit code: 1
+tests/lifecycle/cancellation.cpp: check failed: result.delivery == Status::ok && !malformed

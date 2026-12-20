@@ -1,0 +1,136 @@
+Internal ctest changing into directory: <repo>/build/runtime
+UpdateCTestConfiguration  from :<repo>/build/runtime/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/runtime/DartConfiguration.tcl
+Test project <repo>/build/runtime
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: output-queue
+
+1: Test command: "<repo>\build\runtime\output-queue.exe"
+1: Working Directory: <repo>/build/runtime
+1: Test timeout computed to be: 10000000
+1: PASS UTF-8 carry, replacement, cancellation, ID counts, 16 x 4096 credits, stale publication and single terminal
+ 1/11 Test  #1: output-queue .....................   Passed    0.15 sec
+test 2
+      Start  2: client-events
+
+2: Test command: "<repo>\build\runtime\client-events.exe"
+2: Working Directory: <repo>/build/runtime
+2: Test timeout computed to be: 10000000
+2: invisible_gap ttft=90ms tpot=14.285714285714ms max_gap=300ms gap_pass=false ids=64 dropped_diagnostics=2
+2: disjoint_misses offered=10000 individual=9940/9940/9940 joint=9820 fraction=0.982 gate_pass=false drain=721ms
+2: PASS synthetic client timing, empty/single, deadlines, lags and required event loss
+ 2/11 Test  #2: client-events ....................   Passed    0.13 sec
+test 3
+      Start  3: request-memory
+
+3: Test command: "<repo>\build\runtime\request-memory.exe"
+3: Working Directory: <repo>/build/runtime
+3: Test timeout computed to be: 10000000
+3: PASS waiting IDs stay charged, two exact claims, independent cap, headroom and ID limits
+3: cpu_exact positions=1511 slack=256 bytes
+3: cpu_exact positions=1512 slack=-12032 bytes
+3: PASS cap=993377792 incremental=5312128 exact, one-byte short, rollback, double claim, explicit 32->1 and unchanged output
+ 3/11 Test  #3: request-memory ...................   Passed    0.16 sec
+test 4
+      Start  4: contiguous-cache
+
+4: Test command: "<repo>\build\runtime\contiguous-cache.exe"
+4: Working Directory: <repo>/build/runtime
+4: Test timeout computed to be: 10000000
+4: PASS 245760 bytes, contiguous FP16 K/V, 24 layers, positions 15/16/17, guards, rollback and isolated epochs
+ 4/11 Test  #4: contiguous-cache .................   Passed    0.18 sec
+test 5
+      Start  5: generation-commit
+
+5: Test command: "<repo>\build\runtime\generation-commit.exe"
+5: Working Directory: <repo>/build/runtime
+5: Test timeout computed to be: 30
+5: chunk=1 valid=17 pending=32 delivered=A
+5: chunk=1 valid=18 pending=33 delivered=AB
+5: chunk=1 valid=19 pending=none delivered=ABC
+5: chunk=7 valid=17 pending=32 delivered=A
+5: chunk=7 valid=18 pending=33 delivered=AB
+5: chunk=7 valid=19 pending=none delivered=ABC
+5: chunk=16 valid=17 pending=32 delivered=A
+5: chunk=16 valid=18 pending=33 delivered=AB
+5: chunk=16 valid=19 pending=none delivered=ABC
+5: chunk=32 valid=17 pending=32 delivered=A
+5: chunk=32 valid=18 pending=33 delivered=AB
+5: chunk=32 valid=19 pending=none delivered=ABC
+5: PASS 17+3, stale and duplicate tickets, both first stops, failed private write, scratch/ID/queue rejection, cancelled during selection and before commit
+ 5/11 Test  #5: generation-commit ................   Passed    0.21 sec
+test 6
+      Start  6: generation-lifecycle
+
+6: Test command: "<repo>\build\runtime\generation-lifecycle.exe"
+6: Working Directory: <repo>/build/runtime
+6: Test timeout computed to be: 30
+6: PASS cancellation before and after commit
+6: PASS cancelled prefill, busy until retirement, duplicate stale tickets, ABC on reuse
+6: PASS close during decode, repeated close and reentrant close
+6: PASS length_limit survives close, cancellation, refused text and throwing terminal sink
+6: PASS driver exception and early return release all claims
+ 6/11 Test  #6: generation-lifecycle .............   Passed    0.24 sec
+test 7
+      Start  7: lifecycle-allocation
+
+7: Test command: "<repo>\build\runtime\lifecycle-allocation.exe"
+7: Working Directory: <repo>/build/runtime
+7: Test timeout computed to be: 10000000
+7: PASS admission precedes queue heap allocation and failed output copy preserves terminal
+ 7/11 Test  #7: lifecycle-allocation .............   Passed    0.15 sec
+test 8
+      Start  8: output-pull
+
+8: Test command: "<repo>\build\runtime\output-pull.exe"
+8: Working Directory: <repo>/build/runtime
+8: Test timeout computed to be: 30
+8: PASS stalled A, 16 queued, zero extra dispatch, disconnect or cancel, release and reuse before write returns
+8: PASS 16 one-byte slots, drain one, admit exactly one, ordered events and IDs
+8: PASS 65536 - 65280 < 512, live 256-byte deficit, drain while staged and exact fit
+8: PASS terminal space at limit and UTF-8 stop, oversized rendered output rolls back
+8: PASS disconnect during decode, before commit and after length limit
+ 8/11 Test  #8: output-pull ......................   Passed    0.21 sec
+test 9
+      Start  9: prefill
+
+9: Test command: <appdata>\uv\python\cpython-3.13-windows-x86_64-none\python.exe "-I" "-B" "<repo>/tests/cache/prefixes.py" "<repo>/build/runtime/prefill.exe"
+9: Working Directory: <repo>/build/runtime
+9: Test timeout computed to be: 10000000
+9: CPU prefix=17 chunk=1 scratch=3346096 intervals=[0,1)[1,2)[2,3)[3,4)[4,5)[5,6)[6,7)[7,8)[8,9)[9,10)[10,11)[11,12)[12,13)[13,14)[14,15)[15,16)[16,17) scores=151936 max_abs=0 heads=1 id=3555
+9: CPU prefix=17 chunk=7 scratch=16808176 intervals=[0,7)[7,14)[14,17) scores=151936 max_abs=0 heads=1 id=3555
+9: CPU prefix=17 chunk=16 scratch=37001296 intervals=[0,16)[16,17) scores=151936 max_abs=0 heads=1 id=3555
+9: CPU prefix=17 chunk=32 scratch=72900176 intervals=[0,17) scores=151936 max_abs=0 heads=1 id=3555
+9: CPU prefix=17 chunk=17 scratch=39244976 intervals=[0,17) scores=151936 max_abs=0 heads=1 id=3555
+9: CPU prefix=33 chunk=32 scratch=72916624 intervals=[0,32)[32,33) scores=151936 max_abs=0 heads=1 id=108386
+9: PASS cached prefixes match full recomputation and only the final row predicts
+ 9/11 Test  #9: prefill ..........................   Passed  102.78 sec
+test 10
+      Start 10: generation-checkpoint
+
+10: Test command: <appdata>\uv\python\cpython-3.13-windows-x86_64-none\python.exe "-I" "-B" "<repo>/tests/cache/prefixes.py" "<repo>/build/runtime/generation-checkpoint.exe"
+10: Working Directory: <repo>/build/runtime
+10: Test timeout computed to be: 10000000
+10: valid=17 scores=151936 max_abs=0 id=3555
+10: valid=18 scores=151936 max_abs=0 id=1521
+10: valid=19 scores=151936 max_abs=0 id=279
+10: PASS real generation matches uncached CPU scores at all three positions
+10/11 Test #10: generation-checkpoint ............   Passed   48.31 sec
+test 11
+      Start 11: admission
+
+11: Test command: <appdata>\uv\python\cpython-3.13-windows-x86_64-none\python.exe "-I" "-B" "<repo>/tests/api/verify_admission.py" "<repo>/build/runtime/admission.exe"
+11: Working Directory: <repo>/build/runtime
+11: Test timeout computed to be: 10000000
+11: PASS 64 KiB input and 128 KiB rendered caps, malformed input, controls, tokenizer budget, 30+4066 chat, 4095+1 raw, overflows, busy and recovery
+11/11 Test #11: admission ........................   Passed    1.42 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) = 154.03 sec

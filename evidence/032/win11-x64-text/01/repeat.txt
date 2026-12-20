@@ -1,0 +1,106 @@
+Internal ctest changing into directory: <repo>/build/032-portable
+Test project <repo>/build/032-portable
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.13 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.13 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.15 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.13 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.13 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.11 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.11 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.13 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.11 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.13 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.12 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.15 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.15 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.15 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.14 sec
+    Start 8: output-pull
+    Test #8: output-pull ......................   Passed    0.16 sec
+    Start 8: output-pull
+1/1 Test #8: output-pull ......................   Passed    0.13 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   6.97 sec

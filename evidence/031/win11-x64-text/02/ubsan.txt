@@ -1,0 +1,5 @@
+PASS cancellation before and after commit
+PASS cancelled prefill, busy until retirement, duplicate stale tickets, ABC on reuse
+PASS close during decode, repeated close and reentrant close
+PASS length_limit survives close, cancellation, refused text and throwing terminal sink
+PASS driver exception and early return release all claims

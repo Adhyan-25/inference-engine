@@ -1,0 +1,124 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "029",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "029-win11-x64-text-01",
+  "prerequisite_results": [
+    "028-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "The private completion tests and the three-position checkpoint comparison passed. Qualification and full session lifecycle remain open.",
+  "identity": {
+    "revision": "fd609e1ec3d64178e9d7e760d4175c540a7f043e",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "CPU generation commit",
+      "contiguous FP16 KV",
+      "greedy output"
+    ],
+    "placement": null,
+    "limits_bytes": 1342177280,
+    "source_scope": "Base Git revision plus working-tree files identified by SHA-256 in inputs. The runtime CMake file is identified separately for this build.",
+    "runtime_cmake": "tests/runtime/CMakeLists.txt sha256:3faf481d43fff41d7138ccee3436e5b13f07f2e0ecdca2a60b33d7025fca7cef"
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/runtime/session/generation.hpp sha256:5bee3649dd9584bee033f10f52b402e0881c9527807d83271fb251d5be75102c",
+      "tests/generation/commit.cpp sha256:7a7832e4d99c894e0627f9783bc038e9b7c6930fe9ea63a5038ede8af4273697",
+      "tests/generation/checkpoint.cpp sha256:091ff017914d6b0310ee585a9e777d8498a8328cb9ea77f867161342f34733d8",
+      "src/runtime/prefill/chunks.hpp sha256:99b1b9bf50c9346a8696cad11eeefc936eb24bacef65e082c41a25befbea53d3",
+      "src/runtime/cache/contiguous.hpp sha256:3c03d21f18606b79f8de73666e074f0e796ebfc91533bd8218d956ecb3fe82a7",
+      "src/runtime/output/queue.hpp sha256:1a329f7c15c80dda9c7a70d0376ce17227b473d45eee230b6cabb1ed3e3af5a0",
+      "src/runtime/sampling/greedy.hpp sha256:d901dc4494d1afb4240e1c2a533dc951a1e806ee67f0129dacccb3b56fbff833",
+      "src/runtime/planning/request.hpp sha256:de52f6302d9c00d7b8a463351d9f3fe269d7c52311563ae41ef27ad3dd871ef5",
+      "tests/cache/prefixes.py sha256:b5cf1a7590ccb1b9a00aacb532c65ac6bc0e869b15a4d4aa83a84e434fde06c1",
+      "tests/fixtures/qwen/inputs.json sha256:08564bd3e9b667c33c7611d2eb117214f6edca7e55413aa43bed99d5c7741b83",
+      "tests/fixtures/text/qwen2.5-0.5b.json sha256:d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3",
+      "docs/superpowers/plans/engine-v3/tasks/029.json sha256:f925c465d7581e43ffc5d96255573f0ba4fd9012dbeab0871c766927bb36fde6",
+      "docs/superpowers/plans/engine-v3/fixtures/generation.json sha256:7bcf447e13756ce9f9b658867b508d17f7da2b9c5f28d356576f89132e05b0b7"
+    ],
+    "tokenizer": "Pinned input IDs. Scripted letters or decimal output IDs isolate publication from tokenizer decoding.",
+    "layout_precision": "FP16 weights and KV, FP32 activations and raw logits",
+    "workload": "17 prompt IDs, 3 outputs. Scripted chunks 1, 7, 16, 32. Real checkpoint chunk 16.",
+    "seeds": [],
+    "calibration_split": [
+      "uneven"
+    ],
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Commit only matching completed intervals",
+      "expected": "A, B, C at valid lengths 17, 18, 19. No pending token at the length limit. One terminal.",
+      "actual": "All four chunk sizes issued two one-token decode calls after prefill. Replaying the previous operation while a new ticket was active left output, state and pool claims unchanged.",
+      "units": "IDs and KV positions",
+      "negative_control": "Changed epoch, operation, start and count independently. Replayed a consumed ticket. Both first-token stops emitted exactly one terminal event and no ID.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Reject failed or cancelled operations without exposing tentative KV",
+      "expected": "16 valid rows survive a partial final prefill failure. Cancellation publishes no generated ID.",
+      "actual": "Private write failure after four layers rejected late success. Cancellation before commit and during selection produced one cancellation terminal. All claims released after destruction.",
+      "units": "pass/fail",
+      "negative_control": "Forced oversized scratch, invalid generated ID, oversized output and cancellation during a blocked selection. Repeated the scripted suite 25 times and ran it under UndefinedBehaviorSanitizer.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Compare cached generation with uncached CPU recomputation",
+      "expected": "Exact equality on all 151936 raw scores at each of three prefixes",
+      "actual": "IDs 3555, 1521, 279 at lengths 17, 18, 19. Maximum absolute score difference 0 at each position.",
+      "units": "raw logits",
+      "negative_control": "Forbid selection on the intermediate chunk. Require all three emitted event IDs to agree with independently recomputed prefixes.",
+      "status": "passed"
+    },
+    {
+      "criterion": "Run the scripted check without external model or tokenizer dependencies",
+      "expected": "All five enabled tests pass with both optional features off.",
+      "actual": "5/5 passed in a fresh Windows x64 build.",
+      "units": "CTest cases",
+      "negative_control": "Disabled both ENGINE_ADMISSION and ENGINE_REAL_CACHE.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "regression.txt",
+    "repeat.txt",
+    "ubsan.txt",
+    "portable.txt"
+  ],
+  "raw_sha256": {
+    "regression.txt": "61bf0ea2206fdab73d1ee0beddfe23ff305d634d10a1eb59b86b10dc9dade6ff",
+    "repeat.txt": "a8f932268c24d243946bbf7e879852f55a9bca00416e57bbf9a89872bd8413a4",
+    "ubsan.txt": "392e01b57a66f93ae25342738b855d48d17a02eccb30c6ed0ccef3d3e58a8969",
+    "portable.txt": "9e33732b125b00a8ecf0eec833edcef882f6cc588f4e09b605538abd0f7c7b45"
+  },
+  "reproduction": "Follow docs/verification/runtime.md with ENGINE_ADMISSION and ENGINE_REAL_CACHE enabled. Run ctest --test-dir build/runtime -V, then ctest --test-dir build/runtime -R ^generation-commit$ --repeat until-fail:25 --output-on-failure. For UBSan use clang++ -std=c++20 -O1 -g -fno-fast-math -ffp-contract=off -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all -static -pthread -Iinclude -Isrc tests/generation/commit.cpp -o build/runtime/029-ubsan.exe and run it. Local paths in the logs are redacted. For portable.txt configure a separate Release build of tests/runtime with ENGINE_ADMISSION=OFF and ENGINE_REAL_CACHE=OFF, build it and run CTest with --output-on-failure.",
+  "unknowns": [
+    "Recomputation uses the same scalar kernels. The comparison isolates cache and commit behavior.",
+    "No end-to-end text generation, session close, full cancellation matrix, GPU, package qualification or throughput claim."
+  ],
+  "next": "031",
+  "review": {
+    "role": "astra-review",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "independent": true,
+    "verdict": "clear",
+    "scope": "Task 029, Windows x64 CPU development only",
+    "findings": "No P0 or P1 findings. Checked implementation, tests, build wiring, documentation, input and log digests, prerequisite 028 and retained 030 and 164 results.",
+    "recheck": "Reviewer independently reran the Release, UBSan, optional-features-off and checkpoint binaries. Reproduced 3555, 1521, 279 and exact agreement on every raw score.",
+    "residual_risk": "Keep the owner alive until execution returns. Close, cancellation and request reuse orderings remain for 031."
+  }
+}

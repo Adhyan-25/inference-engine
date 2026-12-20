@@ -2,6 +2,8 @@
 
 A cancelled request can still own a live GPU buffer. Give publication and reclamation different conditions. Use one commit owner per request even when many devices contribute.
 
+For tasks 029, 031 and 032, read only the matching task key in [the generation cases](../fixtures/generation.json). These are proposed control traces. They carry no execution result.
+
 |State|Only permitted transition|Evidence to retain|
 |---|---|---|
 |Waiting|Accept into a bounded queue. Expire or reject without holding KV credits.|Submitted time, deadline, terminal reason and no page ownership.|
