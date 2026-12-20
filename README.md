@@ -4,7 +4,8 @@ Phase I starts with the [release contract](docs/architecture/phase-1.md).
 The development target is Windows 11 x64. No platform or package is qualified.
 The current build runs a two-block synthetic transformer in memory. It predicts
 token **5** from input **3**. The separate Windows checks load a pinned
-Qwen2.5-0.5B tokenizer and validate the checkpoint. The public session header
+Qwen2.5-0.5B tokenizer and run [all 24 layers on the CPU](docs/verification/checkpoint.md)
+against a local, independently generated reference. The public session header
 describes the future library API. Interactive generation is still pending.
 
 ## Windows text integration

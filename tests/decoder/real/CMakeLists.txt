@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.25)
+project(real_forward LANGUAGES CXX)
+add_subdirectory(../../model model EXCLUDE_FROM_ALL)
+find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+add_executable(real-forward forward.cpp)
+target_compile_features(real-forward PRIVATE cxx_std_20)
+target_link_libraries(real-forward PRIVATE checkpoint)
+enable_testing()
+add_test(NAME real-forward COMMAND Python3::Interpreter -I -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/check.py" $<TARGET_FILE:real-forward>)
+set_tests_properties(real-forward PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../..")
