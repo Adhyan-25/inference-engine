@@ -14,6 +14,7 @@ endfunction()
 runtime_check(output-queue stream/output.cpp)
 runtime_check(client-events timing/events.cpp)
 runtime_check(request-memory memory/request.cpp)
+runtime_check(contiguous-cache cache/contiguous.cpp)
 
 option(ENGINE_ADMISSION "Include real tokenizer admission checks on Windows" OFF)
 if(ENGINE_ADMISSION)
