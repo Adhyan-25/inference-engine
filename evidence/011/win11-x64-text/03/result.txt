@@ -1,0 +1,27 @@
+Start 3: qwen-text
+
+3: Test command: "C:/Program Files/WindowsApps/PythonSoftwareFoundation.Python.3.10_3.10.3056.0_x64__qbz5n2kfra8p0/python3.10.exe" "-B" "<repo>/tests/text/check.py" "<repo>/build/tokenizer/prompt-check.exe"
+3: Working Directory: <repo>/build/tokenizer
+3: Test timeout computed to be: 10000000
+3: english raw PASS 1 tokens
+3: english single_user PASS 30 tokens
+3: spaces raw PASS 5 tokens
+3: spaces single_user PASS 34 tokens
+3: line_endings raw PASS 6 tokens
+3: line_endings single_user PASS 35 tokens
+3: accents raw PASS 3 tokens
+3: accents single_user PASS 32 tokens
+3: hindi_emoji raw PASS 9 tokens
+3: hindi_emoji single_user PASS 38 tokens
+3: chinese raw PASS 4 tokens
+3: chinese single_user PASS 33 tokens
+3: code raw PASS 12 tokens
+3: code single_user PASS 41 tokens
+3: words raw PASS 10 tokens
+3: words single_user PASS 39 tokens
+3: PASS 22 split controls in both modes, invalid UTF-8, NFC, post-normalization and ID controls
+3/3 Test #3: qwen-text ........................   Passed    1.51 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   2.30 sec

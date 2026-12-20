@@ -1,0 +1,50 @@
+2026-12-20T06:44:24.9522822Z Version: 20261207.648
+2026-12-20T06:44:24.9531696Z Microsoft Windows Server 2022
+2026-12-20T06:44:24.9535293Z Image: windows-2022
+2026-12-20T06:44:24.9536032Z Version: 20261213.394.1
+2026-12-20T06:45:25.0094762Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-20T06:45:25.0100955Z host: x86_64-pc-windows-gnu
+2026-12-20T06:45:25.0101812Z release: 1.90.0
+2026-12-20T06:45:25.0102809Z LLVM version: 20.1.8
+2026-12-20T06:48:04.3444725Z test tests::panic_stays_inside_the_module ... ok
+2026-12-20T06:48:04.3445693Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-20T06:48:04.3450689Z 100% tests passed, 0 tests failed out of 2
+2026-12-20T06:48:05.4869614Z Arch: x86_64
+2026-12-20T06:48:05.4870240Z   Name: api-ms-win-core-synch-l1-2-0.dll
+2026-12-20T06:48:05.4870916Z   Name: KERNEL32.dll
+2026-12-20T06:48:05.4871782Z   Name: api-ms-win-crt-stdio-l1-1-0.dll
+2026-12-20T06:48:05.4873435Z   Name: api-ms-win-crt-runtime-l1-1-0.dll
+2026-12-20T06:48:05.4874229Z   Name: api-ms-win-crt-locale-l1-1-0.dll
+2026-12-20T06:48:05.4875006Z   Name: api-ms-win-crt-heap-l1-1-0.dll
+2026-12-20T06:48:05.4875781Z   Name: api-ms-win-crt-private-l1-1-0.dll
+2026-12-20T06:48:05.4876579Z   Name: api-ms-win-crt-string-l1-1-0.dll
+2026-12-20T06:48:05.4877476Z   Name: api-ms-win-crt-time-l1-1-0.dll
+2026-12-20T06:48:05.4878287Z   Name: api-ms-win-crt-multibyte-l1-1-0.dll
+2026-12-20T06:48:05.4879116Z   Name: api-ms-win-crt-convert-l1-1-0.dll
+2026-12-20T06:48:05.4879875Z   Name: api-ms-win-crt-math-l1-1-0.dll
+2026-12-20T06:48:05.4880728Z   Name: ntdll.dll
+2026-12-20T06:48:05.4881600Z   Name: api-ms-win-crt-environment-l1-1-0.dll
+2026-12-20T06:48:05.4882352Z   Name: USERENV.dll
+2026-12-20T06:48:05.4883060Z   Name: WS2_32.dll
+2026-12-20T06:48:05.4883674Z   Name: bcryptprimitives.dll
+2026-12-20T06:48:05.4974640Z PASS installed source API: request, event and callback
+2026-12-20T06:48:05.5056860Z Synthetic CPU diagnostic | input 3 | score[3] 31.999996 | score[5] 63.999992 | token 5
+2026-12-20T06:48:05.5371430Z PASS mini text: IDs 1 2 3 4 5, NFC, Hindi, Chinese, emoji, bounds, invalid inputs, 16 lifecycles
+2026-12-20T06:48:05.7036755Z Rejected GPU
+2026-12-20T06:48:05.7037650Z Rejected machine
+2026-12-20T06:48:05.7038371Z Rejected build path
+2026-12-20T06:48:05.7040440Z api-consumer x86_64 KERNEL32.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-environment-l1-1-0.dll
+2026-12-20T06:48:05.7043758Z engine-diagnostic x86_64 KERNEL32.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll api-ms-win-crt-environment-l1-1-0.dll
+2026-12-20T06:48:05.7048020Z text-consumer x86_64 api-ms-win-core-synch-l1-2-0.dll KERNEL32.dll api-ms-win-crt-stdio-l1-1-0.dll api-ms-win-crt-runtime-l1-1-0.dll api-ms-win-crt-locale-l1-1-0.dll api-ms-win-crt-heap-l1-1-0.dll api-ms-win-crt-private-l1-1-0.dll api-ms-win-crt-string-l1-1-0.dll api-ms-win-crt-time-l1-1-0.dll api-ms-win-crt-multibyte-l1-1-0.dll api-ms-win-crt-convert-l1-1-0.dll api-ms-win-crt-math-l1-1-0.dll ntdll.dll api-ms-win-crt-environment-l1-1-0.dll USERENV.dll WS2_32.dll bcryptprimitives.dll
+2026-12-20T06:48:06.1944619Z api-consumer.exe SHA256 CB48B0B49469A2B5AA26ACD339FFFF13BB641210582CC0B383013E3F709B0BC2
+2026-12-20T06:48:06.1959318Z engine-diagnostic.exe SHA256 C563BE674C024843525E5B9C81B750CCBB864896D75B7CE87537D3A6FD30AA2C
+2026-12-20T06:48:06.1964266Z mini.json SHA256 45EAD0E5711EAC3AF452BFADFE172307A14C75F0A87F69C43C183B7EB8C3DBD2
+2026-12-20T06:48:06.2108857Z text-consumer.exe SHA256 D7BBC76485EB801900BBC5F57A35E20C87294DA9B2859D9AB29D5A48924C7318
+2026-12-20T06:48:08.1768903Z sha256:c6d693e681713e9a6f28e8c7e1a143ad8dede769df9352406e8e68d01c54e822
+2026-12-20T06:48:08.2117546Z sha256:c6d693e681713e9a6f28e8c7e1a143ad8dede769df9352406e8e68d01c54e822 10.0.20348.6019 amd64
+2026-12-20T06:48:08.9599587Z Container network: none
+2026-12-20T06:48:16.2857908Z Microsoft Windows [Version 10.0.20348.6019]
+2026-12-20T06:48:17.0167121Z No native build tools on PATH
+2026-12-20T06:48:17.9807812Z PASS installed source API: request, event and callback
+2026-12-20T06:48:17.9808800Z Synthetic CPU diagnostic | input 3 | score[3] 31.999996 | score[5] 63.999992 | token 5
+2026-12-20T06:48:17.9810767Z PASS mini text: IDs 1 2 3 4 5, NFC, Hindi, Chinese, emoji, bounds, invalid inputs, 16 lifecycles

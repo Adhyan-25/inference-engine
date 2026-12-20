@@ -1,0 +1,70 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "012",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "012-win11-x64-text-03",
+  "prerequisite_results": [
+    "004-win11-x64-tiny-02",
+    "011-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Checked preflight admission, the 4096-position boundary, termination and output delivery on the miniature tokenizer. Both first-token stops delivered one terminal event and no text.",
+  "identity": {
+    "revision": "9180995d81cd3c71443ecdd1105189293e7da2c3",
+    "archive_digests": [],
+    "compiler_flags": "C++20 Release -fno-fast-math -ffp-contract=off -static, cargo build --release --frozen -C target-cpu=x86-64",
+    "dependencies": "Rust 1.90.0 windows-gnu, Tokenizers 0.21.4, LLVM-MinGW 20250613, Clang 20.1.7, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "fancy-regex"
+    ],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "include/inference/events.hpp sha256:1f056e7fc0b5238188da64d329b46f46641892be4ab12764a3e48e09e4f13d56",
+      "src/runtime/session/request.hpp sha256:340a348765da944c865834030a67d22cb7702ad241832c94d11dbf49013b9927",
+      "src/text/limits.hpp sha256:fcf68c68e5144a40bfa89a0861db28ea368d9cd1ab52544cf2f43ce8ae93ee4f",
+      "tests/api/policy.cpp sha256:afb004a743f13310ac22186dfce7b6b1290cd1b7c82d49e3fe8af9c13f899241",
+      "docs/superpowers/plans/engine-v3/tasks/012.json sha256:6d30ab033ce498feaae92a0ab5ab800e5552a498fc627fa82a425321c36840a3"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": null,
+    "workload": "Define output and error policy",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Empty raw input, nonpositive output limit and malformed UTF-8 fail before inference. A stop as the first selected ID returns one final status and no visible text.",
+      "expected": "Specify cancellation, invalid input, unsupported profile, corrupt artifact, memory exhaustion, backend failure, busy session, output failure, stop and output-length completion. Define which events carry text and which end the stream.",
+      "actual": "Checked preflight admission, the 4096-position boundary, termination and output delivery on the miniature tokenizer. Both first-token stops delivered one terminal event and no text.",
+      "units": "pass/fail",
+      "negative_control": "Empty raw input, malformed bytes, invalid output limits, allocation failure, refused delivery and a throwing sink exercised error completion.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "f9d4af697362c9be0f2b3e2ea7219f019fbf78e50e31798ec1d0d3d46f613825"
+  },
+  "reproduction": "Run tools/build/text.ps1, then ctest --test-dir build/tokenizer -V -R output-policy.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed or dataset split.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "010"
+}

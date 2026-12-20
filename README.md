@@ -3,8 +3,17 @@
 Phase I starts with the [release contract](docs/architecture/phase-1.md).
 The development target is Windows 11 x64. No platform or package is qualified.
 The current build runs a two-block synthetic transformer in memory. It predicts
-token **5** from input **3**. The public session header describes the future
-library API. Real checkpoints and text generation are still pending.
+token **5** from input **3**. The separate Windows checks load a pinned
+Qwen2.5-0.5B tokenizer and validate the checkpoint. The public session header
+describes the future library API. Interactive generation is still pending.
+
+## Windows text integration
+
+Run `pwsh -NoProfile -File tools/build/text.ps1 -Provision` once and omit
+`-Provision` for offline builds. This installs a miniature tokenizer test,
+a source API consumer and the CPU diagnostic under `build/text-dist`.
+For the real Qwen text cases, see the [setup and checks](docs/verification/text.md).
+Downloaded weights stay outside Git.
 
 ## Build the CPU diagnostic
 
@@ -57,4 +66,5 @@ The [validation notes](docs/verification/tiny.md) describe the comparisons.
 The [implementation handoff](docs/superpowers/plans/engine-v3/handoff.json)
 lists the evidence and next task. Run `python -B tools/verification/check.py`
 to verify the current records, their prerequisites and the file digests.
-Run 01 preserves the per-task checks. Run 02 covers the integrated build.
+Run 01 preserves the initial checks. Run 02 covers the tiny build, and
+run 03 records the native text and checkpoint work.

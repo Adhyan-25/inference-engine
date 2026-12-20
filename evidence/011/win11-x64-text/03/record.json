@@ -1,0 +1,69 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "011",
+  "route": "text",
+  "profile": "win11-x64-text",
+  "run_id": "011-win11-x64-text-03",
+  "prerequisite_results": [
+    "006-win11-x64-text-03",
+    "009-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "All eight raw and eight fixed single-user traces matched the pinned oracle for rendering, IDs and decoded text. Raw Hello gave 9707. Templated Hello matched all 30 IDs.",
+  "identity": {
+    "revision": "9180995d81cd3c71443ecdd1105189293e7da2c3",
+    "archive_digests": [],
+    "compiler_flags": "C++20 Release -fno-fast-math -ffp-contract=off -static, cargo build --release --frozen -C target-cpu=x86-64",
+    "dependencies": "Rust 1.90.0 windows-gnu, Tokenizers 0.21.4, LLVM-MinGW 20250613, Clang 20.1.7, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "fancy-regex"
+    ],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/text/prompt.hpp sha256:6758cb2c2b192dd72b90cd6503fbd0cedb9e4e1df6a1cb3379b515ad8d89ac35",
+      "tests/text/check.py sha256:0388340449e0b0cce65a579413550c479978eb25aea893742c12f91900c43e95",
+      "tests/text/prompt.cpp sha256:d2a118a4aa44e9a84a64c555a41824ef9a981d173213eb77a39d84f2bd018489",
+      "docs/superpowers/plans/engine-v3/tasks/011.json sha256:fad7d889eda71330c4c65fef394d39c3e25c989c587d32da249460cf57bf7a52"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": null,
+    "workload": "Integrate raw input and the fixed chat template",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Raw “Hello” produces 9707. Chat gives the 30 IDs in the text and token trace. Exercise decomposed accents, invalid bytes and split or injected controls.",
+      "expected": "Render one user message with the pinned default system message and assistant prefix. Reject user control strings before and after normalization. Verify the user portion yields no special IDs. Preserve whitespace and never evaluate arbitrary downloaded templates.",
+      "actual": "All eight raw and eight fixed single-user traces matched the pinned oracle for rendering, IDs and decoded text. Raw Hello gave 9707. Templated Hello matched all 30 IDs.",
+      "units": "pass/fail",
+      "negative_control": "Rejected 22 split controls in both modes, malformed bytes, post-normalization controls and injected special IDs. NFC, spaces, line endings and multilingual cases passed.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "b9c7051785716592fa9e6ce5da91bf79506fa7d5460e35df0fe96542777b14ae"
+  },
+  "reproduction": "Prepare the pinned local snapshot per tools/assets/README.md. Run tools/build/text.ps1 -RealText, then ctest --test-dir build/tokenizer -V -R qwen-text.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed or dataset split.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "012"
+}

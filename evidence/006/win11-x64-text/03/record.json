@@ -1,0 +1,81 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "006",
+  "route": "text",
+  "profile": "win11-x64-text",
+  "run_id": "006-win11-x64-text-03",
+  "prerequisite_results": [
+    "004-win11-x64-tiny-02",
+    "005-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "The installed binary passed multilingual encoding, NFC normalization, decoding and 16 lifecycles without networking or build tools on PATH. Captured the 72 resolved Rust dependency rows and native imports. Disabled Oniguruma and native C++ suffix-array features.",
+  "identity": {
+    "revision": "9180995d81cd3c71443ecdd1105189293e7da2c3",
+    "archive_digests": [],
+    "compiler_flags": "C++20 Release -fno-fast-math -ffp-contract=off -static, cargo build --release --frozen -C target-cpu=x86-64",
+    "dependencies": "Rust 1.90.0 windows-gnu, Tokenizers 0.21.4, LLVM-MinGW 20250613, Clang 20.1.7, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Native Windows 11 x64 development. Independent Windows Server 2022 x64 hosted build with offline Server Core 10.0.20348.6019 x64 container.",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "fancy-regex"
+    ],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "adapters/tokenizer/bridge.h sha256:2bd14272c51202f166c72676b1ea28d21ea8bfac1c6765b2d9c9e27789baa883",
+      "adapters/tokenizer/Cargo.lock sha256:5c5047e0b0be7d7092d9e1b0ef7fff21cf7edba76616f2629989e7e4d8aa8cf5",
+      "adapters/tokenizer/Cargo.toml sha256:e49164403692d846d495c82384a71a4c990432f505cc2f4ff187bb86689e423c",
+      "adapters/tokenizer/codec.hpp sha256:41cac621b38edf6ed4677ec38a844f3ee67b241f4ff580c7448515a9f66ff457",
+      "adapters/tokenizer/rust-toolchain.toml sha256:9cbde07377abdce69bc9580adb0315d52e2a09d6494a2005550a7e6733d9688b",
+      "adapters/tokenizer/src/lib.rs sha256:4008c20d81fe798dc7fd120b108d2cba95519cfad699d33cc1b15ee731fe9a81",
+      "packaging/text/CMakeLists.txt sha256:6aa081d8be8b0b831bb75ea179f62ca319aacf8a668f55535a3158e04ba720a7",
+      "packaging/text/lock.json sha256:d47dc773c7f30af8bec0213fc5f454eb788c76277cda5440357ac3dc9df5ae9d",
+      "packaging/text/mini.json sha256:45ead0e5711eac3af452bfadfe172307a14c75f0a87f69c43c183b7eb8c3dbd2",
+      "tools/build/text.ps1 sha256:288c632768cd14fde3cd854ba406c4302340fd33dba70e3b6ab0b9be6320c89e",
+      "tests/build/text_consumer.cpp sha256:97034061f334522e81731c6f48553d946d503527d4ae1130d335dffba35febb9",
+      "tests/build/offline.ps1 sha256:0ec7b9cc05392b44b669de91be0a037e56253954fb9d5cc4cbf0a9e8694ec5f1",
+      ".github/workflows/text-offline.yml sha256:9572e823fed9e807f7ee55767fabd68f506ca8c0e6c42b291aefe9d73bc15f00",
+      "docs/superpowers/plans/engine-v3/tasks/006.json sha256:e490162bb6a6d27c4ec024bea5cfcb7e7267560b996f0e9d1bf8cbd4384c9dbb"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": null,
+    "workload": "Link the packaged tokenizer immediately",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Move an installed text consumer to a machine without compilers or network. Its multilingual fixture passes. Capture dependency and license lists per target.",
+      "expected": "Lock Rust, Tokenizers 0.21.4, selected features, transitive versions and native build tools. Check Oniguruma and C++ suffix-array dependencies when enabled. Package a local miniature tokenizer. Test allocation, decoding, error handling and shutdown through the native bridge.",
+      "actual": "The installed binary passed multilingual encoding, NFC normalization, decoding and 16 lifecycles without networking or build tools on PATH. Captured the 72 resolved Rust dependency rows and native imports. Disabled Oniguruma and native C++ suffix-array features.",
+      "units": "pass/fail",
+      "negative_control": "Invalid bytes, IDs, output bounds, panic containment and lifecycle checks passed.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt",
+    "licenses.tsv"
+  ],
+  "raw_sha256": {
+    "licenses.tsv": "7813dfa03ec3a2d2c5ce89c549c3b8c3fe4a9a58fce8e737bece50301a0ee098",
+    "result.txt": "bde86d294a1e7655f278217b0e810c88a9c691849ac0d6fde21dd2f0a1769c4e"
+  },
+  "reproduction": "Run tools/build/text.ps1 -Provision, then tools/build/text.ps1 with the locked tools. Dispatch .github/workflows/text-offline.yml. Hosted job https://github.com/Adhyan-25/inference-engine/actions/runs/50592688562/job/156109880188",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed or dataset split.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "008"
+}

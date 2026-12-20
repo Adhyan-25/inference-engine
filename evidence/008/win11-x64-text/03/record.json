@@ -1,0 +1,71 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "008",
+  "route": "text",
+  "profile": "win11-x64-text",
+  "run_id": "008-win11-x64-text-03",
+  "prerequisite_results": [
+    "006-win11-x64-text-03",
+    "007-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "The installed public-header consumer, CPU diagnostic selecting ID 5 for input 3, and miniature tokenizer ran offline on native x64. Import checks passed. Native ARM64 remains open. The API check covers request and event declarations only.",
+  "identity": {
+    "revision": "9180995d81cd3c71443ecdd1105189293e7da2c3",
+    "archive_digests": [],
+    "compiler_flags": "C++20 Release -fno-fast-math -ffp-contract=off -static, cargo build --release --frozen -C target-cpu=x86-64",
+    "dependencies": "Rust 1.90.0 windows-gnu, Tokenizers 0.21.4, LLVM-MinGW 20250613, Clang 20.1.7, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Native Windows 11 x64 development. Independent Windows Server 2022 x64 hosted build with offline Server Core 10.0.20348.6019 x64 container.",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [
+      "fancy-regex"
+    ],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "tests/build/api/CMakeLists.txt sha256:4f599a6c3fe017711e4409ecd6ac878541d2c354f23556be9a496da3b8e0e64e",
+      "tests/build/api/main.cpp sha256:e8bc8e1f97bd07f4ad6cd96b643a0f1e81a33bf395edb2c45e9fa25536e73116",
+      "tests/build/inspect_package.py sha256:a76f0e641fad40adb93eb05036e4a82a1a2a0b3cd7bd1e57d501b71fafd9ce3a",
+      "tests/build/offline.ps1 sha256:0ec7b9cc05392b44b669de91be0a037e56253954fb9d5cc4cbf0a9e8694ec5f1",
+      ".github/workflows/text-offline.yml sha256:9572e823fed9e807f7ee55767fabd68f506ca8c0e6c42b291aefe9d73bc15f00",
+      "docs/superpowers/plans/engine-v3/tasks/008.json sha256:b5df47758417a8634eece999b82493d91d0024cbeb309a446b8c5e0d05a87a1b"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": null,
+    "workload": "Start portable integration checks",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "An accidental CUDA dependency, build-tree path or wrong-architecture library breaks the test. A build-only lane is labeled as such.",
+      "expected": "Run the diagnostic, installed API consumer and text smoke test without a GPU SDK. Start with x86-64 and one independent native ARM64 lane as soon as available. Check build dependencies and record runner identities.",
+      "actual": "The installed public-header consumer, CPU diagnostic selecting ID 5 for input 3, and miniature tokenizer ran offline on native x64. Import checks passed. Native ARM64 remains open. The API check covers request and event declarations only.",
+      "units": "pass/fail",
+      "negative_control": "Inspection rejected nvcuda.dll, an ARM64 machine type and an embedded UTF-16 build path.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "bde86d294a1e7655f278217b0e810c88a9c691849ac0d6fde21dd2f0a1769c4e"
+  },
+  "reproduction": "Run tools/build/text.ps1 -Provision, then tools/build/text.ps1 with the locked tools. Dispatch .github/workflows/text-offline.yml. Hosted job https://github.com/Adhyan-25/inference-engine/actions/runs/50592688562/job/156109880188",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed or dataset split.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "009"
+}
