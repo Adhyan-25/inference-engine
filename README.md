@@ -2,11 +2,32 @@
 
 Phase I starts with the [release contract](docs/architecture/phase-1.md).
 The development target is Windows 11 x64. No platform or package is qualified.
-The current build runs a two-block synthetic transformer in memory. It predicts
-token **5** from input **3**. The separate Windows checks load a pinned
-Qwen2.5-0.5B tokenizer and run [all 24 layers on the CPU](docs/verification/checkpoint.md)
-against a local, independently generated reference. The public session header
-describes the future library API. Interactive generation is still pending.
+The [Windows CLI](apps/cli/README.md) and [C++ API](include/inference/cpu.hpp)
+generate local text with Qwen2.5-0.5B-Instruct on CPU. The
+[checkpoint tests](docs/verification/checkpoint.md) compare all 24 layers
+against a separate offline reference. The lightweight two-block diagnostic
+predicts token **5** from input **3** without a model download.
+
+## Run the CPU model
+
+Prepare the [five pinned files](tools/assets/README.md) and the text build
+below. With the locked LLVM-MinGW tools, Ninja, CMake and Python on PATH,
+run these commands in PowerShell from the repository root.
+
+```powershell
+cmake -S packaging/cpu -B build/cpu -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release -DENGINE_CPU_TESTS=ON
+cmake --build build/cpu
+ctest --test-dir build/cpu -V
+./build/cpu/inference.exe --model assets/weights/qwen2.5-0.5b --inspect
+./build/cpu/inference.exe --model assets/weights/qwen2.5-0.5b --chat --max-output 16
+```
+
+The session admits one request at a time. It uses a default 1,536 MiB cap,
+a 256 MiB tokenizer allowance and 32-token prefill chunks. Its memory plan
+includes explicit allowances for private allocations. Keep the session
+handle alive through calls and callbacks. Logical close is idempotent. Read
+the report once generation returns. Only committed non-stop IDs enter the
+report. Optional scores are the last raw row, before filtering.
 
 ## Windows text integration
 
