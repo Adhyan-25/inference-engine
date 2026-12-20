@@ -1,0 +1,27 @@
+{
+  "id": "185",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Measure the FP16 storage choice against original weights",
+  "requires": [
+    "047",
+    "059"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/quality.md",
+    "spec/assets.md"
+  ],
+  "locations": [
+    "tools/evaluation/",
+    "docs/verification/quality/"
+  ],
+  "work": "On the CPU release candidate measure BF16-to-FP16 drift on the pinned validation split. Compare the identical tokenizer and contexts. Check language-quality loss separately from same-storage numerical error.",
+  "accept": "A source-relative perplexity rise above 0.5% blocks the proposed FP16 quality profile. Report high-margin changes and exact label coverage. Preserve the independently measured engine-fidelity result.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

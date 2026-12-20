@@ -1,0 +1,27 @@
+{
+  "id": "113",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Define graph identity and leases",
+  "requires": [
+    "165",
+    "181"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/plan.md",
+    "spec/composition.md"
+  ],
+  "locations": [
+    "src/backends/cuda/graphs/",
+    "tests/device/graph_keys/"
+  ],
+  "work": "Use the same CUDA service configuration verified at 181. Key by device, model, plan, kernels, precision, batch bucket, cache layout and verification width. Start with buckets 1, 2 and 4. Assign each leased slot fixed addresses for inputs, page tables, outputs and temporary memory.",
+  "accept": "A changed layout or generation misses the cache. Hybrid plans capture only the eligible GPU segment. An active slot cannot be overwritten, evicted or reused until its completion event.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

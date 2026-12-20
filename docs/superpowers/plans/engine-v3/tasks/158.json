@@ -1,0 +1,27 @@
+{
+  "id": "158",
+  "phase": 3,
+  "milestone": "M19",
+  "title": "Publish the engineering handbook",
+  "requires": [
+    "157"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/demo.md",
+    "spec/qualification.md"
+  ],
+  "locations": [
+    "docs/architecture/",
+    "docs/formats/",
+    "docs/operations/"
+  ],
+  "work": "Document one request and cancellation, weight bytes, KV indexing, kernel selection, memory lifetimes, scheduler deadlines and rank failure. Record alternatives, tradeoffs and reasons for disabling features.",
+  "accept": "A reviewer can reconstruct one packed row and trace one token from prompt through delivery. A second person can diagnose a forced memory refusal from the report.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "low",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

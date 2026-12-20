@@ -1,0 +1,27 @@
+{
+  "id": "049",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Record one controlled performance comparison",
+  "requires": [
+    "048",
+    "171"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/local-bench.md",
+    "spec/workloads.md"
+  ],
+  "locations": [
+    "benchmarks/workloads/",
+    "docs/benchmarks/"
+  ],
+  "work": "Use identical prompt IDs, precision and output lengths for matched comparisons. Measure the CPU baseline on every row. Follow the benchmark contract. Record an external engine baseline in a separate process and label any mismatches.",
+  "accept": "Record cold and warm latency, first token, TPOT, longest visible pause, throughput and peak memory. Publish mismatched formats separately. Timing never excuses a failed correctness test.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "017",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "017-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "003-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "All finite half encodings, BF16 patterns, adjacent half midpoints and FP modes checked on x64. Independent review cleared. Other architectures explicitly rejected by this worker guard.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/core/numeric/precision.hpp sha256:8a5b7acae9dde08d6ae540791fd2fec1cc8688d4d83c0d5da8c27e7777dfba15",
+      "tests/numeric/precision.cpp sha256:bf48e87899fe2e4b39d07357466fb8e08b53d342f55da70def8fde31efd8c952",
+      "cmake/Portable.cmake sha256:060e55f9959a681e052d5f9f135ff154e9aa0fc06d644a516bb3129df8f4e708",
+      "docs/superpowers/plans/engine-v3/tasks/017.json sha256:f077cfd2975d0e0708c5bbd08f8cfee603c3eb168f9b6d7d8b18140455bbed0c"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Fix precision and floating-point behavior",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Exhaust all finite half patterns. Check signed zero, tie, subnormal, maximum, overflow and nonfinite inputs. Reject unsupported execution modes explicitly.",
+      "expected": "Read little-endian BF16, widen to FP32 and convert in software to FP16 with round-to-nearest-even. Disable unsafe reassociation and FP contraction for the scalar reference. Check rounding and subnormal handling on each worker. Restore any caller state changed by the engine.",
+      "actual": "All finite half encodings, BF16 patterns, adjacent half midpoints and FP modes checked on x64. Independent review cleared. Other architectures explicitly rejected by this worker guard.",
+      "units": "pass/fail",
+      "negative_control": "Nonfinite values, overflow at 65520, invalid rounding mode and subnormal flush controls rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"precision\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "019"
+}

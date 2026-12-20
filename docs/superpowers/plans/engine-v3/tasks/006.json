@@ -1,0 +1,28 @@
+{
+  "id": "006",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Link the packaged tokenizer immediately",
+  "requires": [
+    "004",
+    "005"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "adapters/tokenizer/",
+    "tests/build/",
+    "packaging/"
+  ],
+  "work": "Lock Rust, Tokenizers 0.21.4, selected features, transitive versions and native build tools. Check Oniguruma and C++ suffix-array dependencies when enabled. Package a local miniature tokenizer. Test allocation, decoding, error handling and shutdown through the native bridge.",
+  "accept": "Move an installed text consumer to a machine without compilers or network. Its multilingual fixture passes. Capture dependency and license lists per target.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

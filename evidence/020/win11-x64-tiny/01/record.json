@@ -1,0 +1,63 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "020",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "020-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "019-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Normalization, SiLU and product, down projection and residual matched hand values and b0 oracle through output. Large finite inputs exercised up to 1e30.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/backends/cpu/feed_forward.hpp sha256:3109864882b0a9bbf81a47eb667f950516b7c06de236a37075a14c35c66c0899",
+      "src/backends/cpu/scalar.hpp sha256:60c77d7be06449d280643b43f6a748cef8c4f226a7ccd3d8de59837ceec8b045",
+      "tests/operators/ffn.cpp sha256:d9e4908c2198a6db229eb5a6fe38569a52603c55c9ff6b2b6f5a3e41f66e48ca",
+      "docs/superpowers/plans/engine-v3/tasks/020.json sha256:f09a2ff8054a5587a7bc3881cdfbcac704f26c0d866c32ea98361dffe2253b42"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Implement normalization and feed-forward math",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Constant, zero, negative and large finite inputs pass the operator tests. A deliberately incorrect residual order is caught before final logits.",
+      "expected": "Apply RMS normalization with epsilon 0.000001. Implement SiLU, elementwise gate multiplication, the down projection and residual ordering. Retain individual intermediate outputs in validation mode only.",
+      "actual": "Normalization, SiLU and product, down projection and residual matched hand values and b0 oracle through output. Large finite inputs exercised up to 1e30.",
+      "units": "pass/fail",
+      "negative_control": "Replacing the residual with normalized inputs failed at block output.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"feed-forward\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "023"
+}

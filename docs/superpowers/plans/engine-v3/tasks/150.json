@@ -1,0 +1,27 @@
+{
+  "id": "150",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Define isolation before wider access",
+  "requires": [
+    "108"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/service.md",
+    "spec/failures.md"
+  ],
+  "locations": [
+    "src/service/policy/",
+    "tests/service/isolation/",
+    "docs/operations/"
+  ],
+  "work": "Keep loopback binding explicit. For an external deployment require authenticated connections, encrypted transport, per-client quotas, body limits, private model selection, isolation domains and redacted traces. Review the deployment separately.",
+  "accept": "Unauthenticated, over-quota and out-of-domain requests receive no shared state. Enforce limits before expensive tokenization. Keep external exposure disabled without proof.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

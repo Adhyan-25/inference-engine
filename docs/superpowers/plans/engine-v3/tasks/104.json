@@ -1,0 +1,27 @@
+{
+  "id": "104",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Select prompt chunks by remaining slack",
+  "requires": [
+    "183",
+    "173"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "src/runtime/scheduler/deadlines/",
+    "tests/scheduler/"
+  ],
+  "work": "Estimate remaining work and client delivery allowance from joint traces. Prioritize due decode. Fit prompt chunks of 16, 32, 64 or 128 into measured slack. Age bypassed prompts. Pause admissions if no safe schedule remains.",
+  "accept": "With 12 ms available, 11 ms of compute plus 2 ms of dispatch forces a smaller chunk. Unknown shapes run isolated. Save misses and starvation counters.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "031",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Order cancellation against publication",
+  "requires": [
+    "029",
+    "030"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/session/",
+    "tests/lifecycle/"
+  ],
+  "work": "Cancel before commit suppresses the tentative step. Cancel after commit preserves delivered text and drops queued, undelivered events. A final status chosen under the state lock wins once. Retire the epoch and quarantine buffers until outstanding work finishes.",
+  "accept": "Force each ordering with a controlled completion, including cancel during prefill, after selection and during close. A second request or close cannot reuse in-flight memory.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

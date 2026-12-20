@@ -1,0 +1,27 @@
+{
+  "id": "045",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Freeze identity before verification",
+  "requires": [
+    "036"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/qualification.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "docs/support/",
+    "packaging/",
+    "docs/releases/"
+  ],
+  "work": "Finalize archive contents, notices, signing where applicable and runtime dependencies. Record source revision, archive digest, compiler flags, host and target triples, tokenizer lock, tested OS and CPU floor. Add device, driver and image list for CUDA.",
+  "accept": "Create a separate evidence record per package and backend. Inspect the architecture and dependencies of every binary. A change to any packaged library invalidates the previous archive’s sign-off for the new build.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "low",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

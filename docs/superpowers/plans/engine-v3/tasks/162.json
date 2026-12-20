@@ -1,0 +1,27 @@
+{
+  "id": "162",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Freeze the real-model reference",
+  "requires": [
+    "010",
+    "014"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tools/reference/qwen/",
+    "tests/fixtures/qwen/"
+  ],
+  "work": "Independently decode the pinned source. Compare FP32 over widened BF16 with FP32 over rounded FP16 weights and rounded KV. Record exact rounding points, teacher-forced IDs and private reference environment.",
+  "accept": "Two generations in the locked environment agree. The stored-precision path and source-quality path have distinct identities and artifacts.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

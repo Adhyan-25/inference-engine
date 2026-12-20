@@ -1,0 +1,3 @@
+Six distinct planned CPU rows: PASS
+Duplicated x64 row rejected: PASS
+Premature qualification rejected: PASS

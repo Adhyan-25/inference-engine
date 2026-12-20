@@ -1,0 +1,7 @@
+Start  2: linear
+
+2: Test command: "<repo>/build/release-check/linear.exe"
+2: Working Directory: <repo>/build/release-check
+2: Test timeout computed to be: 10000000
+2: PASS nonsquare projection, bias, residual, 7 widths, embedding, Q and selected tied logits
+ 2/14 Test  #2: linear ...........................   Passed    0.15 sec

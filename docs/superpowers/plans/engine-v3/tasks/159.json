@@ -1,0 +1,27 @@
+{
+  "id": "159",
+  "phase": 3,
+  "milestone": "M19",
+  "title": "Assemble the benchmark record",
+  "requires": [
+    "157"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/demo.md",
+    "spec/qualification.md"
+  ],
+  "locations": [
+    "docs/benchmarks/",
+    "benchmarks/reports/",
+    "docs/decisions/"
+  ],
+  "work": "Bundle workload digests, calibration choices, run manifests, raw events and instructions for regenerating memory, latency and quality figures. Include matched external competitors and explain every mismatch.",
+  "accept": "A separate replay reproduces selected IDs, counts and comparisons. Every headline number names the hardware, build, profile, model precision and baseline.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "low",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

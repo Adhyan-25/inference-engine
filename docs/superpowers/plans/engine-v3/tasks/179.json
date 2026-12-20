@@ -1,0 +1,31 @@
+{
+  "id": "179",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Prevent performance regressions from shipping silently",
+  "requires": [
+    "108",
+    "171"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/statistics.md",
+    "spec/failures.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "tail_drift"
+  ],
+  "locations": [
+    "benchmarks/regression/",
+    "docs/operations/performance/"
+  ],
+  "work": "Retain a last-known-good trace by artifact and hardware. Repeat paired runs after changes to compiler, kernels, memory layout or scheduler. Isolate environmental drift before making a regression claim.",
+  "accept": "A synthetic 4% gap regression is flagged. An unchanged trace passes. Inconclusive or drifted comparisons retain the known-good profile and require new data.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

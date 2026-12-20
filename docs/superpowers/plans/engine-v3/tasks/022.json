@@ -1,0 +1,26 @@
+{
+  "id": "022",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Implement causal grouped attention",
+  "requires": [
+    "021"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cpu/",
+    "tests/attention/"
+  ],
+  "work": "Map each query head to its KV group. Scale by the inverse square root of head width, mask future keys and use stable FP32 softmax. Process one query row at a time to bound scratch. Include the current token.",
+  "accept": "Changing a future token cannot affect an earlier row. Heads 6 and 7 access different KV groups in the synthetic real-shape fixture. Large scores remain finite and probabilities sum to one within tolerance.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

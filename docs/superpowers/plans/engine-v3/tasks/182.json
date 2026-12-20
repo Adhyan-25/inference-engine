@@ -1,0 +1,27 @@
+{
+  "id": "182",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Close the 7B quality decision on untouched examples",
+  "requires": [
+    "076",
+    "089"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/quality.md",
+    "spec/assets.md"
+  ],
+  "locations": [
+    "tools/evaluation/",
+    "docs/verification/quality/"
+  ],
+  "work": "Lock the selected format, model, tokenizer, placement and precision after screening. Score untouched WikiText test windows and the frozen task suite once. Separate engine errors from the storage change.",
+  "accept": "Report exact target count, relative perplexity, per-family new failures and provenance. Reject a quality miss even if the latency result wins. A retry needs a fresh holdout.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

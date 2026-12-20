@@ -1,0 +1,27 @@
+{
+  "id": "069",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Verify the 7B model contract",
+  "requires": [
+    "060"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/cuts.md"
+  ],
+  "locations": [
+    "assets/manifests/",
+    "src/models/qwen2/config/",
+    "tests/model/"
+  ],
+  "work": "Pin the 7B revision, tokenizer and control IDs. Record token-byte correspondence for future draft trials. Check the index, four shards and 339 physical tensors. Require 28 blocks, width 3,584, MLP 18,944, 28 query heads, four KV heads of width 128 and an untied 152,064-row head.",
+  "accept": "All 7,615,616,512 parameters reconcile. A duplicate role across shards, missing shard, wrong bias or accidental tying fails before conversion.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

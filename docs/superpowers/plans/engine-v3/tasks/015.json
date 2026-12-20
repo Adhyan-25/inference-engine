@@ -1,0 +1,27 @@
+{
+  "id": "015",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Add real-model anchors",
+  "requires": [
+    "011",
+    "162"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/fixtures/qwen/",
+    "tools/reference/"
+  ],
+  "work": "Choose a short raw prompt, a templated prompt and an uneven-length sequence. Save selected intermediate rows at the first, middle and last layers plus the final full logit row. Keep calibration and held-out prompts separate. Include near ties and an input crossing a chunk boundary.",
+  "accept": "Manifest records checkpoint, input IDs, position, oracle revision and rounding rules. Tests can compare one layer without loading the entire reference runtime.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "180",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Close a capacity failure without fabricating a benchmark",
+  "requires": [
+    "187"
+  ],
+  "needs": "design",
+  "read": [
+    "spec/cuts.md",
+    "spec/capacity.md",
+    "fixtures/cuts.json"
+  ],
+  "locations": [
+    "docs/experiments/infeasible/",
+    "tests/placement/refusals/"
+  ],
+  "work": "Use validated dimensions and a declared directory estimate. Confirm against an actual directory only if available. Record the declared allowance, disqualified rows, first binding constraint and smallest changed assumption that could make a row feasible. Separate arithmetic impossibility from a failed real reservation and from unavailable hardware.",
+  "accept": "Show independent byte reconciliation and an explicit smaller-model or smaller-context offer. No 7B execution or speed claim follows from an empty grid.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

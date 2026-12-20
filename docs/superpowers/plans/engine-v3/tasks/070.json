@@ -1,0 +1,27 @@
+{
+  "id": "070",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Extend the mapped artifact to untied 7B shards",
+  "requires": [
+    "069",
+    "186"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/cuts.md",
+    "spec/working-set.md"
+  ],
+  "locations": [
+    "docs/formats/mapped.md",
+    "src/store/manifest/"
+  ],
+  "work": "Record magic, version, flags, little-endian fields, model and tokenizer identity, tensor roles, aliases, logical and padded shapes, layouts, offsets and digests. Align segment starts to 4 KiB and internal planes to 128 bytes.",
+  "accept": "An independent reader rejects wrong versions, alias cycles, overflow, illegal overlap, a missing finish record and trailing bytes. Count padding in the exact extent.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

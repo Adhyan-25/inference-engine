@@ -1,0 +1,27 @@
+{
+  "id": "161",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Predict from in-memory tensors",
+  "requires": [
+    "016",
+    "023"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/decoder/tiny/",
+    "tests/negative/"
+  ],
+  "work": "Use the tiny oracle and both frozen models without a file loader, text adapter, driver or installed package. Run the full uncached forward pass, then repeat the four mutations against test-only operators.",
+  "accept": "Input 3 selects 5, the tie selects 4, all scores pass, and every mutation fails at its named intermediate.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

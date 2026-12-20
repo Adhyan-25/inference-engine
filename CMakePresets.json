@@ -1,0 +1,64 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "diagnostic",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "verify",
+      "inherits": "diagnostic",
+      "cacheVariables": {
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "windows-llvm",
+      "inherits": "verify",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "ENGINE_LOCKED_LLVM": "ON",
+        "CMAKE_RC_COMPILER": "llvm-windres"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "diagnostic",
+      "configurePreset": "diagnostic"
+    },
+    {
+      "name": "verify",
+      "configurePreset": "verify"
+    },
+    {
+      "name": "windows-llvm",
+      "configurePreset": "windows-llvm"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "verify",
+      "configurePreset": "verify",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-llvm",
+      "configurePreset": "windows-llvm",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

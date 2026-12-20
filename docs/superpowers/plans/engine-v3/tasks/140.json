@@ -1,0 +1,28 @@
+{
+  "id": "140",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Select a topology per workload",
+  "requires": [
+    "128",
+    "136",
+    "139"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/distributed/compare/",
+    "docs/decisions/topology.md"
+  ],
+  "work": "At fixed hardware and workload compare feasible replicas, tensor groups and pipelines. Measure strong scaling at fixed work separately from maximum SLO-compliant goodput. Account for total device time and memory.",
+  "accept": "Report the winning configuration, confidence limits, infeasible alternatives and capacity-only cases. Repeat failure tests on the selected topology.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

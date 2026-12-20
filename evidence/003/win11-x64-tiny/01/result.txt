@@ -1,0 +1,26 @@
+[1/2] Building CXX object CMakeFiles/tensor-views.dir/tests/core/view.cpp.obj
+[2/2] Linking CXX executable tensor-views.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: tensor-views
+
+1: Test command: "<repo>/build/windows-llvm/tensor-views.exe"
+1: Working Directory: <repo>/build/windows-llvm
+1: Test timeout computed to be: 10000000
+1: PASS checked arithmetic, exact byte 28, short buffer 27, padded slices and frozen storage
+1/1 Test #1: tensor-views .....................   Passed    0.19 sec
+
+The following tests passed:
+	tensor-views
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.21 sec

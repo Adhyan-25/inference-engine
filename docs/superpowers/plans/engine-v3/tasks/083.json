@@ -1,0 +1,26 @@
+{
+  "id": "083",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Pipeline two prompt buffers",
+  "requires": [
+    "082"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/local-bench.md"
+  ],
+  "locations": [
+    "src/runtime/placement/pipeline/",
+    "tests/hybrid/overlap/"
+  ],
+  "work": "Use two pinned host buffers, a copy stream and a compute stream. Wait for a free slot, then copy after CPU production. Launch a GPU chunk after its copy and prior GPU cache writes. Release each buffer after its last reader.",
+  "accept": "Compare chunks 1, 16, 32 and 128 with serialized execution. Inject late copies, reused slots and cancellation. No next decode begins before its required ID.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

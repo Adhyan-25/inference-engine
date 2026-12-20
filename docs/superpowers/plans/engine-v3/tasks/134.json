@@ -1,0 +1,26 @@
+{
+  "id": "134",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Partition the projections",
+  "requires": [
+    "133"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/distributed/tensor/",
+    "tests/distributed/linear/"
+  ],
+  "work": "Divide Q, K, V, gate and up by output rows. Divide attention output and down projection by input columns. Keep the residual stream replicated. Apply each bias once and preserve positional semantics.",
+  "accept": "Reconstruct tiny matrices and compare with an unsharded pass. Check the final partial tile, group scales, local heads and post-reduction residuals.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

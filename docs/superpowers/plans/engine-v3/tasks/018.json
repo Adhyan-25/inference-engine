@@ -1,0 +1,32 @@
+{
+  "id": "018",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Plan the load, then materialize weights",
+  "requires": [
+    "010",
+    "017"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/memory.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "cpu_exact"
+  ],
+  "locations": [
+    "src/runtime/planning/",
+    "src/store/weights/",
+    "tests/memory/"
+  ],
+  "work": "Account for each aligned weight once plus the live tokenizer, read tile, conversion tile, metadata and scratch. Verify peak fit before allocating weights. Convert bounded tiles directly into the chosen storage. Verify consumed bytes against the pinned identity and release temporary storage.",
+  "accept": "One byte below the fixed plan fails before a large allocation. Bad values report role and offset. Forced allocation failure or changed bytes leave no live model.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

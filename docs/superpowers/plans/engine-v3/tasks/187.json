@@ -1,0 +1,27 @@
+{
+  "id": "187",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Reject infeasible splits before checkpoint preparation",
+  "requires": [
+    "003"
+  ],
+  "needs": "design",
+  "read": [
+    "spec/cuts.md",
+    "spec/capacity.md",
+    "fixtures/cuts.json"
+  ],
+  "locations": [
+    "docs/experiments/capacity.md",
+    "tests/memory/screen/"
+  ],
+  "work": "From fixed 7B dimensions, compute a rigorous payload floor for each declared precision and cut. Take the net allowances and slot shapes as inputs. Include per-slot KV rounding. Use exact byte arithmetic. Do this before downloads or tuning.",
+  "accept": "Regenerate all 18 format and slot rows in fixtures/cuts.json. An empty range rules out only the specified layout and budget. A positive range authorizes later checks. No completion here proves actual memory availability.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

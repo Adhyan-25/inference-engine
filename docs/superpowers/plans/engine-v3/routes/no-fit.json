@@ -1,0 +1,9 @@
+{
+  "route": "no-fit",
+  "title": "Close an infeasible 7B study",
+  "scope": "For declared estimates with no legal cut. No model downloads. Keep deployment unknown until budgets and metadata are verified.",
+  "goals": [
+    "180"
+  ],
+  "order": ["001","002","003","187","180"]
+}

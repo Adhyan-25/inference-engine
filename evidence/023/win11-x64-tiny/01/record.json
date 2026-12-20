@@ -1,0 +1,67 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "023",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "023-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "020-win11-x64-tiny-01",
+    "022-win11-x64-tiny-01",
+    "163-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "All 64 asymmetric final scores matched. Tied projection chose 61. Identity diagnostic predicted 5. Independent review cleared.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "tiny-v1",
+    "file_digests": [
+      "src/models/qwen2/decoder.hpp sha256:8304c8d71d110b78c81574ae5b4bdee240d5e18d0392e65fdc7bac5094f320dd",
+      "src/runtime/sampling/greedy.hpp sha256:d901dc4494d1afb4240e1c2a533dc951a1e806ee67f0129dacccb3b56fbff833",
+      "tests/decoder/fixture.hpp sha256:661afa85d3a920f1761b3ae627a77cb0a31d0e2dbed997fc9cdc2321d14d068c",
+      "tests/decoder/greedy.cpp sha256:7ad029bc2c99230aae16512dccb02cf5cb85279bfdcacd843b76a6d6be23805b",
+      "apps/diagnostic/main.cpp sha256:4c22541e681356dc3d8afbb7289f9cbf9de4519b15b9d683b71d41ebd995c762",
+      "docs/superpowers/plans/engine-v3/tasks/023.json sha256:fe233f548e3c8e87ae4c2d920335d2965cc3158805b786aa6c8e33bf40d1c5cc"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Row-major FP32 fixtures, FP16-representable weights, storage-rounded FP16 KV for the matched path",
+    "workload": "Assemble a single decoder and greedy selector",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Compare unfiltered scores. A padded maximum cannot win. Exercise an empty valid set, nonfinite values, exact ties and both stop IDs.",
+      "expected": "Apply both residuals, final normalization and tied output projection in one backend-neutral definition. Retain the final required score row. Check all scores for nonfinite values. Apply the fixture-specific valid-ID mask and choose the lowest ID on a tie.",
+      "actual": "All 64 asymmetric final scores matched. Tied projection chose 61. Identity diagnostic predicted 5. Independent review cleared.",
+      "units": "pass/fail",
+      "negative_control": "Empty mask, masked nonfinite, padded maximum, exact tie, malformed layer, bad ID and both stop IDs checked.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"decoder|diagnostic\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "161"
+}

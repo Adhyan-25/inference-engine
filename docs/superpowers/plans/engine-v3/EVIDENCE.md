@@ -1,0 +1,17 @@
+# How to use and validate a task result
+
+A task is identified by a three-digit string. Its number is stable across routes. The first 160 IDs preserve v2 numbering. Task 059 moves into CPU quality checks. The synthetic portion of 024 moves to 161 and the real part of 014 to 162. Tasks 163–187 add missing decisions and tests. All proposed source locations are future work.
+
+**Routing.** Select one route and a profile. A task needs every direct `requires` item, each edge from the route's `also_requires`, and the matching branch of `requires_by_provider` when present. The route already supplies a valid order. At each `repeat_on_provider` gate require fresh or matching native evidence for the listed tasks on that provider. These checks reuse task IDs with a different evidence scope. Milestones group work by purpose. Route completion never grants a broader claim. The `needs` field describes the task itself. Prerequisite resources accumulate across the route.
+
+- The default service and release profiles are eager CPU. For an accelerator, require its native route before 181. For any optional feature add its verification route before 174. Require the chosen combination before 154 and 155 on any tail claim. Insert successful 155 before 157 only if advertising verified p99.
+- For example a CUDA prefix plus graph release combines graphs-prefix, reliability and release. Repeat prefix tests on the selected device, evaluate the full combination at 174, then confirm latency on that exact candidate if claimed. Device, precision, feature or package changes invalidate affected evidence.
+- An unavailable requirement stays blocked. A simulated result cannot satisfy a physical test. A valid experiment can disprove an optimization. Record the experiment as complete with a negative decision while leaving the feature disabled. A no-fit report closes only that capacity question.
+
+**Record one result per scope.** [record-template.json](record-template.json) is an empty example of the required fields. Preserve unfilled values as unknown. Future evidence belongs under `evidence/<task>/<profile>/<run>/` outside the planning pack. Record a reason for each missing or inapplicable field. Keep evidence immutable and refer to it by digest or stable ID. Do not copy private prompts, model weights or full raw traces into the task index.
+
+**Acceptance.** Include the criterion, actual observation, units, seed, comparison method, independent reference and negative control. A pass needs the relevant raw output and an independent reproduction path. A release-qualified label needs a native installed archive, explicit backend identity and all applicable checks. Distinguish planned, build-only, simulated, native-tested, failed and release-qualified support. Completion of a review is never implementation evidence.
+
+**Invalidation.** Bind dependent records to exact prerequisite result IDs. If an input, kernel, compiler, placement, policy or dependency changes, retain historical results and reopen affected downstream tests. Reuse a result across profiles only when its declared scope is unchanged. The same numerical fixture can be reused across machines. A device timing cannot.
+
+**Handoff.** Record the route, next unresolved ID, profile, completed evidence IDs, missing evidence and one concrete next action. Keep the task definition immutable during evaluation. Changes to an acceptance criterion need a new plan revision and fresh held-out data.

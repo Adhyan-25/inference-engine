@@ -1,0 +1,26 @@
+{
+  "id": "130",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Prove collective ordering",
+  "requires": [
+    "129"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/distributed/transport/",
+    "tests/distributed/collectives/"
+  ],
+  "work": "Wrap communication streams and completion events behind a transport interface. Start with broadcast and sum. Fix rank order, count, dtype and reduction sequence. Run test vectors and deliberately delay one rank.",
+  "accept": "The trace agrees on every operation and group generation. An event from an old group cannot satisfy an active step. The host handles a slow rank without duplicate launches.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

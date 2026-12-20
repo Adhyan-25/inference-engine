@@ -1,0 +1,27 @@
+{
+  "id": "152",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Exercise rollout and rollback",
+  "requires": [
+    "151"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/service.md",
+    "spec/failures.md"
+  ],
+  "locations": [
+    "packaging/",
+    "tests/install/upgrade/",
+    "docs/operations/rollback.md"
+  ],
+  "work": "Freeze every candidate and its approved features. Start in isolation, verify fixtures, warm the worst supported shape and drain before changing incompatible layouts. Test restoring the previous image and its model manifest.",
+  "accept": "An incompatible graph, backend or model generation is rejected. A clean rollback restores the previous output contract. Record elapsed recovery and lost requests.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

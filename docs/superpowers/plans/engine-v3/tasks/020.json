@@ -1,0 +1,26 @@
+{
+  "id": "020",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Implement normalization and feed-forward math",
+  "requires": [
+    "019"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cpu/",
+    "tests/operators/"
+  ],
+  "work": "Apply RMS normalization with epsilon 0.000001. Implement SiLU, elementwise gate multiplication, the down projection and residual ordering. Retain individual intermediate outputs in validation mode only.",
+  "accept": "Constant, zero, negative and large finite inputs pass the operator tests. A deliberately incorrect residual order is caught before final logits.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

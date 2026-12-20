@@ -1,0 +1,75 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "002",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "002-win11-x64-tiny-02",
+  "prerequisite_results": [
+    "001-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Native C++20 diagnostic ran with PATH restricted to LLVM-MinGW, CMake, Ninja and Windows. A forced cross configuration built and registered 0 native tests.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null,
+    "binary_sha256": {
+      "diagnostic/diagnostic": "58f29af7a9d7abeb25f259535567e7b93b16cf8fa9503aa4aa7a2d6dd49702d0",
+      "diagnostic/release-check": "c5d9148cccaf9379bf0f4bd4462a6605f506798924882ddd4eb785c19c70aeff"
+    }
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "CMakeLists.txt sha256:13fb19787a14d453f30cb07555bb63bbe004cd9d63ae441d945ca74b11ebd9d5",
+      "CMakePresets.json sha256:8a25f9c279a982f8c47f367052cec2f3458f6585f6a500b635e8b07df6ca3535",
+      "apps/diagnostic/main.cpp sha256:4c22541e681356dc3d8afbb7289f9cbf9de4519b15b9d683b71d41ebd995c762",
+      "cmake/Boundaries.cmake sha256:6a92f98cce0ff75b0528816f943670960666eca13c5cb79780aa288e89854d19",
+      "cmake/Portable.cmake sha256:427bbc40b027d6a6de8a775223875f02e5a88141ba376d7b981bca920cf96b3d",
+      "dependencies.lock.json sha256:f63960df114d30cd04354e0f8fdc91e7cd0b515d137a975fbf551de4e0d1d180",
+      "docs/superpowers/plans/engine-v3/tasks/002.json sha256:a143e6e0b0fc9d6c2f067e0088c9cf85c359d1c79ee58e6d5db42cf313fe139e",
+      "tests/build/configure.cmake sha256:51c9dc8791db46438318074a38660da5ab3771a7151435ac93db6c803e854fc6",
+      "tools/build/windows.ps1 sha256:e120db7f80235a37ab07929254b50d749f26b2d10ab0922f5398c0933ad1db4b"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Separate build products and host tools",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A clean diagnostic builds without CUDA, Rust or Python. An explicit request for an unavailable compiler fails clearly. Cross-builds never assume the target executable can run on the build host.",
+      "expected": "Start with C++20 and CMake 3.25 as a proposed floor. Split core diagnostic, complete CPU package, tests, offline tools and optional CUDA companion. Pin toolchains. Disable host-specific CPU flags in all portable release targets.",
+      "actual": "Native C++20 diagnostic ran with PATH restricted to LLVM-MinGW, CMake, Ninja and Windows. A forced cross configuration built and registered 0 native tests.",
+      "units": "pass/fail",
+      "negative_control": "Missing compiler, -march=native, unavailable CUDA, incomplete CPU package and cross-built host tools all rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --fresh --preset diagnostic -DCMAKE_CXX_COMPILER=clang++ && cmake --build --preset diagnostic && build/diagnostic/engine-diagnostic.exe, then cmake -P tests/build/configure.cmake. Run cmake --fresh --preset windows-llvm -B build/release-check && cmake --build build/release-check --parallel 4 && ctest --test-dir build/release-check -V.",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "003",
+  "raw_sha256": {
+    "result.txt": "409a9b47eaa2d4be7aa9380ebe5087b8a36cd72f7113f430807d7df4e6110ab3"
+  }
+}

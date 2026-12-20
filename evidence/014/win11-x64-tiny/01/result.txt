@@ -1,0 +1,5 @@
+Verified hand checks, 13 rounding cases and 8 traces of 37 checkpoints
+manifest.json SHA-256 a5e9af2de1ad03152b6238bc29d356b4a50a28fa1f1c3d25fb785d3cfbabce51
+Verified hand checks, 13 rounding cases and 8 traces of 37 checkpoints
+manifest.json SHA-256 a5e9af2de1ad03152b6238bc29d356b4a50a28fa1f1c3d25fb785d3cfbabce51
+corrupt control rejected

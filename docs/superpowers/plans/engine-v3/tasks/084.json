@@ -1,0 +1,26 @@
+{
+  "id": "084",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Decide whether overlap helps",
+  "requires": [
+    "083"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/local-bench.md"
+  ],
+  "locations": [
+    "benchmarks/ablation/",
+    "docs/decisions/overlap.md"
+  ],
+  "work": "Alternate serialized and overlapped runs at equal work. Report pipeline fill, steady portion, drain, device waits, peak bytes, TTFT and maximum visible gap. Include temperature drift. Repeat 068 and 167 with real joint CPU and GPU activity, queueing and shared thermal limits.",
+  "accept": "An overlap claim needs a shorter measured critical path at equal correctness and acceptable tails. If contention wins, retain serialized execution and explain why.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

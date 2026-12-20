@@ -1,0 +1,28 @@
+{
+  "id": "151",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Run overload and recovery drills",
+  "requires": [
+    "108",
+    "150"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/service.md",
+    "spec/failures.md"
+  ],
+  "locations": [
+    "tests/soak/",
+    "benchmarks/service/stress/",
+    "docs/operations/"
+  ],
+  "work": "Mix long prompts, rapid cancels, slow readers, device loss, partial reload and queue exhaustion. Cover a proposed two-hour hot run and a separate repeated open-close test. Log thermal state, page faults and high-water marks.",
+  "accept": "No stale output, skipped terminal decision or leaked live reservation survives drain. Quarantined resources have a bounded recovery path. Preserve every timeout.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

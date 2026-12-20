@@ -1,0 +1,26 @@
+{
+  "id": "137",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Choose measured stage cuts",
+  "requires": [
+    "132"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/distributed/pipeline/plan/",
+    "tests/distributed/pipeline/"
+  ],
+  "work": "Partition consecutive blocks by measured service time and memory. Charge embeddings on the first stage and head on the last. Include transfer buffers and all local KV reservations. Compare against an equal-layer split.",
+  "accept": "Every layer has one owner. Unbalanced synthetic stage times move the cut in the expected direction. A cut that overloads one stage is infeasible.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

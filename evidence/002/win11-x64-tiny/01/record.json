@@ -1,0 +1,65 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "002",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "002-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "001-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Native C++20 diagnostic ran with PATH restricted to LLVM-MinGW, CMake, Ninja and Windows. A forced cross configuration built and registered 0 native tests.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "CMakeLists.txt sha256:931d508fd915d5e19cd1738419b2aeb878e592792dab4015026635999e382c0f",
+      "CMakePresets.json sha256:314ca99ef83aa1a99f068a561b6a321705ceadee5b4b1e2cd2cd324db72673ae",
+      "cmake/Portable.cmake sha256:060e55f9959a681e052d5f9f135ff154e9aa0fc06d644a516bb3129df8f4e708",
+      "dependencies.lock.json sha256:57189d74b262c05333daf703ffe399da7bb77ccd54b580f32a7648f65805f5db",
+      "apps/diagnostic/main.cpp sha256:04bf30af9b97d796e5d7a735fe47819f4c7e1e5fcab1ff84a36355ab85489acc",
+      "docs/superpowers/plans/engine-v3/tasks/002.json sha256:a143e6e0b0fc9d6c2f067e0088c9cf85c359d1c79ee58e6d5db42cf313fe139e"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Separate build products and host tools",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A clean diagnostic builds without CUDA, Rust or Python. An explicit request for an unavailable compiler fails clearly. Cross-builds never assume the target executable can run on the build host.",
+      "expected": "Start with C++20 and CMake 3.25 as a proposed floor. Split core diagnostic, complete CPU package, tests, offline tools and optional CUDA companion. Pin toolchains. Disable host-specific CPU flags in all portable release targets.",
+      "actual": "Native C++20 diagnostic ran with PATH restricted to LLVM-MinGW, CMake, Ninja and Windows. A forced cross configuration built and registered 0 native tests.",
+      "units": "pass/fail",
+      "negative_control": "Missing compiler, -march=native, unavailable CUDA, incomplete CPU package and cross-built host tools all rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use the locked tools on PATH. cmake --fresh --preset diagnostic -DCMAKE_CXX_COMPILER=clang++ && cmake --build --preset diagnostic && .\\build\\diagnostic\\engine-diagnostic.exe\nif ($LASTEXITCODE) {throw \"diagnostic failed\"}\ncmake --fresh --preset windows-llvm -B build/cross -DCMAKE_SYSTEM_NAME=Windows && cmake --build build/cross && ctest --test-dir build/cross -N\nif ($LASTEXITCODE) {throw \"cross build failed\"}\nforeach ($case in @(\"-DCMAKE_CXX_COMPILER=missing-toolchain-123\",\"-DCMAKE_CXX_FLAGS=-march=native\",\"-DENGINE_CUDA=ON\",\"-DENGINE_CPU_PACKAGE=ON\",\"-DENGINE_HOST_TOOLS=ON -DCMAKE_SYSTEM_NAME=Windows\")) {\n  $options=$case.Split(' ')\n  cmake --fresh --preset windows-llvm -B build/rejection @options 2>&1 | Select-String \"Error|not found|requires|Nonportable|unavailable|separate native|missing-toolchain\"\n  if (!$LASTEXITCODE) { throw \"accepted $case\" }\n}",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "003"
+}

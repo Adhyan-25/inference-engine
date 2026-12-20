@@ -1,0 +1,26 @@
+{
+  "id": "066",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Tile packed device prefill",
+  "requires": [
+    "065"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cuda/kernels/prefill/",
+    "benchmarks/gpu/"
+  ],
+  "work": "Start with 32 by 32 output tiles and depth 16. Compare 32 by 64 and depth 32. Mask loads and stores while preserving barriers. Record register pressure, spills and traffic.",
+  "accept": "Partial tiles, one-token fallback and multi-row outputs agree. Include conversion and launch time. Select a tested fallback for unsupported shapes.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

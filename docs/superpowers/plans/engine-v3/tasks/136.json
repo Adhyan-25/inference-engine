@@ -1,0 +1,26 @@
+{
+  "id": "136",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Qualify physical tensor groups",
+  "requires": [
+    "135"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/distributed/tensor/",
+    "tests/distributed/parity/"
+  ],
+  "work": "Run degree two at fixed work. Attempt degree four for 7B only with four compatible devices. Each rank then has seven query heads and one KV head. Test uneven lengths and slow ranks.",
+  "accept": "Publish usable memory, synchronization time, quality and actual speedup per degree. An unavailable four-device run remains unverified even when degree two passes.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

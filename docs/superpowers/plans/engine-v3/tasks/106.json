@@ -1,0 +1,31 @@
+{
+  "id": "106",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Apply backpressure per client",
+  "requires": [
+    "104",
+    "105"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/commit.md",
+    "spec/service.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "backpressure"
+  ],
+  "locations": [
+    "src/service/output/",
+    "tests/service/slow_clients/"
+  ],
+  "work": "Start with 64 KiB queued bytes per request and a two-second stalled-writer limit. Bound flush delay separately. Stop new dispatch for a full sink. Cancel through the normal retirement path on disconnect.",
+  "accept": "Reserve a bounded output slot before dispatch. A blocked reader never holds the scheduler lock. Other requests continue. Expiry frees its pages after the final outstanding event.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

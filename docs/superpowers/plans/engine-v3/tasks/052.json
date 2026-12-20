@@ -1,0 +1,29 @@
+{
+  "id": "052",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Qualify one native CPU package",
+  "requires": [
+    "050",
+    "051",
+    "185"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/qualification.md",
+    "spec/demo.md"
+  ],
+  "locations": [
+    "docs/decisions/",
+    "docs/releases/",
+    "docs/support/"
+  ],
+  "work": "Decide qualification per native CPU package digest. Record portability scope, known issues, external baseline comparability and one measured bottleneck with a disproof test. Keep the eager CPU path available.",
+  "accept": "Close only the exact tested CPU row. All untested platforms stay open. Full Phase I additionally requires the forced CUDA companion report at 165.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

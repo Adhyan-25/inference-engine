@@ -1,0 +1,29 @@
+{
+  "id": "080",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Execute one serialized boundary",
+  "requires": [
+    "079",
+    "076",
+    "169",
+    "166"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/numeric.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/runtime/placement/transfer/",
+    "tests/hybrid/"
+  ],
+  "work": "Require a successful reservation at the chosen cut. Send an FP32 residual row with position, request, step and plan identity. For 7B the row contains 3,584 values. Select the token on the final owner and return the ID and completion status.",
+  "accept": "At the cut, after the first GPU layer and at logits, compare with same-format unpartitioned execution. A mismatched step or late ID cannot commit.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

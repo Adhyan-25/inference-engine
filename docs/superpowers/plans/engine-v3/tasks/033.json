@@ -1,0 +1,28 @@
+{
+  "id": "033",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Expose the session and CLI",
+  "requires": [
+    "032",
+    "164"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/lifetime.md",
+    "spec/local-bench.md"
+  ],
+  "locations": [
+    "include/inference/",
+    "apps/cli/",
+    "tests/api/"
+  ],
+  "work": "Offer inspection, opt-in last-row scores and raw or chat generation. Record model path, backend, context, output and memory limits. Send only generated text to standard output. Send diagnostics to standard error. Map busy, invalid input, unsupported, I/O and execution errors to documented outcomes.",
+  "accept": "API and CLI agree on IDs. Redirected output preserves UTF-8 bytes. Disconnect produces a clear failure without duplicated output or leaked session resources.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

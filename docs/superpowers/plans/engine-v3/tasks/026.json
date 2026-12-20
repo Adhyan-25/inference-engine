@@ -1,0 +1,30 @@
+{
+  "id": "026",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Admit the complete request",
+  "requires": [
+    "025"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/memory.md",
+    "spec/working-set.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "cpu_exact"
+  ],
+  "locations": [
+    "src/runtime/planning/",
+    "tests/memory/"
+  ],
+  "work": "Apply the two budgets in the memory contract. Include aligned KV, simultaneous scratch, input IDs, output queue and device staging where needed. Reserve prompt plus maximum output. Try smaller scratch chunks down to one token only if explicitly reported.",
+  "accept": "An exact fit passes planning. One byte less fails for a fixed chunk. Failed physical allocation rolls back every reservation. Never silently truncate or reduce output length.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

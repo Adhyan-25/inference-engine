@@ -1,0 +1,7 @@
+Start  4: rotary
+
+4: Test command: "<repo>/build/release-check/rotary.exe"
+4: Working Directory: <repo>/build/release-check
+4: Test timeout computed to be: 10000000
+4: PASS biased QKV, positions 0/1/17/4095, split halves, last pair, unrotated V and FP16 KV storage
+ 4/14 Test  #4: rotary ...........................   Passed    0.16 sec

@@ -1,0 +1,26 @@
+{
+  "id": "107",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Replace model generations safely",
+  "requires": [
+    "106"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/commit.md",
+    "spec/service.md"
+  ],
+  "locations": [
+    "src/service/router/",
+    "tests/service/reload/"
+  ],
+  "work": "Advertise only warmed, validated generations. If both versions fit, route new requests to the new one while existing sessions drain. Otherwise stop admission and drain before loading. Keep an explicit rollback candidate.",
+  "accept": "Reload during prefill, decode and cancellation. Old handles never read new weights. A failed warmup restores service or reports bounded unavailability.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "007",
+  "route": "text",
+  "profile": "win11-x64-tiny",
+  "run_id": "007-win11-x64-tiny-02",
+  "prerequisite_results": [
+    "004-win11-x64-tiny-02",
+    "005-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "simulated",
+  "decision": "accepted",
+  "reason": "Simulation cleared by independent review. Forced CPU skipped discovery. Delayed startup held device until completion. SM75 launch pending, no CUDA compiler available.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null,
+    "binary_sha256": {
+      "selection": "c556c537f014c5adb2cff2fcf3356806c44cfd21a18337b8a18ea8aaf18900fe"
+    }
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "docs/superpowers/plans/engine-v3/tasks/007.json sha256:f9d7152d397f83df44434181c4af9587f5a1dafbbf59dd1ca229329a98e16267",
+      "src/backends/bridge/probe.hpp sha256:5bd39d6b6b96249160d35616070927ff5619b78f711530df35d15ea334fad5b8",
+      "tests/selection/probe.cpp sha256:9c0d350ac205ecb2918fca7ecf0ae2aa30a009452657518dfedff6083b6ff8e3"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Exercise discovery and partial failure",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Forced CPU avoids the provider. The test bridge releases partially created state. Label an unavailable hardware probe pending. It blocks that CUDA target only.",
+      "expected": "Use a fake provider for missing module, malformed metadata, allocation failure and delayed completion. On the first available CUDA runner prove host compiler compatibility and a minimal device launch, including SM75 when that is the target.",
+      "actual": "Simulation cleared by independent review. Forced CPU skipped discovery. Delayed startup held device until completion. SM75 launch pending, no CUDA compiler available.",
+      "units": "pass/fail",
+      "negative_control": "Missing or malformed module, partial allocation, delayed startup failure. Removing cleanup failed the release counter.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"selection\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "008",
+  "raw_sha256": {
+    "result.txt": "4956d23282e2e6c8c2bbeed634248060ef454d09e08960b67eb6337c2945000c"
+  }
+}

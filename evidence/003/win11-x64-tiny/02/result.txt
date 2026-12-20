@@ -1,0 +1,7 @@
+Start  1: tensor-views
+
+1: Test command: "<repo>/build/release-check/tensor-views.exe"
+1: Working Directory: <repo>/build/release-check
+1: Test timeout computed to be: 10000000
+1: PASS checked arithmetic, exact byte 28, short buffer 27, padded slices and frozen storage
+ 1/14 Test  #1: tensor-views .....................   Passed    0.12 sec

@@ -1,0 +1,29 @@
+{
+  "id": "154",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Calibrate only on development data",
+  "requires": [
+    "108",
+    "153",
+    "174"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/latency.md",
+    "spec/confirmation.md",
+    "spec/statistics.md"
+  ],
+  "locations": [
+    "benchmarks/service/search/",
+    "docs/experiments/latency.md"
+  ],
+  "work": "Sweep arrival rates, active limits, chunk sizes and queue caps on calibration traces. Choose the best eligible goodput with all hard conditions enforced. Freeze the candidate, baseline, trace rules and environment before confirmation.",
+  "accept": "Tune on development traces only. Keep held-out and confirmation arrivals separate. Save the first overload point and the cause of each refusal. A failed candidate requires a fresh confirmation set.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

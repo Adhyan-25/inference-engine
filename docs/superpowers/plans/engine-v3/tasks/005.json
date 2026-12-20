@@ -1,0 +1,26 @@
+{
+  "id": "005",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Probe the host and its actual limits",
+  "requires": [
+    "003"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/ports.md",
+    "spec/targets.md"
+  ],
+  "locations": [
+    "src/platform/",
+    "tests/platform/"
+  ],
+  "work": "Record build target, host CPU, actual process architecture, OS, representation, clock, optional features and visible memory limits. Support an explicit cap. Preserve unknown values. Exercise native paths and redirected I/O in the portability tests.",
+  "accept": "Hide optional CPU features and counters. The baseline still starts. Unsupported byte order or widths fail early. Test limits above and below the synthetic load size.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

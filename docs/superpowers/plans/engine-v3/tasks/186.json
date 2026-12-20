@@ -1,0 +1,27 @@
+{
+  "id": "186",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Freeze a small-model mapped format before shard conversion",
+  "requires": [
+    "060"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/packing.md"
+  ],
+  "locations": [
+    "docs/formats/",
+    "tests/mapping/layout/",
+    "tools/convert/"
+  ],
+  "work": "Define the canonical directory, alignment, version and integrity rules on 0.5B without 7B assets. Define legal ties and logical widths. Write small synthetic and 0.5B records through bounded tiles.",
+  "accept": "The independent reader counts a tied matrix once. Reject malformed extents, mixed revisions, invalid aliases, truncated records, nonzero reserved bytes and conflicting layout versions.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

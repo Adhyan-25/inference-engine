@@ -1,0 +1,26 @@
+{
+  "id": "138",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Order activation handoffs",
+  "requires": [
+    "137"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/distributed/pipeline/transport/",
+    "tests/distributed/handoffs/"
+  ],
+  "work": "Tag each activation with group generation, request epoch, step, position and microbatch. Retain storage through send and receive. Return selected IDs through the ordered decision path.",
+  "accept": "Inject reordered messages, a delayed send and cancellation in flight. Stale activations cannot change a newer request. Stage boundaries match reference rows.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

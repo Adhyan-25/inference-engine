@@ -1,0 +1,28 @@
+{
+  "id": "100",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Evaluate compressed KV separately",
+  "requires": [
+    "099",
+    "056",
+    "059"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/quality.md",
+    "spec/working-set.md"
+  ],
+  "locations": [
+    "src/backends/contract/kv/",
+    "benchmarks/kv/"
+  ],
+  "work": "Only trial INT8 if a capacity limit changes. Use independent symmetric scales per rotated key vector and value vector. Include scales, alignment and dequantization. Repeat prefill and decode under one representation.",
+  "accept": "Test long-context quality against FP16 and same-format arithmetic against the oracle. If there is no measured benefit, keep FP16 and record the decision.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "161",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "161-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "016-win11-x64-tiny-01",
+    "023-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Nine raw rows and deterministic repeats passed. Input 3 chose 5. Tie and masked cases chose 4. Asymmetric near tie matched 62 at margin 0.04431319. Largest absolute difference 4.7683716e-7. Independent recheck cleared the margin rule.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "tiny-v1",
+    "file_digests": [
+      "tests/decoder/tiny/forward.cpp sha256:9831ec868cd447bf08a7b713e5877be62de8e65f5fdfa838fd8ee2015829d1d4",
+      "tests/negative/faults.hpp sha256:41cb6b4b1ee12506f467c58c25a536a9c93c10a18b5afa75414c3bee04e41b01",
+      "docs/superpowers/plans/engine-v3/tasks/161.json sha256:7e3da7ed5217416abf78307615a7c1ff484ea1f648aa9ecf39722664b5077b2e"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Row-major FP32 fixtures, FP16-representable weights, storage-rounded FP16 KV for the matched path",
+    "workload": "Predict from in-memory tensors",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Input 3 selects 5, the tie selects 4, all scores pass, and every mutation fails at its named intermediate.",
+      "expected": "Use the tiny oracle and both frozen models without a file loader, text adapter, driver or installed package. Run the full uncached forward pass, then repeat the four mutations against test-only operators.",
+      "actual": "Nine raw rows and deterministic repeats passed. Input 3 chose 5. Tie and masked cases chose 4. Asymmetric near tie matched 62 at margin 0.04431319. Largest absolute difference 4.7683716e-7. Independent recheck cleared the margin rule.",
+      "units": "pass/fail",
+      "negative_control": "All four faults stopped before sampling at the expected first tensor, row and column. The initial unconditional exact-ID test was corrected to report close asymmetric cases.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"tiny-forward\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "006"
+}

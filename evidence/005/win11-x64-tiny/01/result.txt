@@ -1,0 +1,35 @@
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 4
+    Start 4: host-probe
+
+4: Test command: "<repo>/build/windows-llvm/host-probe.exe"
+4: Working Directory: <repo>/build/windows-llvm
+4: Test timeout computed to be: 10000000
+4: target=AMD64-Windows os=Windows host=x86_64 process=x86_64 steady=1 u8 little binary32 avx2=yes ram=5385465856 commit=5929230336 process_headroom=unknown job_limit=unknown bytes
+4: PASS unknown counters, cap 4095/4096/4097, representation and UTF-8 path
+1/2 Test #4: host-probe .......................   Passed    0.04 sec
+test 5
+    Start 5: redirected-io
+
+5: Test command: <tools>/build-tools/cmake/data/bin/cmake.exe "-DECHO=<repo>/build/windows-llvm/redirect-fixture.exe" "-P" "<repo>/tests/platform/redirect.cmake"
+5: Working Directory: <repo>/build/windows-llvm
+5: Test timeout computed to be: 10000000
+2/2 Test #5: redirected-io ....................   Passed    0.27 sec
+
+The following tests passed:
+	host-probe
+	redirected-io
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.34 sec

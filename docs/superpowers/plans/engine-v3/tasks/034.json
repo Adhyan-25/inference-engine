@@ -1,0 +1,28 @@
+{
+  "id": "034",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Package the text path",
+  "requires": [
+    "008",
+    "033"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tests.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "packaging/",
+    "adapters/tokenizer/",
+    "tests/install/"
+  ],
+  "work": "Bundle the native tokenizer adapter and required runtime dependencies per target. Keep model files external. Locate bundled resources relative to the installed package. Treat user paths as data. Document offline model preparation and license notices.",
+  "accept": "Move the installed package away from the build directory. Generate raw and chat text with the network off, no compiler, no Python, no Rust toolchain and no GPU driver.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

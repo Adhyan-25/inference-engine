@@ -1,0 +1,62 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "163",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "163-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "004-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Snapshot validated before binding, unsupported op refused. Fake reader prevents reuse and 2 or 64 layers each need only two waits. Independent recheck cleared.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/backends/contract/plan/plan.hpp sha256:3148a66a269b6ae84b705730afb9ea91c3a69ad137b96d33fe4df1bf8ad7de82",
+      "tests/plan/plan.cpp sha256:a9adfb5747815865c3276cab7aec6a81c6513e56594da30d337f831ca53123b2",
+      "docs/superpowers/plans/engine-v3/tasks/163.json sha256:5e35c9c9d54070a7b9399d6db649c1467a96fa17a574982f42c2566f2b7c294c"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Define a bounded execution plan",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A fake device rejects an unsupported op before load. A delayed reader forbids scratch reuse. Increasing layer count does not add a host wait per operator.",
+      "expected": "Describe contiguous operations per owner, inputs, layout, alignment, scratch intervals and completion scope. Bind once per model generation. Dispatch a segment with a bounded step descriptor. Keep a direct eager oracle.",
+      "actual": "Snapshot validated before binding, unsupported op refused. Fake reader prevents reuse and 2 or 64 layers each need only two waits. Independent recheck cleared.",
+      "units": "pass/fail",
+      "negative_control": "Initial captured-array mutation bypassed validation. Now the caller changes to head, dispatch still sees validated embedding. Step during delayed read rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"execution-plan\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "023"
+}

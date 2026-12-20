@@ -1,0 +1,26 @@
+{
+  "id": "010",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Validate and retain the tensor source",
+  "requires": [
+    "009"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/working-set.md"
+  ],
+  "locations": [
+    "src/store/safetensors/",
+    "tests/model/"
+  ],
+  "work": "Use checked spans from 03. Cap the header at 1 MiB. Interpret offsets relative to payload start. Reject duplicate keys, holes, overlap, extra bytes, wrong shape, dtype or role. Require 290 BF16 tensors and one tied matrix. Keep the verified handle open through conversion and recheck payload identity before use.",
+  "accept": "The directory totals 494,032,768 values. Truncation, overflow, duplicate output weights and file replacement or in-place mutation cannot introduce unchecked weights.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

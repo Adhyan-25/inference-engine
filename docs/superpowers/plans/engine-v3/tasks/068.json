@@ -1,0 +1,27 @@
+{
+  "id": "068",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Screen CPU work at 7B shapes",
+  "requires": [
+    "064",
+    "167"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/capacity.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/feasibility/",
+    "docs/decisions/"
+  ],
+  "work": "Benchmark the seven projections at actual 7B shapes with a 128-token prompt and 11 CPU layers. Use working data larger than cache. Record CPU-only timing and effective throughput. Repeat under combined load at 084.",
+  "accept": "A measured slow panel flags a risk. A fast panel leaves end-to-end TTFT open. Record the next split or smaller profile for evaluation.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

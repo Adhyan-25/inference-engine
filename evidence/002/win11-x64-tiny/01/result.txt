@@ -1,0 +1,57 @@
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Release"
+
+-- The CXX compiler identification is Clang 20.1.7
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: <tools>/llvm-mingw-20250613-ucrt-x86_64/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/diagnostic
+[1/2] Building CXX object CMakeFiles/engine-diagnostic.dir/apps/diagnostic/main.cpp.obj
+[2/2] Linking CXX executable engine-diagnostic.exe
+CPU diagnostic: 64-bit, little-endian, IEEE binary32
+Preset CMake variables:
+
+  BUILD_TESTING="ON"
+  CMAKE_BUILD_TYPE="Release"
+  CMAKE_CXX_COMPILER="clang++"
+  CMAKE_RC_COMPILER="llvm-windres"
+
+-- The CXX compiler identification is Clang 20.1.7
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: <tools>/llvm-mingw-20250613-ucrt-x86_64/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/cross
+[1/2] Building CXX object CMakeFiles/engine-diagnostic.dir/apps/diagnostic/main.cpp.obj
+[2/2] Linking CXX executable engine-diagnostic.exe
+Internal ctest changing into directory: <repo>/build/cross
+Test project <repo>/build/cross
+
+Total Tests: 0
+
+CMake Error at CMakeLists.txt:2 (project):
+    missing-toolchain-123
+  is not a full path and was not found in the PATH.
+-- Configuring incomplete, errors occurred!
+See also "<repo>/build/rejection/CMakeFiles/CMakeError.log".
+CMake Error at cmake/Portable.cmake:11 (message):
+  Nonportable CPU flags in CMAKE_CXX_FLAGS
+-- Configuring incomplete, errors occurred!
+CMake Error at CMakeLists.txt:42 (message):
+-- Configuring incomplete, errors occurred!
+See also "<repo>/build/rejection/CMakeFiles/CMakeError.log".
+  ENGINE_CUDA requires an available CUDA compiler
+CMake Error at CMakeLists.txt:36 (message):
+  CPU package unavailable until the native tokenizer and session are
+-- Configuring incomplete, errors occurred!
+CMake Error at CMakeLists.txt:48 (message):
+  Configure host tools in a separate native build tree
+-- Configuring incomplete, errors occurred!

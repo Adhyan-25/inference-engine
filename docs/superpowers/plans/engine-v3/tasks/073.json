@@ -1,0 +1,27 @@
+{
+  "id": "073",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Load read-only views safely",
+  "requires": [
+    "072"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/cuts.md"
+  ],
+  "locations": [
+    "src/store/mapped/",
+    "src/platform/files/",
+    "tests/mapping/"
+  ],
+  "work": "Round the view offset down to the OS granularity and retain the leading delta. Use native Windows or POSIX views. Keep the file generation alive through the last view and device copy. Offer bounded buffered reads when mapping is unavailable.",
+  "accept": "Run a simulated 64 KiB granularity with a 4 KiB segment. Compare both loaders, arbitrary offsets, partial final pages and unmap after a delayed copy.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

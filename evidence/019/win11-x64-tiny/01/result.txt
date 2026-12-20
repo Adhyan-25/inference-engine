@@ -1,0 +1,45 @@
+-- GLOB mismatch!
+-- GLOB mismatch!
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/windows-llvm
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+[0/2] Re-checking globbed directories...
+[1/4] Building CXX object CMakeFiles/execution-plan.dir/tests/plan/plan.cpp.obj
+[2/4] Linking CXX executable execution-plan.exe
+[3/4] Building CXX object CMakeFiles/linear.dir/tests/operators/linear.cpp.obj
+[4/4] Linking CXX executable linear.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: linear
+
+2: Test command: "<repo>/build/windows-llvm/linear.exe"
+2: Working Directory: <repo>/build/windows-llvm
+2: Test timeout computed to be: 10000000
+2: PASS nonsquare projection, bias, residual, 7 widths, embedding, Q and selected tied logits
+1/2 Test #2: linear ...........................   Passed    0.28 sec
+test 3
+    Start 3: execution-plan
+
+3: Test command: "<repo>/build/windows-llvm/execution-plan.exe"
+3: Working Directory: <repo>/build/windows-llvm
+3: Test timeout computed to be: 10000000
+3: PASS preflight, step bounds, delayed reader, eager parity and two waits for 2 or 64 layers
+2/2 Test #3: execution-plan ...................   Passed    0.18 sec
+
+The following tests passed:
+	linear
+	execution-plan
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.50 sec

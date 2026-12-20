@@ -1,0 +1,50 @@
+{
+  "invalid_ids": {
+    "asymmetric": [],
+    "identity": [],
+    "masked": [
+      63
+    ],
+    "tie": []
+  },
+  "outputs_sha256": {
+    "asymmetric.fp32.txt": "cf2eb87eb77149f5d620e5cc6040c88646291d3a45c2ee174abd69d6f0cea036",
+    "asymmetric.fp64.txt": "b088338cbee251aa32ef04bb123f7293acc3eafc0ffe826a2e5f2132c07ca76e",
+    "identity.fp32.txt": "231914c36bc286d97655d7e31a49d15e6b97a6d4b00d935ffe4f6a2cef02ef12",
+    "identity.fp64.txt": "97b849b4d64c28e8bf7b86000ca57466ecd128c754206392f29176fe3a5bf15d",
+    "masked.fp32.txt": "b5b924dbb41f8bfa4784e2af40650e59c75412c568ea48dd2665749bc5c3063b",
+    "masked.fp64.txt": "c1c20f7e8e031e650d9c83f76ebeef8b779fb4174fb8526bbe2d5e32f97f6aa7",
+    "rounding.txt": "5aee353ff6206c7261cfae95176875cff8463f5a4df9d1ef25d46376be3e355c",
+    "tie.fp32.txt": "5773f765c9e5f0bc0642d9639ea41a4acf5bcbaf032cbf1ec5611360b3132b11",
+    "tie.fp64.txt": "0667b3267f4d59efb2d22a25ebfae53b0e7531ceb7d1f34798d5653164fc00fd"
+  },
+  "prefixes": {
+    "asymmetric": [
+      3,
+      17,
+      5,
+      29,
+      17,
+      61
+    ],
+    "identity": [
+      3
+    ],
+    "masked": [
+      3
+    ],
+    "tie": [
+      3
+    ]
+  },
+  "sources_sha256_lf": {
+    "tests/fixtures/tiny/generate.py": "904e01e0825ec9e44db93e5c9a420fb471eb5b60ff23edfe78edc7e02da1c173",
+    "tools/reference/fp32.py": "944f7bf8d072ee8a9def6f2e714a0340c896118c82548d03f735dcb25f70428f",
+    "tools/reference/fp64.py": "24453801f49786c6985e0f4826b91e4a74bfdfae0dd6bd7e0304dbffdc2b2579",
+    "tools/reference/tiny.py": "494b094639cd6d2af68b95f405a132c7d77c382634fb790797277fd5e491a310"
+  },
+  "weights_sha256": {
+    "asymmetric": "59e3d7ca69c8db5955664a1f4ffeb6558f7727ec0646ec2929609dcd638aade6",
+    "identity": "7796795a36d563e57acb065cd239e5e5b91b3c7b3fc9a574618583844a287fef"
+  }
+}

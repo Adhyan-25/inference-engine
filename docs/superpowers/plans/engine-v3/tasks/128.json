@@ -1,0 +1,27 @@
+{
+  "id": "128",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Establish a real replica baseline",
+  "requires": [
+    "125",
+    "127"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "benchmarks/distributed/replicas/",
+    "docs/verification/"
+  ],
+  "work": "Run one and two physical GPUs on the same workload. Measure fixed-load latency, arrival rate at the service objective, cost per completed request and imbalance. Include process launch and warmup separately.",
+  "accept": "Report per-device memory and completed work. If replication cannot fit the model, label it infeasible and compare on a smaller matched model as a distinct experiment.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

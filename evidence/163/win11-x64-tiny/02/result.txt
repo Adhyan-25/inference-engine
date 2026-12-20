@@ -1,0 +1,7 @@
+Start  8: execution-plan
+
+8: Test command: "<repo>/build/release-check/execution-plan.exe"
+8: Working Directory: <repo>/build/release-check
+8: Test timeout computed to be: 10000000
+8: PASS preflight, step bounds, delayed reader, eager parity and two waits for 2 or 64 layers
+ 8/14 Test  #8: execution-plan ...................   Passed    0.11 sec

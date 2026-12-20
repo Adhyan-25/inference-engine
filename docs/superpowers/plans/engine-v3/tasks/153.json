@@ -1,0 +1,31 @@
+{
+  "id": "153",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Build an independent load generator",
+  "requires": [
+    "105",
+    "164"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/workloads.md",
+    "spec/latency.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "invisible_gap"
+  ],
+  "locations": [
+    "benchmarks/client/",
+    "tests/benchmarks/clock/"
+  ],
+  "work": "Use absolute scheduled arrivals for open workloads and one completed request at a time for interactive trials. Save actual submission delay, first bytes, delivered IDs, every fragment, terminal reason and deadline on one monotonic clock.",
+  "accept": "Replay a synthetic four-burst trace and recover its exact TTFT, TPOT and maximum gap. A stalled generator marks a run invalid. It cannot erase offered requests.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "028",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Prefill in bounded chunks",
+  "requires": [
+    "027"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/prefill/",
+    "tests/cache/"
+  ],
+  "work": "Process the rendered prompt with absolute offsets. Start with a 32-token chunk and a shorter last chunk. Select scores only for the last row of the final chunk. Keep a one-token fallback for small memory budgets.",
+  "accept": "For fixed prefixes, chunks of 1, 7, 16, 32 and the full short prompt agree with recomputation. A 33-token prompt predicts once after chunks of 32 and 1.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

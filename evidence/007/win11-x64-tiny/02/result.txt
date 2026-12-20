@@ -1,0 +1,7 @@
+Start 11: selection
+
+11: Test command: "<repo>/build/release-check/selection.exe"
+11: Working Directory: <repo>/build/release-check
+11: Test timeout computed to be: 10000000
+11: PASS simulated provider: CPU bypass, missing, malformed, partial allocation, delayed completion, fallback and forced device. CUDA hardware probe pending.
+11/14 Test #11: selection ........................   Passed    0.13 sec

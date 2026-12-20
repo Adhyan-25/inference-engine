@@ -1,0 +1,26 @@
+{
+  "id": "087",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Tune the simple policy",
+  "requires": [
+    "086"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/runtime/placement/static/",
+    "tests/placement/"
+  ],
+  "work": "Choose the largest feasible GPU suffix. Within that suffix tune CPU workers and prompt chunk by p95 longest gap, subject to first-token and per-token screens. Break ties by free headroom and simplicity. Apply the same calibration thresholds to the other two policies.",
+  "accept": "The baseline can choose its best worker count and chunk. It obeys the same loader, thermal, memory and quality limits as the candidate.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

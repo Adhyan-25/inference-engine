@@ -1,0 +1,26 @@
+{
+  "id": "166",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Invalidate stale dispatch choices",
+  "requires": [
+    "061"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/plan.md",
+    "spec/targets.md"
+  ],
+  "locations": [
+    "src/runtime/planning/profiles/",
+    "tests/selection/profiles/"
+  ],
+  "work": "Key tuning by device, topology, driver, build flags, kernel and layout revisions, model, context bucket, batch and power policy. Recheck dynamic memory separately. Keep offline profiles immutable.",
+  "accept": "One changed key selects a safe measured fallback or returns unsupported. A stale row cannot trigger online tuning, change live weights or override admission.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

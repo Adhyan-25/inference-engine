@@ -1,0 +1,26 @@
+{
+  "id": "131",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Implement one publication decision",
+  "requires": [
+    "130"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/distributed/commit/",
+    "tests/distributed/commit/"
+  ],
+  "work": "Collect owner results, record the leader’s chosen IDs and committed lengths, then broadcast a single decision. Expose text only after successful agreement. On ambiguous failure invalidate the group and fail affected requests without replay. Follow the commit protocol.",
+  "accept": "Cancel immediately before and after agreement. No request advances twice. An unhealthy group cannot accept subsequent work until rebuilt.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

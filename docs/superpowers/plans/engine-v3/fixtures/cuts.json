@@ -1,0 +1,224 @@
+{
+  "scope": "Synthetic 7B payload only. Excludes allocator, file padding, staging, scratch, runtime and external reserve. Null means no feasible contiguous hybrid cut.",
+  "host_bytes": 2753560576,
+  "device_bytes": 2645295104,
+  "layers": 28,
+  "slots_each_positions": 4096,
+  "kv_bytes_per_position_per_layer": 2048,
+  "final_norm_gpu_bytes": 7168,
+  "formats": [
+    {
+      "bits": 4,
+      "group": 64,
+      "layer_weights_bytes": 123829248,
+      "vocabulary_matrix_bytes": 289529856,
+      "results": [
+        {
+          "slots": 1,
+          "gpu_layers_min_max": [
+            10,
+            17
+          ],
+          "at_17": {
+            "host_bytes": 1743926272,
+            "device_bytes": 2537240576,
+            "device_slack_bytes": 108054528
+          }
+        },
+        {
+          "slots": 2,
+          "gpu_layers_min_max": [
+            11,
+            16
+          ],
+          "at_17": {
+            "host_bytes": 1836200960,
+            "device_bytes": 2679846912,
+            "device_slack_bytes": -34551808
+          }
+        },
+        {
+          "slots": 3,
+          "gpu_layers_min_max": [
+            12,
+            15
+          ],
+          "at_17": {
+            "host_bytes": 1928475648,
+            "device_bytes": 2822453248,
+            "device_slack_bytes": -177158144
+          }
+        },
+        {
+          "slots": 4,
+          "gpu_layers_min_max": [
+            13,
+            14
+          ],
+          "at_17": {
+            "host_bytes": 2020750336,
+            "device_bytes": 2965059584,
+            "device_slack_bytes": -319764480
+          }
+        },
+        {
+          "slots": 5,
+          "gpu_layers_min_max": [
+            14,
+            14
+          ],
+          "at_17": {
+            "host_bytes": 2113025024,
+            "device_bytes": 3107665920,
+            "device_slack_bytes": -462370816
+          }
+        },
+        {
+          "slots": 6,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 2205299712,
+            "device_bytes": 3250272256,
+            "device_slack_bytes": -604977152
+          }
+        }
+      ]
+    },
+    {
+      "bits": 4,
+      "group": 32,
+      "layer_weights_bytes": 131111936,
+      "vocabulary_matrix_bytes": 306561024,
+      "results": [
+        {
+          "slots": 1,
+          "gpu_layers_min_max": [
+            11,
+            16
+          ],
+          "at_17": {
+            "host_bytes": 1841067008,
+            "device_bytes": 2678077440,
+            "device_slack_bytes": -32782336
+          }
+        },
+        {
+          "slots": 2,
+          "gpu_layers_min_max": [
+            12,
+            15
+          ],
+          "at_17": {
+            "host_bytes": 1933341696,
+            "device_bytes": 2820683776,
+            "device_slack_bytes": -175388672
+          }
+        },
+        {
+          "slots": 3,
+          "gpu_layers_min_max": [
+            13,
+            14
+          ],
+          "at_17": {
+            "host_bytes": 2025616384,
+            "device_bytes": 2963290112,
+            "device_slack_bytes": -317995008
+          }
+        },
+        {
+          "slots": 4,
+          "gpu_layers_min_max": [
+            14,
+            14
+          ],
+          "at_17": {
+            "host_bytes": 2117891072,
+            "device_bytes": 3105896448,
+            "device_slack_bytes": -460601344
+          }
+        },
+        {
+          "slots": 5,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 2210165760,
+            "device_bytes": 3248502784,
+            "device_slack_bytes": -603207680
+          }
+        },
+        {
+          "slots": 6,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 2302440448,
+            "device_bytes": 3391109120,
+            "device_slack_bytes": -745814016
+          }
+        }
+      ]
+    },
+    {
+      "bits": 8,
+      "group": 64,
+      "layer_weights_bytes": 240352256,
+      "vocabulary_matrix_bytes": 562028544,
+      "results": [
+        {
+          "slots": 1,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 3298178048,
+            "device_bytes": 4790630400,
+            "device_slack_bytes": -2145335296
+          }
+        },
+        {
+          "slots": 2,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 3390452736,
+            "device_bytes": 4933236736,
+            "device_slack_bytes": -2287941632
+          }
+        },
+        {
+          "slots": 3,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 3482727424,
+            "device_bytes": 5075843072,
+            "device_slack_bytes": -2430547968
+          }
+        },
+        {
+          "slots": 4,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 3575002112,
+            "device_bytes": 5218449408,
+            "device_slack_bytes": -2573154304
+          }
+        },
+        {
+          "slots": 5,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 3667276800,
+            "device_bytes": 5361055744,
+            "device_slack_bytes": -2715760640
+          }
+        },
+        {
+          "slots": 6,
+          "gpu_layers_min_max": null,
+          "at_17": {
+            "host_bytes": 3759551488,
+            "device_bytes": 5503662080,
+            "device_slack_bytes": -2858366976
+          }
+        }
+      ]
+    }
+  ]
+}

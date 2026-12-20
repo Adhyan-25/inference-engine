@@ -1,0 +1,30 @@
+{
+  "id": "133",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Validate the partition",
+  "requires": [
+    "132"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "tp_group"
+  ],
+  "locations": [
+    "src/distributed/partition/",
+    "tests/distributed/shapes/"
+  ],
+  "work": "Require whole query and KV heads. For columns split along the packed input axis, preserve complete quantization groups. For 0.5B at degree two, assign seven query heads and one KV head per rank. Use a validated layout, then replicate embeddings and head initially.",
+  "accept": "Reject 0.5B degree four under this policy. Charge every replicated byte and local KV page. Reject an invalid split before communicator launch.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

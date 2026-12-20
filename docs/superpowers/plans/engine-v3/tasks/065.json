@@ -1,0 +1,27 @@
+{
+  "id": "065",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Write a warp-based packed decode kernel",
+  "requires": [
+    "060",
+    "165"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cuda/kernels/packed/",
+    "tests/device/quant/"
+  ],
+  "work": "Start with one warp per output row, four or eight warps per block and one or two rows per warp. Read contiguous codes, unpack and scale in registers, accumulate in FP32 and reduce in a defined order.",
+  "accept": "Compare raw rows with the packed scalar reference on partial groups, odd widths and real shapes. Run device memory and synchronization diagnostics.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

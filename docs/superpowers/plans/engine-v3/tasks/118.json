@@ -1,0 +1,26 @@
+{
+  "id": "118",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Verify a private suffix",
+  "requires": [
+    "117"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/speculation.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/speculative/verify/",
+    "tests/speculative/masks/"
+  ],
+  "work": "Feed the pending token and proposed tokens through the target under causal masking. Retain required verification and bonus rows. Reserve private KV before execution. Compare each proposal with the target choice at its own prefix.",
+  "accept": "Force rejection at each depth and full acceptance. Changing a future proposal cannot influence an earlier row. Unavailable scratch selects target-only before launch.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

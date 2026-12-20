@@ -1,0 +1,26 @@
+{
+  "id": "046",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Run clean-machine and fallback tests",
+  "requires": [
+    "045"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/ports.md",
+    "spec/fallback.md"
+  ],
+  "locations": [
+    "tests/install/",
+    "tests/selection/"
+  ],
+  "work": "Install outside the source tree with an empty model cache. Supply the verified model separately. Test missing dependencies, no GPU, unavailable choices and read-only installs. Simulate multiple devices unless claiming real multi-device discovery. Include the portability tests.",
+  "accept": "No package searches the developer’s folders or downloads a missing dependency during inference. CPU-only startup has no mandatory accelerator dependency. Expected failures are actionable and reproducible.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

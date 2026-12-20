@@ -1,0 +1,26 @@
+{
+  "id": "021",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Apply rotary positions",
+  "requires": [
+    "019"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/models/qwen2/",
+    "tests/attention/"
+  ],
+  "work": "Project query, key and value with bias. Rotate split halves of query and key using absolute positions and base 1,000,000. Leave values unchanged. Round keys and values consistently with the planned FP16 cache. Exercise nonzero past offsets with synthetic rows.",
+  "accept": "At position zero rotation is identity before KV rounding. Positions 1, 17 and 4,095 match the reference. Verify nonzero offsets and the last channel pair.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

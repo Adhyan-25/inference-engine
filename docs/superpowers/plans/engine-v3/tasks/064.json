@@ -1,0 +1,26 @@
+{
+  "id": "064",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Test a persistent worker pool",
+  "requires": [
+    "063"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/backends/cpu/workers/",
+    "tests/concurrency/"
+  ],
+  "work": "Assign independent rows, private scratch and separated counters. Sweep one to the usable core count including 2, 3, 4 and 8 where available. Reserve host time for launch and delivery. Test failure and close during a job.",
+  "accept": "More workers than rows, repeated cancellation and idle shutdown leave no lost wakeup. Compare sustained wall time and tail gaps with and without host contention. Repeat under GPU load at 084.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "route": "tiny",
+  "title": "Predict a checkable token from synthetic tensors",
+  "scope": "No model downloads, tokenizer, CUDA or network. This is a numerical diagnostic.",
+  "goals": [
+    "161"
+  ],
+  "order": ["001","002","003","013","014","016","004","017","019","020","021","022","163","023","161"]
+}

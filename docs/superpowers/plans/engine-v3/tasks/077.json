@@ -1,0 +1,27 @@
+{
+  "id": "077",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Enumerate legal layer cuts",
+  "requires": [
+    "187",
+    "070"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/cuts.md",
+    "spec/capacity.md"
+  ],
+  "locations": [
+    "src/runtime/placement/",
+    "tests/placement/"
+  ],
+  "work": "Enumerate all supported contiguous cuts. For 7B keep embedding and early layers on CPU, remaining layers, final norm and head on GPU. Define CPU-only and full-device endpoints separately. Count tied copies on each owner if replication is required.",
+  "accept": "Each block appears exactly once. Unsupported formats and impossible cuts are rejected with named constraints. The summed per-owner payload matches an independently calculated directory. Repeat against the converted directory in 079.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

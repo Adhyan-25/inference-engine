@@ -1,0 +1,28 @@
+{
+  "id": "037",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Isolate device-specific dependencies",
+  "requires": [
+    "007",
+    "036"
+  ],
+  "needs": "cuda-build",
+  "read": [
+    "spec/imports.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "src/backends/contract/",
+    "src/backends/cuda/",
+    "cmake/"
+  ],
+  "work": "Compile CUDA as a separately loadable companion. Keep CUDA headers and libraries out of CPU targets. Use a versioned C-compatible boundary with opaque handles and explicit ownership. Resolve the module and dependencies from trusted installation locations. Reject working-directory substitutes.",
+  "accept": "Inspect the CPU binary’s dependencies. It starts after removing the companion and vendor runtime. An incompatible module version is declined before creating any device buffer.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

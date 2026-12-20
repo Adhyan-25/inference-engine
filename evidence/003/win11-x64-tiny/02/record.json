@@ -1,0 +1,70 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "003",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "003-win11-x64-tiny-02",
+  "prerequisite_results": [
+    "002-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Offset 4 plus 16-byte row stride plus 4-byte column stride plus 4-byte element ends at byte 28. Frozen slices keep copied data. Independent review cleared both fixes.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null,
+    "binary_sha256": {
+      "tensor-views": "abab4ebaf8f10ae6f23b52a19c49119df36afc6835d284b2e580364d6d67db24"
+    }
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "docs/superpowers/plans/engine-v3/tasks/003.json sha256:339ce8ca94fb35f73ce680ca9db651f12044e0db0d0a7bf43d39065178884fa5",
+      "src/core/tensor/checked.hpp sha256:7457e5097420bbcb631c50c6bf8dd007c97a0aa6c1175c971877dbd94b14b193",
+      "src/core/tensor/view.hpp sha256:dfeb782abdb1a7459935fb708882d948bf735be128cec948cef7f9f3901f6409",
+      "tests/check.hpp sha256:0900791861c44e313116ab2d6b88e63ad2645ba67942f8be18d4cf1ec1c0fa85",
+      "tests/core/view.cpp sha256:c8c33186c6404903c2a5fbea1fea79d0b88ceea23008f9d48ea2366f3d4449cd"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Introduce checked views and storage",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Reject overflow and out-of-range slices before access. Exercise an offset view, noncontiguous rows and a final row that ends exactly at the buffer boundary.",
+      "expected": "Specify element type, dimensions, byte strides, origin, ownership and bounds independently. Use checked arithmetic for every product, sum, alignment, span and narrowing conversion. Give read-only model weights and writable scratch distinct lifetimes.",
+      "actual": "Offset 4 plus 16-byte row stride plus 4-byte column stride plus 4-byte element ends at byte 28. Frozen slices keep copied data. Independent review cleared both fixes.",
+      "units": "pass/fail",
+      "negative_control": "Initial review found aliases to moved layout vectors and partial copy assignment on allocation failure. Copied metadata, prohibited copy assignment and exercised retained aliases. Short buffer, invalid slices and overflow rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R tensor-views",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "013",
+  "raw_sha256": {
+    "result.txt": "7329db34964fa997394c9023a2a6f96b5e6b743ec0ad82d463956b60a2696ed7"
+  }
+}

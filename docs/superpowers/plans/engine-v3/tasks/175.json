@@ -1,0 +1,30 @@
+{
+  "id": "175",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Test the joint sampling distribution",
+  "requires": [
+    "122"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/joint.md",
+    "spec/speculation.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "no_joint_match"
+  ],
+  "locations": [
+    "tests/sampling/joint/",
+    "tools/reference/sampling/"
+  ],
+  "work": "Enumerate a tiny two-step conditional target and draft including a stop. Check complete paths, rejection followed by replacement, all-accepted bonus, support mismatch and a probability-zero draft event.",
+  "accept": "Reconstructed path masses sum to one and agree with the target within the frozen FP64 tolerance. A deliberately independent second token fails even when both marginal distributions agree.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

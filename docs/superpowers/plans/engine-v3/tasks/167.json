@@ -1,0 +1,25 @@
+{
+  "id": "167",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Measure sustainable bandwidth and arithmetic",
+  "requires": [
+    "064"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/roofline/",
+    "tests/benchmarks/traffic/"
+  ],
+  "work": "Collect cold and hot packed matvec, multirow matmul, unpack-only, copy-only, output-head and KV-read panels. Use data larger than last-level cache and record CPU frequency and available device clocks. Time useful bytes separately from physical traffic.",
+  "accept": "Show bound versus observed time at 128, 1024 and 4096 context positions. Flag model or counting errors when an alleged lower bound exceeds measured time. Report pack and copy costs.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

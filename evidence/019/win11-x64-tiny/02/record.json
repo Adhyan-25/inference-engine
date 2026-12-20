@@ -1,0 +1,72 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "019",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "019-win11-x64-tiny-02",
+  "prerequisite_results": [
+    "004-win11-x64-tiny-02",
+    "014-win11-x64-tiny-02",
+    "017-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Nonsquare results [6,3,1,-1]. Seven widths and selected rows 5 and 0 matched, tied table used by const reference.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null,
+    "binary_sha256": {
+      "linear": "3522f9f92e9e2df5cdb81b9017acc9a733ff2844be4a13d18c7d22c6a8667bb2"
+    }
+  },
+  "inputs": {
+    "model_revision": "tiny-v1",
+    "file_digests": [
+      "docs/superpowers/plans/engine-v3/tasks/019.json sha256:aab5d1cd48d56c06d3ddcfa541a38c7471f26c30b93cf4a5ed482bc64a5286cb",
+      "src/backends/cpu/scalar.hpp sha256:134e57bddb2af0008a77e3f7f24acce498870f04654747b69f7ad711916fc1e8",
+      "src/core/tensor/matrix.hpp sha256:becbf1beefea897b4da3d3cdff5c21c6b876bb1648cb1832752deaa5e57c8468",
+      "tests/fixtures/read.hpp sha256:c06ab13ca6cfde4e2a3de91219973e21ec7cbee33e938edad31ab4a40cc4ea31",
+      "tests/operators/linear.cpp sha256:5613bee133c78b1a6ac1d2a1793a975c5e2422f93e9a1a6a942026ae2edfa621"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Row-major, FP32 fixture inputs. Storage-matched path uses FP16 weights and KV widened to FP32.",
+    "workload": "Implement scalar data movement and projections",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Compare with hand-computed nonsquare examples and the oracle. Test widths 1, 7, 8, 9, 63, 64 and 65. Confirm the tied head references the original storage.",
+      "expected": "Implement embedding lookup, one-row matrix-vector products, multi-row dense products, optional bias, residual add and selected-row output projection. Store matrices as output rows by input columns. Accumulate in FP32.",
+      "actual": "Nonsquare results [6,3,1,-1]. Seven widths and selected rows 5 and 0 matched, tied table used by const reference.",
+      "units": "pass/fail",
+      "negative_control": "Bad projection and bias dimensions and out-of-range ID rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"linear\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "020",
+  "raw_sha256": {
+    "result.txt": "b655a2f8861c18579f64da158a9eac8a06ac1bbdecc84ff6d1067337b70d1a32"
+  }
+}

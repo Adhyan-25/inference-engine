@@ -1,0 +1,27 @@
+{
+  "id": "038",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Enumerate capabilities and code images",
+  "requires": [
+    "037"
+  ],
+  "needs": "cuda-build",
+  "read": [
+    "spec/imports.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "src/backends/cuda/",
+    "src/platform/",
+    "tests/selection/"
+  ],
+  "work": "Record driver, toolkit, stable device ID, limits, supported operations and compiled targets. Require usable native code or separately tested PTX compilation. Record JIT overhead. Treat free memory as a snapshot. Test the deployment driver directly.",
+  "accept": "Fake devices cover missing operations, low memory, driver mismatch, unusable binary, two devices and no devices. A candidate stays ineligible for automatic use.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

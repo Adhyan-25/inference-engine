@@ -1,0 +1,26 @@
+{
+  "id": "063",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Tile the prompt path",
+  "requires": [
+    "062"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/backends/cpu/prefill/",
+    "benchmarks/cpu/panels/"
+  ],
+  "work": "Start with 4 by 8 and 8 by 8 microtiles and panels of 64, 128 and 256. Limit panel storage per worker. Include packing and final partial tiles in time measurements.",
+  "accept": "Lengths 1, 7, 32, 33 and 128 produce matching rows. The winning panel improves total prefill for a named shape without exceeding scratch.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

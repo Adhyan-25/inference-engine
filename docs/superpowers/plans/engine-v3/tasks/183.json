@@ -1,0 +1,28 @@
+{
+  "id": "183",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Calibrate blocking cost before scheduling mixed work",
+  "requires": [
+    "103",
+    "149",
+    "153"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "benchmarks/service/pilot/",
+    "tests/scheduler/"
+  ],
+  "work": "Replay the static one-lane policy first. Measure jointly timed decode, flush and prefill chunks from development traces. Freeze margins, bypass bounds and a conservative fallback for unknown shapes.",
+  "accept": "The 8 ms slack fixture defers the 7 ms chunk. Unseen shapes use the single safe lane or decline admission. No confirmation data enter the predictor.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

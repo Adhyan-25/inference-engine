@@ -1,0 +1,26 @@
+{
+  "id": "043",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Port rotary, KV and attention",
+  "requires": [
+    "042"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/numeric.md",
+    "spec/tests.md"
+  ],
+  "locations": [
+    "src/backends/cuda/kernels/",
+    "tests/device/attention/"
+  ],
+  "work": "Implement position rotation, bounded cache append and causal grouped attention. Accumulate maxima, exponential sums and weighted values in FP32. Never allocate the full context-by-context score matrix during normal generation.",
+  "accept": "Match fixed prefixes across full, chunked and one-token execution. Test absolute positions across chunk boundaries, zero valid past tokens and the largest legal row. Check memory and barrier diagnostics.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

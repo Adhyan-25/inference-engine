@@ -1,0 +1,25 @@
+{
+  "id": "003",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Introduce checked views and storage",
+  "requires": [
+    "002"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/core/tensor/",
+    "tests/core/"
+  ],
+  "work": "Specify element type, dimensions, byte strides, origin, ownership and bounds independently. Use checked arithmetic for every product, sum, alignment, span and narrowing conversion. Give read-only model weights and writable scratch distinct lifetimes.",
+  "accept": "Reject overflow and out-of-range slices before access. Exercise an offset view, noncontiguous rows and a final row that ends exactly at the buffer boundary.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

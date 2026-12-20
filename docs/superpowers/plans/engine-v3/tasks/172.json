@@ -1,0 +1,30 @@
+{
+  "id": "172",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Specify ragged batch descriptors",
+  "requires": [
+    "099"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/service.md",
+    "spec/commit.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "ragged_step"
+  ],
+  "locations": [
+    "src/runtime/scheduler/layout/",
+    "tests/service/ragged/"
+  ],
+  "work": "Define independent per-lane offsets, sequence length, page-table span, selected logit row, epoch, mask, sampling cursor and output credits. Bound total prompt tokens and sum of context reads separately from active count.",
+  "accept": "For lengths 1, 17 and 129 permute rows and cancel the middle lane. Inactive lanes never write. A stale page cannot affect either survivor.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "058",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Add packed prefill and selected logits",
+  "requires": [
+    "057"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cpu/packed/",
+    "tests/decoder/"
+  ],
+  "work": "Apply the same format to several input rows with bounded panels. Keep the FP16 KV boundary. Project to the vocabulary only at requested token positions, including the last prompt row.",
+  "accept": "One-row and batched projections agree within the frozen tolerances. Forced identical prefixes match the same-format reference at the first, middle and last layer.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

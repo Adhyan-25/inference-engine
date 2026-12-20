@@ -1,0 +1,10 @@
+{
+  "route": "text",
+  "title": "Test the native tokenizer boundary",
+  "scope": "No accelerator. Check installed tokenizer and real prompt IDs.",
+  "goals": [
+    "008",
+    "011"
+  ],
+  "order": ["001","002","003","004","005","006","007","008","009","011"]
+}

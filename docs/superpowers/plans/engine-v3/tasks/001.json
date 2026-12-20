@@ -1,0 +1,23 @@
+{
+  "id": "001",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Define the release contract",
+  "requires": [],
+  "needs": "design",
+  "read": [
+    "spec/targets.md",
+    "spec/qualification.md"
+  ],
+  "locations": [
+    "docs/architecture/phase-1.md"
+  ],
+  "work": "Record the six targets in the target matrix. Limit each session to one active request with raw or single-user chat input, greedy decoding and 4,096 total positions. Pick one first native target. Track all other targets independently.",
+  "accept": "A reviewer can distinguish a CPU package, a CUDA-qualified package and an untested port. Nothing is marked supported in advance.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

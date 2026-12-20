@@ -1,0 +1,33 @@
+{
+  "id": "155",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Run paired confirmation",
+  "requires": [
+    "154",
+    "171",
+    "174"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/latency.md",
+    "spec/confirmation.md",
+    "spec/statistics.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "disjoint_misses"
+  ],
+  "locations": [
+    "benchmarks/service/confirm/",
+    "docs/verification/latency/"
+  ],
+  "work": "Use three independent 10,000-request traces per declared profile and configuration. Preserve all outcomes, include drain, pair time blocks with the baseline and compute the confirmation bounds per run.",
+  "accept": "Publication requires every applicable bound in every run. Otherwise label the result exploratory or failed. Do not select only the fastest seed.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

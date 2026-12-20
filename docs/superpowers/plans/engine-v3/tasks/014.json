@@ -1,0 +1,26 @@
+{
+  "id": "014",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Create independent tiny-model references",
+  "requires": [
+    "013"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tools/reference/",
+    "tests/fixtures/golden/"
+  ],
+  "work": "Use direct FP64 math on small synthetic inputs and an independent FP32 storage-matched oracle for both tiny fixtures. Save operator checkpoints, raw logits and rounding boundaries. Freeze the generator and data digests.",
+  "accept": "Two independent regenerations agree in the locked environment. No engine parser, kernel, cache logic or indexing helper is shared. Check hand-computable results before accepting generated rows.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "053",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Specify the canonical matrix layout",
+  "requires": [
+    "052"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/tiny.md"
+  ],
+  "locations": [
+    "docs/formats/weights.md",
+    "src/core/quant/"
+  ],
+  "work": "Use output rows by input columns. Group along each row, starting at 64. Store logical width, padded width, group count, separate aligned scale plane and alias identity. Keep bias and normalization in FP16.",
+  "accept": "For widths 1, 63, 64 and 65 the two independent size calculations agree. Overflows fail before a buffer is allocated.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

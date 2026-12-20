@@ -1,0 +1,25 @@
+{
+  "id": "081",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Commit across owners",
+  "requires": [
+    "080"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/session/",
+    "tests/hybrid/transactions/"
+  ],
+  "work": "Reserve write intervals on both owners. Keep the prior valid length visible until all completions agree. On partial failure use the retirement rule in the commit protocol. Keep delivered bytes and finish once.",
+  "accept": "Delay one owner, fail the other and cancel at each phase. No stale completion can publish a token, advance a cache or free a buffer in use.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

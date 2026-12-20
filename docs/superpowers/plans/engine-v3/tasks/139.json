@@ -1,0 +1,26 @@
+{
+  "id": "139",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Schedule independent microbatches",
+  "requires": [
+    "138"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/distributed/pipeline/schedule/",
+    "benchmarks/pipeline/"
+  ],
+  "work": "Overlap different requests while preserving each request’s next-token dependency. Bound in-flight buffers and apply backpressure from the slower stage. Measure fill, steady activity, idle gaps and drain.",
+  "accept": "One dependent sequence shows no artificial overlapping token claim. Mixed streams preserve individual IDs, deadlines and final statuses even under imbalance.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

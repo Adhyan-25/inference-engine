@@ -1,0 +1,26 @@
+{
+  "id": "127",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Route by predicted completion",
+  "requires": [
+    "126"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/service/router/",
+    "tests/service/routing/"
+  ],
+  "work": "Compare round robin with the earliest feasible finish estimate. Include queue work, free token credits, compatible prefix reuse and device speed. Bind a request to its selected replica through termination.",
+  "accept": "A slow or draining replica stops receiving new work. Outstanding streams keep their original owner. Invalid capacity cannot be hidden by another replica’s free memory.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

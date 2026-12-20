@@ -1,0 +1,207 @@
+{
+  "units": "bytes, milliseconds, zero-based token positions",
+  "cases": [
+    {
+      "id": "cpu_exact",
+      "tasks": [
+        "018",
+        "026"
+      ],
+      "limit": 1073741824,
+      "weights": 988065536,
+      "other": 67108864,
+      "kv_per_position": 12288,
+      "positions": [
+        1511,
+        1512
+      ],
+      "expected_slack": [
+        256,
+        -12032
+      ]
+    },
+    {
+      "id": "per_sequence_rounding",
+      "tasks": [
+        "078",
+        "094",
+        "095"
+      ],
+      "tokens": [
+        17,
+        15
+      ],
+      "page_size": 16,
+      "kv_per_token_layer": 2048,
+      "cpu_layers": 11,
+      "gpu_layers": 17,
+      "expected_rows": 48,
+      "incorrect_pooled_rows": 32,
+      "undercharge_host": 360448,
+      "undercharge_device": 557056
+    },
+    {
+      "id": "prefix_recompute",
+      "tasks": [
+        "111"
+      ],
+      "prompt_lengths": [
+        15,
+        16,
+        17,
+        32,
+        33
+      ],
+      "matched_full_pages_reusable": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "ragged_step",
+      "tasks": [
+        "099",
+        "115",
+        "172"
+      ],
+      "active_lengths": [
+        1,
+        17,
+        129
+      ],
+      "physical_to_request_index": [
+        2,
+        0,
+        1,
+        null
+      ],
+      "cancel_request_index": 1,
+      "committed_lengths_by_request": [
+        2,
+        17,
+        130
+      ],
+      "inactive_lane_writes": 0
+    },
+    {
+      "id": "backpressure",
+      "tasks": [
+        "032",
+        "106",
+        "173"
+      ],
+      "byte_cap": 65536,
+      "queued": 65280,
+      "worst_case_next_bytes": 512,
+      "decision": "pause lane before dispatch",
+      "excess": 256
+    },
+    {
+      "id": "invisible_gap",
+      "tasks": [
+        "153",
+        "164",
+        "171"
+      ],
+      "arrival": 0,
+      "visible_at": [
+        90,
+        390,
+        690,
+        990
+      ],
+      "ids_per_event": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "ttft": 90,
+      "tpot": 14.285714285714286,
+      "max_gap": 300,
+      "short_profile_gap_pass": false
+    },
+    {
+      "id": "disjoint_misses",
+      "tasks": [
+        "155",
+        "164",
+        "171"
+      ],
+      "offered": 10000,
+      "disjoint_misses": [
+        60,
+        60,
+        60
+      ],
+      "individual_fraction": 0.994,
+      "joint_successes": 9820,
+      "joint_gate_pass": false
+    },
+    {
+      "id": "no_joint_match",
+      "tasks": [
+        "122",
+        "175"
+      ],
+      "first_A_B": [
+        0.5,
+        0.5
+      ],
+      "next_given_A": [
+        0.9,
+        0.1
+      ],
+      "next_given_B": [
+        0.1,
+        0.9
+      ],
+      "order": [
+        "AA",
+        "AB",
+        "BA",
+        "BB"
+      ],
+      "expected": [
+        0.45,
+        0.05,
+        0.05,
+        0.45
+      ],
+      "broken_independent": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "total_variation": 0.4
+    },
+    {
+      "id": "tp_group",
+      "tasks": [
+        "133",
+        "177"
+      ],
+      "input_width": 896,
+      "degree": 2,
+      "per_rank": 448,
+      "group_64_valid": true,
+      "group_128_valid": false,
+      "invalid_action": "reject this layout before any rank allocates"
+    },
+    {
+      "id": "tail_drift",
+      "tasks": [
+        "179"
+      ],
+      "baseline": 100,
+      "candidate": 104,
+      "change_percent": 4,
+      "material_above_percent": 3,
+      "decision": "flag and require paired uncertainty review"
+    }
+  ]
+}

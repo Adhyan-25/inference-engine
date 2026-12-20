@@ -1,0 +1,29 @@
+{
+  "id": "023",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Assemble a single decoder and greedy selector",
+  "requires": [
+    "020",
+    "022",
+    "163"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/models/qwen2/",
+    "src/runtime/sampling/",
+    "tests/decoder/"
+  ],
+  "work": "Apply both residuals, final normalization and tied output projection in one backend-neutral definition. Retain the final required score row. Check all scores for nonfinite values. Apply the fixture-specific valid-ID mask and choose the lowest ID on a tie.",
+  "accept": "Compare unfiltered scores. A padded maximum cannot win. Exercise an empty valid set, nonfinite values, exact ties and both stop IDs.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "012",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Define output and error policy",
+  "requires": [
+    "004",
+    "011"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/lifetime.md"
+  ],
+  "locations": [
+    "include/inference/",
+    "src/text/",
+    "tests/api/"
+  ],
+  "work": "Specify cancellation, invalid input, unsupported profile, corrupt artifact, memory exhaustion, backend failure, busy session, output failure, stop and output-length completion. Define which events carry text and which end the stream.",
+  "accept": "Empty raw input, nonpositive output limit and malformed UTF-8 fail before inference. A stop as the first selected ID returns one final status and no visible text.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

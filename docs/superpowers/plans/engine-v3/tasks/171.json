@@ -1,0 +1,32 @@
+{
+  "id": "171",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Validate the shared analysis protocol",
+  "requires": [
+    "164"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/statistics.md",
+    "spec/confirmation.md",
+    "spec/workloads.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "invisible_gap",
+    "disjoint_misses"
+  ],
+  "locations": [
+    "benchmarks/analysis/",
+    "tests/benchmarks/statistics/"
+  ],
+  "work": "Before any p99 decision validate nearest-rank percentiles, full-arrival joins, block pairing, failure bounds and a machine-readable result. Feed deterministic synthetic timelines, including invalid and censored cases.",
+  "accept": "The analysis reproduces the fixtures, reports insufficient support for a single block or unjustified zero-failure bound and rejects missing or duplicated arrival keys.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

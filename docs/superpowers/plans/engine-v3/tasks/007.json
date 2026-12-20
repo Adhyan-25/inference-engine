@@ -1,0 +1,28 @@
+{
+  "id": "007",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Exercise discovery and partial failure",
+  "requires": [
+    "004",
+    "005"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/fallback.md",
+    "spec/imports.md"
+  ],
+  "locations": [
+    "src/backends/bridge/",
+    "tests/selection/",
+    "cmake/"
+  ],
+  "work": "Use a fake provider for missing module, malformed metadata, allocation failure and delayed completion. On the first available CUDA runner prove host compiler compatibility and a minimal device launch, including SM75 when that is the target.",
+  "accept": "Forced CPU avoids the provider. The test bridge releases partially created state. Label an unavailable hardware probe pending. It blocks that CUDA target only.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

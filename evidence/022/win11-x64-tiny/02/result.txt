@@ -1,0 +1,9 @@
+Start  5: causal
+
+5: Test command: "<repo>/build/release-check/causal.exe"
+5: Working Directory: <repo>/build/release-check
+5: Test timeout computed to be: 10000000
+5: peak 0, probability sum 0.9999999861
+5: peak 4095, probability sum 0.9999999861
+5: PASS causal mask, current key, all 14 query heads, stable normalized softmax and oracle
+ 5/14 Test  #5: causal ...........................   Passed    0.14 sec

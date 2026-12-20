@@ -1,0 +1,67 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "013",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "013-win11-x64-tiny-02",
+  "prerequisite_results": [
+    "003-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Verified 2,048 + 2 × 7,808 + 32 = 17,696 FP32 values per model. 128 distinct nonzero biases. Identity winner 5, tie and masked winner 4.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": "CPython 3.13.18 standard library",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": null,
+    "backend": "offline Python",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "tiny-v1",
+    "file_digests": [
+      "docs/numerics/tiny.md sha256:f64283c33eb360dd26b591c0070656fb36d7617bed0883a014be5ee68c6bd3aa",
+      "docs/superpowers/plans/engine-v3/tasks/013.json sha256:9d35097f51aeea55f95da2a64696b76aba979df926c2d93d5678bfa57b026afd",
+      "tests/fixtures/tiny/asymmetric.bin sha256:59e3d7ca69c8db5955664a1f4ffeb6558f7727ec0646ec2929609dcd638aade6",
+      "tests/fixtures/tiny/generate.py sha256:904e01e0825ec9e44db93e5c9a420fb471eb5b60ff23edfe78edc7e02da1c173",
+      "tests/fixtures/tiny/identity.bin sha256:7796795a36d563e57acb065cd239e5e5b91b3c7b3fc9a574618583844a287fef"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Row-major, FP32 fixture inputs. Storage-matched path uses FP16 weights and KV widened to FP32.",
+    "workload": "Specify the tiny model",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Check shapes by hand. The tiny grouping is two queries per KV head. The real grouping is seven. A test hardwired to either ratio must fail on the other.",
+      "expected": "Use two blocks, width 32, four query and two KV heads, head width eight, MLP width 48 and 64 vocabulary rows. Set local stop IDs 62 and 63. Freeze the asymmetric fixtures and ties in the tiny fixtures. Include nonzero Q, K and V biases. Keep a separate real-shape grouped-attention case.",
+      "actual": "Verified 2,048 + 2 × 7,808 + 32 = 17,696 FP32 values per model. 128 distinct nonzero biases. Identity winner 5, tie and masked winner 4.",
+      "units": "pass/fail",
+      "negative_control": "Forced grouping ratios of two and seven rejected for the opposite fixture.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "CPython 3.13.18, python -B tests/fixtures/tiny/generate.py. Check offsets and head groupings against docs/numerics/tiny.md.",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "014",
+  "raw_sha256": {
+    "result.txt": "4597107d1fd2fe3200e11d0873b4fa530175e787344cb665f67b14e9aa448300"
+  }
+}

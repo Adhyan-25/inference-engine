@@ -1,0 +1,32 @@
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/windows-llvm
+[0/1] Re-running CMake...
+[1/4] Building CXX object CMakeFiles/module-contract.dir/tests/contract/module.cpp.obj
+[2/4] Building CXX object CMakeFiles/precision.dir/tests/numeric/precision.cpp.obj
+[3/4] Linking CXX executable module-contract.exe
+[4/4] Linking CXX executable precision.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: precision
+
+2: Test command: "<repo>/build/windows-llvm/precision.exe"
+2: Working Directory: <repo>/build/windows-llvm
+2: Test timeout computed to be: 10000000
+2: PASS 63488 finite halves, 65536 BF16 encodings, 63486 ties and neighbors, overflow, nonfinite rejection, worker FP controls and restoration
+1/2 Test #2: precision ........................   Passed    0.24 sec

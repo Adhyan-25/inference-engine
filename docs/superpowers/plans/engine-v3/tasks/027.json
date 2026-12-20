@@ -1,0 +1,26 @@
+{
+  "id": "027",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Allocate one contiguous KV cache",
+  "requires": [
+    "026"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/cache/",
+    "tests/cache/"
+  ],
+  "work": "After admission reserve a single FP16 buffer in K/V, layer, KV head, position, channel order. Channels are contiguous. Keep cache capacity, valid length and pending token separate. Store rotated K and unrotated V at the agreed precision. Assign an epoch to each new request.",
+  "accept": "Sentinel checks catch writes outside the planned interval. Tokens 15, 16 and 17 land at distinct positions. Reusing a session resets valid length and cannot expose prior content.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

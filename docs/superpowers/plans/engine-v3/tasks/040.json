@@ -1,0 +1,27 @@
+{
+  "id": "040",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Establish device lifetimes",
+  "requires": [
+    "038",
+    "039"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/plan.md",
+    "spec/fallback.md"
+  ],
+  "locations": [
+    "src/backends/cuda/memory/",
+    "tests/device/"
+  ],
+  "work": "Start with one eager stream, one scratch arena and explicit completion events. Stage bounded weight tiles. Hold input, output, scratch and KV ownership through completion. Teardown must account for partially initialized resources.",
+  "accept": "Simulate allocation failure at each stage. Before any fallback, retire and free the entire failed plan. A lost device after output terminates once without repeating text or silently restarting on the CPU.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

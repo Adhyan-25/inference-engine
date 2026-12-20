@@ -1,0 +1,27 @@
+{
+  "id": "142",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Write independent tiled projection kernels",
+  "requires": [
+    "141",
+    "067"
+  ],
+  "needs": "triton-cuda",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "tools/triton/kernels/linear/",
+    "tests/backends/triton/"
+  ],
+  "work": "Begin with FP16 tiled prefill and one-row decode. Add custom W8 and W4 dequantization using M6 bytes. Specify masks for partial groups, nonunit strides and final blocks. Compare against native CUDA on the same compatible host.",
+  "accept": "Exact unpack fixtures and operator gates pass. Include non-square, short and actual model shapes. Record compilation, warmup and execution separately.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

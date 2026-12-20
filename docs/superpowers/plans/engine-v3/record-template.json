@@ -1,0 +1,51 @@
+{
+  "template": true,
+  "plan": "engine-v3",
+  "task": null,
+  "route": null,
+  "profile": null,
+  "run_id": null,
+  "prerequisite_results": [],
+  "execution_status": "planned",
+  "support": "planned",
+  "decision": null,
+  "reason": null,
+  "identity": {
+    "revision": null,
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": null,
+    "os_arch": null,
+    "cpu_isa": null,
+    "backend": null,
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": null,
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": null,
+      "expected": null,
+      "actual": null,
+      "units": null,
+      "negative_control": null,
+      "status": null
+    }
+  ],
+  "raw_artifacts": [],
+  "reproduction": null,
+  "unknowns": [],
+  "next": null
+}

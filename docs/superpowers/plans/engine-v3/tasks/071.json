@@ -1,0 +1,27 @@
+{
+  "id": "071",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Convert bounded tiles",
+  "requires": [
+    "070",
+    "184"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/cuts.md"
+  ],
+  "locations": [
+    "tools/convert/",
+    "tests/conversion/"
+  ],
+  "work": "Stream one source shard at a time into predetermined layer-major segments in a temporary file. Limit incremental converter memory to a proposed 512 MiB. Verify input digests during conversion and patch final directory metadata only after success.",
+  "accept": "A memory trace shows no full-shard materialization. Small conversions match the frozen packer byte for byte. Worker count does not change canonical output.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

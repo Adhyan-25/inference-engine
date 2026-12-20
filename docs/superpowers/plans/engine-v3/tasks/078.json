@@ -1,0 +1,31 @@
+{
+  "id": "078",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Enforce joint memory admission",
+  "requires": [
+    "077"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/cuts.md",
+    "spec/capacity.md",
+    "fixtures/cuts.json",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "per_sequence_rounding"
+  ],
+  "locations": [
+    "src/runtime/planning/",
+    "tests/memory/"
+  ],
+  "work": "Apply the full requested reservation and peak lifetime checks to every pool. Include alignment, scratch, warmup, staging and free margin. Use the tighter reliable platform and device limit when observed. Use declared synthetic budgets for planning. Prevent two requests spending the same available space.",
+  "accept": "Exact-fit and one-byte-short tests run on each owner. Use synthetic simultaneous reservations from the capacity example. Reject the second at 17 GPU layers. Repeat on real slots at M11.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

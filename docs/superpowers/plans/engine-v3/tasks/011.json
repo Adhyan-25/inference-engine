@@ -1,0 +1,28 @@
+{
+  "id": "011",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Integrate raw input and the fixed chat template",
+  "requires": [
+    "006",
+    "009"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/assets.md"
+  ],
+  "locations": [
+    "src/text/",
+    "adapters/tokenizer/",
+    "tests/text/"
+  ],
+  "work": "Render one user message with the pinned default system message and assistant prefix. Reject user control strings before and after normalization. Verify the user portion yields no special IDs. Preserve whitespace and never evaluate arbitrary downloaded templates.",
+  "accept": "Raw “Hello” produces 9707. Chat gives the 30 IDs in the text and token trace. Exercise decomposed accents, invalid bytes and split or injected controls.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

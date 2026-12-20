@@ -1,0 +1,4 @@
+asymmetric.bin 70784 bytes SHA-256 59e3d7ca69c8db5955664a1f4ffeb6558f7727ec0646ec2929609dcd638aade6
+identity.bin 70784 bytes SHA-256 7796795a36d563e57acb065cd239e5e5b91b3c7b3fc9a574618583844a287fef
+Grouping 4/2 x 8 accepts 2 and rejects 7
+Grouping 14/2 x 64 accepts 7 and rejects 2

@@ -1,0 +1,28 @@
+{
+  "id": "009",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Pin the model and expected text",
+  "requires": [
+    "003",
+    "005"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/tokens.md"
+  ],
+  "locations": [
+    "assets/manifests/",
+    "tools/assets/",
+    "tests/fixtures/text/"
+  ],
+  "work": "Record the pinned revision, file lengths and digests for model, configuration, generation settings and both tokenizer files. Freeze the eight text cases in the text and token trace independently of the product. Bound metadata reads and stream the digest through a fixed buffer.",
+  "accept": "Missing or modified files fail. Offline preparation is separate. Installed inference never fetches model files. A changed adapter cannot regenerate its own expected output.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

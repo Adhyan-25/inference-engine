@@ -1,0 +1,26 @@
+{
+  "id": "050",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Make reproduction independent",
+  "requires": [
+    "049"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/qualification.md",
+    "spec/demo.md"
+  ],
+  "locations": [
+    "docs/verification/",
+    "docs/benchmarks/"
+  ],
+  "work": "Write a clean-machine checklist covering acquisition, file verification, backend selection, sample prompt, expected output checks, benchmark inputs and troubleshooting. Keep model weights and machine-specific paths out of the repository.",
+  "accept": "A second clean environment can generate the pinned IDs, identify the selected backend and repeat a benchmark without consulting the original build tree.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "low",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

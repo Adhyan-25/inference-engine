@@ -1,0 +1,27 @@
+{
+  "id": "103",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Batch compatible next tokens",
+  "requires": [
+    "102",
+    "172"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "src/runtime/scheduler/batch/",
+    "tests/service/batches/"
+  ],
+  "work": "Retire completed operations, reclaim pages, then form one step per due decoder. Match model, plan, layout and precision. Carry request-local positions, lengths and selection state. Admit new work as slots become free.",
+  "accept": "Shuffle mixed prompt lengths and cancellation order. Each surviving request matches isolated fixed-prefix results. No token crosses request boundaries.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

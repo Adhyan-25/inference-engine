@@ -1,0 +1,28 @@
+{
+  "id": "089",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Rank held-out alternatives",
+  "requires": [
+    "087",
+    "088",
+    "170"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/placement/holdout/",
+    "docs/experiments/"
+  ],
+  "work": "Compare all three frozen choices and the feasible grid on disjoint exploratory traces. Calculate selection error relative to the best measured eligible candidate. Record calibration time and expected repayment in requests if mean time falls.",
+  "accept": "Results separate measured best, predicted choice and tuned static choice. Reopening tuning invalidates held-out status and requires new data.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

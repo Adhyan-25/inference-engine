@@ -1,0 +1,28 @@
+{
+  "id": "019",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Implement scalar data movement and projections",
+  "requires": [
+    "004",
+    "014",
+    "017"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cpu/",
+    "tests/operators/"
+  ],
+  "work": "Implement embedding lookup, one-row matrix-vector products, multi-row dense products, optional bias, residual add and selected-row output projection. Store matrices as output rows by input columns. Accumulate in FP32.",
+  "accept": "Compare with hand-computed nonsquare examples and the oracle. Test widths 1, 7, 8, 9, 63, 64 and 65. Confirm the tied head references the original storage.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

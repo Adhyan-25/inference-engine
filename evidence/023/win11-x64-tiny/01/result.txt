@@ -1,0 +1,38 @@
+[0/2] Re-checking globbed directories...
+[1/4] Building CXX object CMakeFiles/engine-diagnostic.dir/apps/diagnostic/main.cpp.obj
+[2/4] Linking CXX executable engine-diagnostic.exe
+[3/4] Building CXX object CMakeFiles/decoder.dir/tests/decoder/greedy.cpp.obj
+[4/4] Linking CXX executable decoder.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 6
+    Start  6: decoder
+
+6: Test command: "<repo>/build/windows-llvm/decoder.exe"
+6: Working Directory: <repo>/build/windows-llvm
+6: Test timeout computed to be: 10000000
+6: PASS raw 64 logits, repeat, tied head, invalid mask, ties, both stops and nonfinite rejection
+1/2 Test  #6: decoder ..........................   Passed    0.27 sec
+test 13
+    Start 13: diagnostic
+
+13: Test command: "<repo>/build/windows-llvm/engine-diagnostic.exe"
+13: Working Directory: <repo>/build/windows-llvm
+13: Test timeout computed to be: 10000000
+13: Synthetic CPU diagnostic | input 3 | score[3] 31.999996 | score[5] 63.999992 | token 5
+2/2 Test #13: diagnostic .......................   Passed    0.17 sec
+
+The following tests passed:
+	decoder
+	diagnostic
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.46 sec

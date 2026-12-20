@@ -1,0 +1,26 @@
+{
+  "id": "061",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Build capability-based dispatch",
+  "requires": [
+    "060"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/ports.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/platform/devices/",
+    "src/backends/cpu/dispatch/"
+  ],
+  "work": "Compile optimized units separately. Check CPU and OS vector support. Treat AVX2, FMA and F16C as distinct requirements. Add an ARM64 Advanced SIMD path only where the operation and build target support it.",
+  "accept": "Force scalar, hide individual features and simulate an unavailable path. Generic code never executes an instruction beyond the declared floor.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

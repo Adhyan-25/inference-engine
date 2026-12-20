@@ -1,0 +1,26 @@
+{
+  "id": "109",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Define a safe prefix key",
+  "requires": [
+    "108"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/cache/prefix/",
+    "tests/cache/identity/"
+  ],
+  "work": "Include the complete prior prefix, ordered IDs, model and tokenizer digests, adapter, position rules, KV encoding, plan generation and isolation domain. Verify exact candidate IDs before granting a hit.",
+  "accept": "Two sequences with identical second pages but different first pages never alias. A changed model, position rule or tenant invalidates the lookup.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

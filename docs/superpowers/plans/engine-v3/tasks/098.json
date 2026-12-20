@@ -1,0 +1,27 @@
+{
+  "id": "098",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Read pages without expanding KV heads",
+  "requires": [
+    "096",
+    "097"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/numeric.md",
+    "spec/service.md"
+  ],
+  "locations": [
+    "src/backends/contract/",
+    "tests/cache/paged_attention/"
+  ],
+  "work": "Use absolute positions for masks and a page descriptor for physical addressing. Include earlier tokens of the same chunk and the current key. Apply cache rounding before attention. Share one KV head among its query group.",
+  "accept": "Compare contiguous, paged and full recomputation at fixed prefixes through 4,096. No full score matrix or duplicated 7-way KV storage appears.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "004",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "004-win11-x64-tiny-02",
+  "prerequisite_results": [
+    "003-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Fake C provider verified. Six opens and four handles released once each. Independent review cleared. Source API declarations only, Rust and actual loading deferred.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null,
+    "binary_sha256": {
+      "module-contract": "999a12e207ebf0dc216cb1e948d5f08a603951f22d285d77d48dfcc7f1d5d367"
+    }
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "docs/architecture/modules.md sha256:2aa841ebb2cf900b261329e0b799abbc1d7ce8f8ce060275b236d8fcc74755ad",
+      "docs/superpowers/plans/engine-v3/tasks/004.json sha256:abb92e67de91541113001df1ade3e11a68e970537f7ecb9e5d973e13a7160603",
+      "include/inference/session.hpp sha256:38a9710a27cae69169542b29842630ce96c902f59ebac6ed3d188c9c10bc7154",
+      "src/backends/contract/module.h sha256:0988b6bb5c0fba26d8cefa93c83d19a33c2f95959f54d00eca7b842176620cc7",
+      "src/backends/contract/module.hpp sha256:d8483658b9bca3d23251342b7ca0481d30b3877ea1f9fa2dbb97d2477a835181",
+      "tests/contract/module.cpp sha256:b14c60e6e327bd100d59066f15f8348f63153dd2828e012aff427384e0290459"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Define module boundaries and failure ownership",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A fake module refuses an incompatible version, short table or missing operation. The owner releases each handle exactly once, even after a partially successful open.",
+      "expected": "Offer a source-level C++ API for matched toolchains. Use a private C bridge with version, size, calling convention, fixed-width fields, opaque handles and paired release operations. Contain exceptions and Rust panics within their modules.",
+      "actual": "Fake C provider verified. Six opens and four handles released once each. Independent review cleared. Source API declarations only, Rust and actual loading deferred.",
+      "units": "pass/fail",
+      "negative_control": "Rejected 23-byte table, mismatched version, missing operation and null success. Partial state released on error and exception.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"module-contract\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "163",
+  "raw_sha256": {
+    "result.txt": "93b01d7d3eba3e5a0b0398ee7abdcd9cb1ab67b4d9df673d8db8788aab18a31f"
+  }
+}

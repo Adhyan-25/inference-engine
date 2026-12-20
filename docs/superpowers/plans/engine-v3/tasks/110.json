@@ -1,0 +1,26 @@
+{
+  "id": "110",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Seal pages and manage references",
+  "requires": [
+    "109"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/cache/shared/",
+    "tests/cache/sharing/"
+  ],
+  "work": "Only completed full pages may be shared. Readers hold references through completion. Write new suffixes privately. Evict only unreferenced pages with no outstanding work. Charge retained capacity to its pool.",
+  "accept": "Cancel a writer and delay a reader under eviction pressure. The retained page stays unchanged. A failed reservation cannot leak a shared reference.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "145",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Build an independent HIP module",
+  "requires": [
+    "178"
+  ],
+  "needs": "hip",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/backends/hip/",
+    "packaging/linux/",
+    "tests/backends/hip/"
+  ],
+  "work": "Implement capability reporting, allocation, transfers, streams, completion events, teardown and error translation behind the private module boundary. Isolate ROCm dependencies from CPU and CUDA builds.",
+  "accept": "Force HIP on a compatible device, then remove the module. Explicit HIP returns a precise error and CPU remains usable. Partial initialization leaks no resources.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

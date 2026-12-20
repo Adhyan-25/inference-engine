@@ -1,0 +1,26 @@
+{
+  "id": "048",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Run lifecycle and memory tests",
+  "requires": [
+    "047"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/tests.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "tests/lifecycle/",
+    "tests/memory/"
+  ],
+  "work": "Use 1,000 deterministic tiny-model sessions with failures and cancellations. Repeat 20 real-model requests in one loaded session. Exercise exact budget boundaries, output limits and cancellation followed by immediate reuse.",
+  "accept": "All owned allocations and live request counts return to the appropriate baseline. No duplicate final events or stale output. Investigate retained process memory separately from live allocations.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

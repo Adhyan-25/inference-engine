@@ -1,0 +1,26 @@
+{
+  "id": "112",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Measure gains and interference",
+  "requires": [
+    "111"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/composition.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "benchmarks/prefix/",
+    "docs/decisions/prefix.md"
+  ],
+  "work": "Replay repeated, unrelated and interleaved prompts. Track verified hits, saved tokens, lookup cost, eviction churn, first text, occupancy and rejected requests. Partition each tenant’s accounting.",
+  "accept": "Reuse must preserve output, isolation and latency limits. Disable it when low hit rates or pinned pages reduce successful work.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

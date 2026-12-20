@@ -1,0 +1,27 @@
+{
+  "id": "051",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Rehearse update and rollback",
+  "requires": [
+    "046"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/qualification.md",
+    "spec/demo.md"
+  ],
+  "locations": [
+    "packaging/",
+    "tests/install/",
+    "docs/releases/"
+  ],
+  "work": "Check that a replacement module with an incompatible ABI is refused. Keep a previously verified package or clean reinstall path. Check runtime library resolution after relocation. Confirm that an upgrade does not modify external model files.",
+  "accept": "The old CPU package or clean installation restores the baseline output. Failure of the companion leaves forced CPU available. The archive identity matches the recorded evidence.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

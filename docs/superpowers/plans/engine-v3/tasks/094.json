@@ -1,0 +1,30 @@
+{
+  "id": "094",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Price a page on each device",
+  "requires": [
+    "093"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/working-set.md",
+    "spec/commit.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "per_sequence_rounding"
+  ],
+  "locations": [
+    "src/runtime/cache/budget/",
+    "tests/memory/pages/"
+  ],
+  "work": "Include all local layers, metadata, alignment and live descriptor space. At FP16 a full page contains 192 KiB on 0.5B or 896 KiB on 7B. The 11/17 split charges 352 KiB to CPU and 544 KiB to GPU before metadata.",
+  "accept": "Sum all layer allocations back to the full page. Test empty owner ranges, insufficient metadata space and arithmetic overflow.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

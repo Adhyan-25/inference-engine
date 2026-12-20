@@ -1,0 +1,26 @@
+{
+  "id": "059",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Build the corpus scoring path",
+  "requires": [
+    "047"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/quality.md",
+    "spec/assets.md"
+  ],
+  "locations": [
+    "tools/evaluation/",
+    "tests/quality/"
+  ],
+  "work": "Pin the dataset in the asset manifest. Stream the windows in the quality protocol and score each target once without a generation mask. Accumulate log loss in high precision. Reproduce the full sequence on a small hand-checked corpus.",
+  "accept": "The scored count equals token count minus one, including the final partial window. Reject a shifted label, duplicated stride or omitted final target.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

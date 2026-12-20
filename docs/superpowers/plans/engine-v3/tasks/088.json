@@ -1,0 +1,26 @@
+{
+  "id": "088",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Predict from the joint timeline",
+  "requires": [
+    "086"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/runtime/placement/profile/",
+    "tests/placement/"
+  ],
+  "work": "Estimate serialized decode and overlap-aware prefill from joint samples. For each chunk account for CPU finish, copy availability and prior GPU finish. Score the same feasible grid. Never add marginal p99 values.",
+  "accept": "Synthetic traces with a slow copy or swapped bottleneck choose the expected cut. Save prediction error and the chosen plan before revealing held-out results.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

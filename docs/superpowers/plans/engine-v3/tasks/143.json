@@ -1,0 +1,26 @@
+{
+  "id": "143",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Extend coverage to normalization and attention",
+  "requires": [
+    "142"
+  ],
+  "needs": "triton-cuda",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "tools/triton/kernels/attention/",
+    "tests/backends/coverage/"
+  ],
+  "work": "Implement RMS normalization, rotary application and causal tiled attention. Match the selected KV layout and grouping. Declare uncovered operations explicitly and assign them to compatible native kernels before the first step.",
+  "accept": "A mixed plan lists its kernel owners. Test empty past, final partial tile, grouped heads, multiple lengths and cancellation. No hidden CPU operation counts as Triton.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

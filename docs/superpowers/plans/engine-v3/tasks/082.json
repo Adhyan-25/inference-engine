@@ -1,0 +1,26 @@
+{
+  "id": "082",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Trace a serialized request",
+  "requires": [
+    "081"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/local-bench.md"
+  ],
+  "locations": [
+    "benchmarks/traces/",
+    "tests/timing/"
+  ],
+  "work": "Mark CPU projection, host staging, transfer, GPU suffix, head, ID return, detokenization and visible flush. Use a shared request ID, host intervals and calibrated device timestamps. Quantify tracing overhead separately.",
+  "accept": "Recover the dependency chain from raw records. End-to-end elapsed time reconciles with waits and active intervals without adding overlapping durations twice.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "low",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

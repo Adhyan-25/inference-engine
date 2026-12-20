@@ -1,0 +1,26 @@
+{
+  "id": "054",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Define a single rounding rule",
+  "requires": [
+    "053"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/tiny.md"
+  ],
+  "locations": [
+    "src/core/quant/",
+    "tests/quant/scales/"
+  ],
+  "work": "Divide maximum absolute magnitude by 127 or 7. For nonzero groups floor the scale at the smallest positive half, round to FP16, then divide by that stored scale. Round ties to even and clamp symmetrically. Use scale one for an all-zero group.",
+  "accept": "Tiny nonzero, halfway, all-zero and saturated examples have exact expected bytes. Reject nonfinite input and overflowing scales.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "097",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Implement tiled exact attention",
+  "requires": [
+    "052"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/numeric.md",
+    "spec/service.md"
+  ],
+  "locations": [
+    "src/backends/cpu/attention/",
+    "src/backends/cuda/attention/"
+  ],
+  "work": "Stream key tiles. Track row maximum, exponential sum and weighted value sum in FP32. Rescale both prior sums when a larger maximum appears. Skip all-masked tiles and reject a query with no valid key. Start on CPU. Qualify each device implementation independently.",
+  "accept": "Compare with a dense small oracle on extreme scores, nonzero pasts and final partial tiles. Check that a changed future key cannot affect an earlier output.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

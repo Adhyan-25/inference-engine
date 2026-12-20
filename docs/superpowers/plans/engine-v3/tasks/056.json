@@ -1,0 +1,26 @@
+{
+  "id": "056",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Verify independent reconstruction",
+  "requires": [
+    "055"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/tiny.md"
+  ],
+  "locations": [
+    "src/core/quant/",
+    "tests/quant/roundtrip/"
+  ],
+  "work": "Write the scalar packer and decoder against the frozen bytes. Reconstruct from a reference reader that shares no indexing helper. Vary row stride, starting offset, partial groups and alignment.",
+  "accept": "Codes and scales agree exactly. Reconstructed values agree after the declared conversion. A swapped nibble or shifted scale must fail.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

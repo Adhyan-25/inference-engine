@@ -1,0 +1,188 @@
+id	phase	milestone	needs	requires	title
+001	1	M0	design		Define the release contract
+002	1	M0	cpu	001	Separate build products and host tools
+003	1	M0	cpu	002	Introduce checked views and storage
+004	1	M0	cpu	003	Define module boundaries and failure ownership
+005	1	M0	cpu	003	Probe the host and its actual limits
+006	1	M0	cpu	004,005	Link the packaged tokenizer immediately
+007	1	M0	simulation	004,005	Exercise discovery and partial failure
+008	1	M0	cpu	006,007	Start portable integration checks
+009	1	M1	cpu	003,005	Pin the model and expected text
+010	1	M1	cpu	009	Validate and retain the tensor source
+011	1	M1	cpu	006,009	Integrate raw input and the fixed chat template
+012	1	M1	cpu	004,011	Define output and error policy
+013	1	M1	cpu	003	Specify the tiny model
+014	1	M1	cpu	013	Create independent tiny-model references
+015	1	M1	cpu	011,162	Add real-model anchors
+016	1	M1	cpu	014	Prove the comparison harness can fail
+017	1	M2	cpu	003	Fix precision and floating-point behavior
+018	1	M2	cpu	010,017	Plan the load, then materialize weights
+019	1	M2	cpu	004,014,017	Implement scalar data movement and projections
+020	1	M2	cpu	019	Implement normalization and feed-forward math
+021	1	M2	cpu	019	Apply rotary positions
+022	1	M2	cpu	021	Implement causal grouped attention
+023	1	M2	cpu	020,022,163	Assemble a single decoder and greedy selector
+024	1	M2	cpu	015,018,161	Verify uncached predictions on the real checkpoint
+025	1	M3	cpu	012,024	Limit input before tokenization
+026	1	M3	cpu	025	Admit the complete request
+027	1	M3	cpu	026	Allocate one contiguous KV cache
+028	1	M3	cpu	027	Prefill in bounded chunks
+029	1	M3	cpu	028	Commit one completed operation
+030	1	M3	cpu	012	Specify exact delivery and terminal rules
+031	1	M3	cpu	029,030	Order cancellation against publication
+032	1	M3	cpu	031	Handle slow and disconnected consumers
+033	1	M3	cpu	032,164	Expose the session and CLI
+034	1	M3	cpu	008,033	Package the text path
+035	1	M3	cpu	034	Prove recovery on the real path
+036	1	M3	cpu	035	Create the CPU release candidate
+037	1	M4	cuda-build	007,036	Isolate device-specific dependencies
+038	1	M4	cuda-build	037	Enumerate capabilities and code images
+039	1	M4	simulation	037	Implement selection with fake providers
+040	1	M4	cuda	038,039	Establish device lifetimes
+041	1	M4	cuda	040	Move the simple operators first
+042	1	M4	cuda	041	Implement the dense projections
+043	1	M4	cuda	042	Port rotary, KV and attention
+044	1	M4	cuda	043	Integrate greedy reduction and the startup check
+045	1	M5	native-cpu	036	Freeze identity before verification
+046	1	M5	native-cpu	045	Run clean-machine and fallback tests
+047	1	M5	native-cpu	046	Verify text, numerical accuracy and identity
+048	1	M5	native-cpu	047	Run lifecycle and memory tests
+049	1	M5	native-cpu	048,171	Record one controlled performance comparison
+050	1	M5	native-cpu	049	Make reproduction independent
+051	1	M5	native-cpu	046	Rehearse update and rollback
+052	1	M5	native-cpu	050,051,185	Qualify one native CPU package
+053	2	M6	cpu	052	Specify the canonical matrix layout
+054	2	M6	cpu	053	Define a single rounding rule
+055	2	M6	cpu	054	Freeze W8 and W4 byte fixtures
+056	2	M6	cpu	055	Verify independent reconstruction
+057	2	M6	cpu	056	Add packed lookup and decode
+058	2	M6	cpu	057	Add packed prefill and selected logits
+059	1	M5	cpu	047	Build the corpus scoring path
+060	2	M6	cpu	058,059	Approve a format shortlist
+061	2	M7	cpu	060	Build capability-based dispatch
+062	2	M7	cpu	061,166	Optimize packed matrix-vector products
+063	2	M7	cpu	062	Tile the prompt path
+064	2	M7	cpu	063	Test a persistent worker pool
+065	2	M7	cuda	060,165	Write a warp-based packed decode kernel
+066	2	M7	cuda	065	Tile packed device prefill
+067	2	M7	cuda	066	Profile attention, fusion and the head
+068	2	M7	cpu	064,167	Screen CPU work at 7B shapes
+069	2	M8	cpu	060	Verify the 7B model contract
+070	2	M8	cpu	069,186	Extend the mapped artifact to untied 7B shards
+071	2	M8	cpu	070,184	Convert bounded tiles
+072	2	M8	cpu	186	Publish immutable versions safely
+073	2	M8	cpu	072	Load read-only views safely
+074	2	M8	cpu	073,168	Separate trust and readiness
+075	2	M8	cpu	074,184,071	Account for real working sets
+076	2	M8	cpu	075,059	Repeat the quality screen for 7B
+077	2	M9	cpu	187,070	Enumerate legal layer cuts
+078	2	M9	simulation	077	Enforce joint memory admission
+079	2	M9	cuda	078,075,067,068	Stage immutable weights once
+080	2	M9	cuda	079,076,169,166	Execute one serialized boundary
+081	2	M9	cuda	080	Commit across owners
+082	2	M9	cuda	081	Trace a serialized request
+083	2	M9	cuda	082	Pipeline two prompt buffers
+084	2	M9	cuda	083	Decide whether overlap helps
+085	2	M10	cuda	084	Preregister the search grid
+086	2	M10	cuda	085	Collect paired calibration traces
+087	2	M10	cuda	086	Tune the simple policy
+088	2	M10	cuda	086	Predict from the joint timeline
+089	2	M10	cuda	087,088,170	Rank held-out alternatives
+090	2	M10	cuda	089,171	Confirm the primary outcome
+091	2	M10	cpu	089	Check sensitivity without moving the goal
+092	2	M10	cuda	090,091,182	Package the Phase II result
+093	3	M11	simulation	052	Define physical page layout
+094	3	M11	simulation	093	Price a page on each device
+095	3	M11	simulation	094	Reserve the request atomically
+096	3	M11	simulation	095	Separate capacity from liveness
+097	3	M11	cpu	052	Implement tiled exact attention
+098	3	M11	cpu	096,097	Read pages without expanding KV heads
+099	3	M11	cpu	098	Commit or retire the entire step
+100	3	M11	cpu	099,056,059	Evaluate compressed KV separately
+101	3	M12	cpu	099	Define the request lifecycle
+102	3	M12	cpu	101	Bound queue and active work
+103	3	M12	cpu	102,172	Batch compatible next tokens
+104	3	M12	cpu	183,173	Select prompt chunks by remaining slack
+105	3	M12	cpu	101,032	Add a loopback streaming adapter
+106	3	M12	cpu	104,105	Apply backpressure per client
+107	3	M12	cpu	106	Replace model generations safely
+108	3	M12	cpu	107,149,153	Freeze an eager service baseline
+109	3	M13	cpu	108	Define a safe prefix key
+110	3	M13	cpu	109	Seal pages and manage references
+111	3	M13	cpu	110	Recompute the final query row
+112	3	M13	cpu	111	Measure gains and interference
+113	3	M13	cuda	165,181	Define graph identity and leases
+114	3	M13	cuda	113	Warm and capture outside serving
+115	3	M13	cuda	114	Replay with safe inactive lanes
+116	3	M13	cuda	115,171	Measure the repayment point
+117	3	M14	cpu	108	Generate low-cost proposals
+118	3	M14	cpu	117	Verify a private suffix
+119	3	M14	cpu	118	Commit the accepted prefix
+120	3	M14	cpu	119	Retire rejected work
+121	3	M14	cpu	108	Specify baseline sampling
+122	3	M14	cpu	120,121	Correct draft disagreements
+123	3	M14	cuda	120,081,122	Evaluate a learned draft only if it fits
+124	3	M14	profile	120,171	Measure cost per delivered token
+125	3	M15	multi-device	181	Inventory the topology
+126	3	M15	simulation	108,176	Describe a replica group
+127	3	M15	cpu	126	Route by predicted completion
+128	3	M15	multi-device	125,127	Establish a real replica baseline
+129	3	M15	multi-device	125,126	Broadcast a versioned step plan
+130	3	M15	multi-device	129	Prove collective ordering
+131	3	M15	multi-device	130	Implement one publication decision
+132	3	M15	multi-device	131	Exercise watchdog and teardown
+133	3	M16	multi-device	132	Validate the partition
+134	3	M16	multi-device	133	Partition the projections
+135	3	M16	multi-device	134,177	Reduce before each residual
+136	3	M16	multi-device	135	Qualify physical tensor groups
+137	3	M16	multi-device	132	Choose measured stage cuts
+138	3	M16	multi-device	137	Order activation handoffs
+139	3	M16	multi-device	138	Schedule independent microbatches
+140	3	M16	multi-device	128,136,139	Select a topology per workload
+141	3	M17	triton-cuda	178	Define the compiler boundary
+142	3	M17	triton-cuda	141,067	Write independent tiled projection kernels
+143	3	M17	triton-cuda	142	Extend coverage to normalization and attention
+144	3	M17	triton-cuda	143	Freeze tuning and compare
+145	3	M17	hip	178	Build an independent HIP module
+146	3	M17	hip	145	Implement native HIP projections
+147	3	M17	hip	146	Complete a real AMD decode
+148	3	M17	multi-amd	147,140	Qualify AMD communication independently
+149	3	M18	cpu	101,164	Make resource limits observable
+150	3	M18	profile	108	Define isolation before wider access
+151	3	M18	profile	108,150	Run overload and recovery drills
+152	3	M18	profile	151	Exercise rollout and rollback
+153	3	M18	cpu	105,164	Build an independent load generator
+154	3	M18	profile	108,153,174	Calibrate only on development data
+155	3	M18	profile	154,171,174	Run paired confirmation
+156	3	M18	profile	108,171	Audit bottlenecks and reproducibility
+157	3	M19	profile	152,156,174,179	Freeze the release matrix
+158	3	M19	profile	157	Publish the engineering handbook
+159	3	M19	profile	157	Assemble the benchmark record
+160	3	M19	profile	158,159	Record the project demonstration
+161	1	M2	cpu	016,023	Predict from in-memory tensors
+162	1	M1	cpu	010,014	Freeze the real-model reference
+163	1	M0	cpu	004	Define a bounded execution plan
+164	1	M3	cpu	005,012	Establish event accounting before tuning
+165	1	M5	cuda	052,044	Qualify the CUDA companion independently
+166	2	M7	cpu	061	Invalidate stale dispatch choices
+167	2	M7	cpu	064	Measure sustainable bandwidth and arithmetic
+168	2	M8	cpu	072	Validate a stable mapped generation
+169	2	M9	cuda	165,163,026	Exercise the hybrid cut on a small model
+170	2	M10	cpu	086	Implement the direct lookup comparator
+171	1	M5	cpu	164	Validate the shared analysis protocol
+172	3	M12	simulation	099	Specify ragged batch descriptors
+173	3	M12	simulation	102	Bound starvation and delivery debt
+174	3	M18	profile	108	Validate each enabled feature combination
+175	3	M14	cpu	122	Test the joint sampling distribution
+176	3	M15	simulation	108	Prove the collective protocol with a simulator
+177	3	M16	multi-device	134	Price leader selection and replicated heads
+178	3	M17	simulation	060	Make alternative backends complete or explicit
+179	3	M18	profile	108,171	Prevent performance regressions from shipping silently
+180	2	M10	design	187	Close a capacity failure without fabricating a benchmark
+181	3	M12	selected-accelerator	108	Qualify eager paged serving on one accelerator
+182	2	M10	cpu	076,089	Close the 7B quality decision on untouched examples
+183	3	M12	cpu	103,149,153	Calibrate blocking cost before scheduling mixed work
+184	2	M8	cpu	074	Prove bounded mapping on the small checkpoint
+185	1	M5	native-cpu	047,059	Measure the FP16 storage choice against original weights
+186	2	M8	cpu	060	Freeze a small-model mapped format before shard conversion
+187	2	M7	design	003	Reject infeasible splits before checkpoint preparation

@@ -1,0 +1,7 @@
+Start  9: precision
+
+9: Test command: "<repo>/build/release-check/precision.exe"
+9: Working Directory: <repo>/build/release-check
+9: Test timeout computed to be: 10000000
+9: PASS 63488 finite halves, 65536 BF16 encodings, 63486 ties and neighbors, overflow, nonfinite rejection, worker FP controls and restoration
+ 9/14 Test  #9: precision ........................   Passed    0.17 sec

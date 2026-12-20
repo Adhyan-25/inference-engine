@@ -1,0 +1,26 @@
+{
+  "id": "102",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Bound queue and active work",
+  "requires": [
+    "101"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "src/runtime/scheduler/queue/",
+    "tests/service/overload/"
+  ],
+  "work": "Start with one active sequence and eight waiting. Waiting requests consume bounded text and metadata, with no promised pages. Try two and four active only under verified reservations. Enforce queue time and total token limits.",
+  "accept": "The tenth offered request receives overload when one is active and eight are waiting. A timed-out queue entry cannot later consume pages.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

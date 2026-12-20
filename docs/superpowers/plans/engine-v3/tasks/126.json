@@ -1,0 +1,27 @@
+{
+  "id": "126",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Describe a replica group",
+  "requires": [
+    "108",
+    "176"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/distributed/group/",
+    "tests/distributed/membership/"
+  ],
+  "work": "Assign a group generation, ordered rank list, model digest, layouts, memory envelope and heartbeat. Begin with one full copy per independent worker. Use a local process simulation before physical ranks.",
+  "accept": "Refuse inconsistent model or layout identity. Duplicate rank, stale generation and incorrect world size cannot accept a request.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

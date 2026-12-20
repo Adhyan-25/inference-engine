@@ -1,0 +1,25 @@
+{
+  "id": "178",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Make alternative backends complete or explicit",
+  "requires": [
+    "060"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/groups.md"
+  ],
+  "locations": [
+    "src/backends/contract/coverage/",
+    "tests/backends/dispatch/"
+  ],
+  "work": "Resolve each operation, dtype, KV layout, stream handoff and completion owner before execution. Track native versus mixed selections. Include module lifetime, context identity and memory visibility across one same-device handoff.",
+  "accept": "A missing operation refuses a forced pure plan. A labelled mixed plan proves exact kernel counts and no undeclared device round trip. A stale backend binary is excluded.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "149",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Make resource limits observable",
+  "requires": [
+    "101",
+    "164"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/workloads.md"
+  ],
+  "locations": [
+    "src/service/metrics/",
+    "tests/service/telemetry/"
+  ],
+  "work": "Count waiting and active requests, reserved and live pages, retired bytes, first flush, longest pause, cache hits, graph misses, accepted drafts and group restarts. Bound label cardinality. Omit prompt content and raw private IDs.",
+  "accept": "Reconcile accepted, rejected, completed and in-flight counts across a replay. A disabled metric sink cannot stall generation or leak unbounded memory.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

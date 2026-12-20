@@ -1,0 +1,30 @@
+{
+  "id": "173",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Bound starvation and delivery debt",
+  "requires": [
+    "102"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/service.md",
+    "spec/commit.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "backpressure"
+  ],
+  "locations": [
+    "src/runtime/scheduler/fairness/",
+    "tests/service/fairness/"
+  ],
+  "work": "Charge queued bytes and estimated token work to an admission class. Mark a prompt aged after a configured bypass or wait bound. Reserve feasible service for it or reject before admission. Bound work that can block due decode.",
+  "accept": "Under a sustained stream of short prompts a long request advances by the frozen bound or ends with its explicit overload or deadline outcome. No unbounded waiting. Slow readers cannot monopolize execution credits.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

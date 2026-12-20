@@ -1,0 +1,27 @@
+{
+  "id": "116",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Measure the repayment point",
+  "requires": [
+    "115",
+    "171"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/composition.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/graphs/",
+    "docs/decisions/graphs.md"
+  ],
+  "work": "Divide setup cost by positive time saved per replay. Include misses, eviction, warmup and realistic session length. Test graphs alone. Combining prefix reuse with graphs also requires 112 and a new 174 record.",
+  "accept": "Require at least 5% lower median TPOT or p99 maximum gap, no material regression and a credible repayment point. Otherwise use eager execution.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

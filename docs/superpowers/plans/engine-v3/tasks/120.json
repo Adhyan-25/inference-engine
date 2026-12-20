@@ -1,0 +1,26 @@
+{
+  "id": "120",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Retire rejected work",
+  "requires": [
+    "119"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/speculation.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/cache/transaction/",
+    "tests/speculative/cancel/"
+  ],
+  "work": "Align draft state to the committed target prefix. Discard rejected pages after completion events. Cancel between proposal, verification and commit. Check partial pages at the end of context.",
+  "accept": "Greedy output, valid length and subsequent logits match target-only runs for zero, partial and full acceptance. Cancellation leaks no tentative byte or page.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "096",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Separate capacity from liveness",
+  "requires": [
+    "095"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/working-set.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/cache/pool/",
+    "tests/cache/reuse/"
+  ],
+  "work": "Track free, reserved, active, shared and retiring states without double counting. Refuse to spend a page held by an in-flight read, even if its request is no longer visible. Give reuse a fresh generation.",
+  "accept": "Random reserve, release and stale-completion traces conserve physical pages. An old handle cannot overwrite a reused position.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

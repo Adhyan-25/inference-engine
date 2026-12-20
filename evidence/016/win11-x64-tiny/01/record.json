@@ -1,0 +1,62 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "016",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "016-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "014-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Two clean controls and four expected first differences confirmed in the independent FP32 path before sampling.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": "CPython 3.13.18 standard library",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": null,
+    "backend": "offline Python",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "tiny-v1",
+    "file_digests": [
+      "tests/negative/mutations.py sha256:148c4e88aec2e9e4cafa704093e16097c1022b0de8d952951b4f02f73af9d65e",
+      "docs/verification/tiny.md sha256:1783e7a8575d81da5586326896300e39c5982864c4a79ba6af43ce2e82c08dda",
+      "docs/superpowers/plans/engine-v3/tasks/016.json sha256:0d60eefbe3e857be53dd10f6ce89ed09de485b488274338f14d2cac8964c092b"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Row-major FP32 fixtures, FP16-representable weights, storage-rounded FP16 KV for the matched path",
+    "workload": "Prove the comparison harness can fail",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Each corrupted variant fails at its designated checkpoint before sampling. Unchanged controls pass. A missed mutation blocks the affected operator.",
+      "expected": "Create independent fixture variants with swapped rotary halves, a missing bias, a visible future key and a wrong KV group. Record the first tensor expected to disagree. Repeat against the integrated decoder in 161 and 024.",
+      "actual": "Two clean controls and four expected first differences confirmed in the independent FP32 path before sampling.",
+      "units": "pass/fail",
+      "negative_control": "Omitted bias, swapped rotation, visible future key and wrong KV group first changed b0.q, b0.q_rot and two distinct b0.attention elements.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Run python -B tests/negative/mutations.py under CPython 3.13.18 and compare the first tensor with docs/verification/tiny.md.",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "161"
+}

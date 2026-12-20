@@ -1,0 +1,29 @@
+{
+  "id": "177",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Price leader selection and replicated heads",
+  "requires": [
+    "134"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "tp_group"
+  ],
+  "locations": [
+    "src/distributed/partition/head/",
+    "benchmarks/distributed/head/"
+  ],
+  "work": "Compare a resident head on every rank with a leader-only head when the leader has the complete final hidden vector. Broadcast one decision, not full logits. Charge remote embedding requirements, tie policy, sync cost and rank imbalance.",
+  "accept": "Measure the slowest rank, memory and ordered broadcast. Validate raw scores on the selecting rank and identical committed IDs everywhere. Refuse unsupported vocab sharding.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

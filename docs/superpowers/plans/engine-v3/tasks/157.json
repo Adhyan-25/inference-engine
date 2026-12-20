@@ -1,0 +1,30 @@
+{
+  "id": "157",
+  "phase": 3,
+  "milestone": "M19",
+  "title": "Freeze the release matrix",
+  "requires": [
+    "152",
+    "156",
+    "174",
+    "179"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/qualification.md",
+    "spec/composition.md"
+  ],
+  "locations": [
+    "docs/support/",
+    "docs/releases/",
+    "packaging/"
+  ],
+  "work": "Repeat M5 for every artifact. Record supported model, OS, CPU, backend, driver, topology, context, precision, features and memory cap. Keep rejected and unavailable rows visible. Attach rollback instructions.",
+  "accept": "Every supported combination has a package digest and native test log. No simulation, successful build or planned target is counted as a qualified device.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

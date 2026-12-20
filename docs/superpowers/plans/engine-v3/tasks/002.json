@@ -1,0 +1,27 @@
+{
+  "id": "002",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Separate build products and host tools",
+  "requires": [
+    "001"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/folders.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "CMakeLists.txt",
+    "CMakePresets.json",
+    "cmake/"
+  ],
+  "work": "Start with C++20 and CMake 3.25 as a proposed floor. Split core diagnostic, complete CPU package, tests, offline tools and optional CUDA companion. Pin toolchains. Disable host-specific CPU flags in all portable release targets.",
+  "accept": "A clean diagnostic builds without CUDA, Rust or Python. An explicit request for an unavailable compiler fails clearly. Cross-builds never assume the target executable can run on the build host.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

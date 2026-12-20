@@ -1,0 +1,30 @@
+{
+  "id": "095",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Reserve the request atomically",
+  "requires": [
+    "094"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/working-set.md",
+    "spec/commit.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "per_sequence_rounding"
+  ],
+  "locations": [
+    "src/runtime/scheduler/admit/",
+    "tests/cache/admission/"
+  ],
+  "work": "Round each request separately. Reserve its full rendered prompt and maximum output. Reserve credits on all owners, a descriptor and delivery space together. Account for execution scratch and any speculative suffix before promising work.",
+  "accept": "Failure on the last owner restores every other pool. A 4K sequence needs 256 bundles. Reject two such slots in a simulated 449-bundle device pool.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

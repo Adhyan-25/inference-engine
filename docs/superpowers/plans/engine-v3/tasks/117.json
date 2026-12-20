@@ -1,0 +1,26 @@
+{
+  "id": "117",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Generate low-cost proposals",
+  "requires": [
+    "108"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/speculation.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/speculative/propose/",
+    "tests/speculative/"
+  ],
+  "work": "Reuse continuations of matching earlier prompt spans. Test depths 1, 2 and 4. Bound depth by remaining output, valid positions and available verification storage. Skip speculation if no proposal fits.",
+  "accept": "A prompt with no match falls back to ordinary decoding. Repeated substrings produce deterministic proposals. Proposals never cross requests or reserved IDs.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

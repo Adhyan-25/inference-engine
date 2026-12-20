@@ -1,0 +1,27 @@
+{
+  "id": "035",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Prove recovery on the real path",
+  "requires": [
+    "034"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tests.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "tests/end_to_end/",
+    "tests/lifecycle/",
+    "docs/verification/"
+  ],
+  "work": "Generate the raw and chat anchors, then interleave an over-budget request, cancellation and a valid request. Close twice safely. Repeat under a restricted memory profile with injected failures. Record capacities, active handles and request epochs.",
+  "accept": "After reset, generated IDs match a fresh session. No handle or live allocation grows across cycles. A failed load cannot expose partially initialized weights.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

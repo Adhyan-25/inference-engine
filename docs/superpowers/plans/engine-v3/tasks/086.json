@@ -1,0 +1,26 @@
+{
+  "id": "086",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Collect paired calibration traces",
+  "requires": [
+    "085"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/placement/calibration/",
+    "tests/replay/"
+  ],
+  "work": "Use 100 calibration requests per feasible candidate. Save prompt IDs, seeds, cancellation state, power and joint stage times. Alternate order. Bucket by placement, shape, length, thread count and power state.",
+  "accept": "All policies see the same calibration traces and total tuning time. Reserve independent development data for comparator selection. Keep confirmation traces sealed. Unknown buckets retain a safe eager plan.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

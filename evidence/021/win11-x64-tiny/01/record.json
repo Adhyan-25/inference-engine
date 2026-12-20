@@ -1,0 +1,62 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "021",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "021-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "019-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Split-half rotation and projection matched at 0, 1, 17, 4095. Last pair, unchanged values and KV rounding checked.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/models/qwen2/rotary.hpp sha256:69cb155701124b29fae59bd8c1b47640e2fc1142165d9d5f303b24a909fd4e0d",
+      "tests/attention/rotary.cpp sha256:35d07dc0a781435314dd9f43421bc096ad6fa2bf0166d21ecf4a416718e0adff",
+      "docs/superpowers/plans/engine-v3/tasks/021.json sha256:09f7d5bbc452bb3cfd2093dad9594112045fc2c935b8d45f3f9883a4283e0d7d"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Apply rotary positions",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "At position zero rotation is identity before KV rounding. Positions 1, 17 and 4,095 match the reference. Verify nonzero offsets and the last channel pair.",
+      "expected": "Project query, key and value with bias. Rotate split halves of query and key using absolute positions and base 1,000,000. Leave values unchanged. Round keys and values consistently with the planned FP16 cache. Exercise nonzero past offsets with synthetic rows.",
+      "actual": "Split-half rotation and projection matched at 0, 1, 17, 4095. Last pair, unchanged values and KV rounding checked.",
+      "units": "pass/fail",
+      "negative_control": "Invalid width, position overflow and nonfinite results rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"rotary\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "022"
+}

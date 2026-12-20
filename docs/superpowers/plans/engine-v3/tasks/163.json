@@ -1,0 +1,26 @@
+{
+  "id": "163",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Define a bounded execution plan",
+  "requires": [
+    "004"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/plan.md",
+    "spec/imports.md"
+  ],
+  "locations": [
+    "src/backends/contract/plan/",
+    "tests/plan/"
+  ],
+  "work": "Describe contiguous operations per owner, inputs, layout, alignment, scratch intervals and completion scope. Bind once per model generation. Dispatch a segment with a bounded step descriptor. Keep a direct eager oracle.",
+  "accept": "A fake device rejects an unsupported op before load. A delayed reader forbids scratch reuse. Increasing layer count does not add a host wait per operator.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

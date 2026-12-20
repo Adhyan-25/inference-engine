@@ -1,0 +1,25 @@
+{
+  "id": "017",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Fix precision and floating-point behavior",
+  "requires": [
+    "003"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/core/numeric/",
+    "tests/numeric/"
+  ],
+  "work": "Read little-endian BF16, widen to FP32 and convert in software to FP16 with round-to-nearest-even. Disable unsafe reassociation and FP contraction for the scalar reference. Check rounding and subnormal handling on each worker. Restore any caller state changed by the engine.",
+  "accept": "Exhaust all finite half patterns. Check signed zero, tie, subnormal, maximum, overflow and nonfinite inputs. Reject unsupported execution modes explicitly.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

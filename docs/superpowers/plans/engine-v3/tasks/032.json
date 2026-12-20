@@ -1,0 +1,30 @@
+{
+  "id": "032",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Handle slow and disconnected consumers",
+  "requires": [
+    "031"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/commit.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "backpressure"
+  ],
+  "locations": [
+    "src/runtime/output/",
+    "tests/stream/"
+  ],
+  "work": "Deliver pull-based events outside the state lock. Pause dispatch on a full queue. Keep terminal status separately retrievable. Propagate disconnects. Keep the engine independent of any blocked client write.",
+  "accept": "A stalled reader cannot grow the queue or prevent cancellation. A closed sink leaves a retrievable terminal reason. An already handed-off fragment is never replayed.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "181",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Qualify eager paged serving on one accelerator",
+  "requires": [
+    "108"
+  ],
+  "needs": "selected-accelerator",
+  "read": [
+    "spec/service.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/",
+    "tests/service/device/",
+    "benchmarks/service/eager/"
+  ],
+  "work": "Repeat 097–099 and 108 on the actual provider selected by the route. Require 165 for CUDA or 147 for HIP. Include paged attention, per-lane selected rows, independent lengths, forced kernel counts, cancellation and the installed transport.",
+  "accept": "The actual accelerator serves mixed 1, 17 and 129 lengths, passes the ragged-lane fixture and matches the same-precision CPU oracle. Record native device identity, page layout, high-water marks and visible gaps before enabling graphs or distribution.",
+  "requires_by_provider": {
+    "cuda": [
+      "165"
+    ],
+    "hip": [
+      "147"
+    ]
+  },
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "091",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Check sensitivity without moving the goal",
+  "requires": [
+    "089"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/study.md",
+    "spec/qualification.md",
+    "fixtures/cuts.json"
+  ],
+  "locations": [
+    "benchmarks/placement/sensitivity/",
+    "tests/memory/"
+  ],
+  "work": "Rebuild the grid for a 2K reservation, two slots or W4 group 32. Re-evaluate residency and quality. Keep changed conditions and results separate from the original experiment.",
+  "accept": "Document how many layers, requests and scratch bytes fit under each assumption. A second slot that exceeds either pool fails cleanly.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

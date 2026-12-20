@@ -1,0 +1,30 @@
+{
+  "id": "115",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Replay with safe inactive lanes",
+  "requires": [
+    "114"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/plan.md",
+    "spec/composition.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "ragged_step"
+  ],
+  "locations": [
+    "src/backends/cuda/graphs/replay/",
+    "tests/device/replay/"
+  ],
+  "work": "Write dynamic positions and lengths before launch. Mask inactive data using neutral reduction values. Preserve required barriers and suppress inactive stores and random draws. Invalidate old graphs before remapping weights.",
+  "accept": "Compare 10,000 randomized steps with eager execution, including boundary positions, cancellation, inactive slots and reload. Deterministic IDs match exactly and resource counts stabilize.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

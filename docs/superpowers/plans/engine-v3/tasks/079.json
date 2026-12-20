@@ -1,0 +1,29 @@
+{
+  "id": "079",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Stage immutable weights once",
+  "requires": [
+    "078",
+    "075",
+    "067",
+    "068"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/working-set.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/runtime/placement/load/",
+    "tests/hybrid/"
+  ],
+  "work": "Reconcile 077 with actual padded extents and repeat 078. Load the selected range in bounded tiles. Release the source view only after its final consumer. Warm the largest planned shape, recheck limits and record the new headroom. Keep the generation fixed until drain.",
+  "accept": "A partial copy failure releases the candidate. The hot path has no routine weight transfer per token. An over-budget warmup cannot enable admissions.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

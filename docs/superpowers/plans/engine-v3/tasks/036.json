@@ -1,0 +1,27 @@
+{
+  "id": "036",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Create the CPU release candidate",
+  "requires": [
+    "035"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tests.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "packaging/",
+    "docs/support/",
+    "tests/install/"
+  ],
+  "work": "Produce a candidate archive for one native CPU target. Run it outside the source tree without network, developer tools or device libraries. Collect cold load, first text, gaps, peak memory and terminal outcomes. Add an independent native ARM64 run as soon as hardware permits.",
+  "accept": "One complete native CPU record exists. Missing hardware remains unverified. The package, notices and external model instructions are ready for M5.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

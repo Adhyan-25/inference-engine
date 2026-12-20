@@ -1,0 +1,25 @@
+{
+  "id": "176",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Prove the collective protocol with a simulator",
+  "requires": [
+    "108"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/groups.md"
+  ],
+  "locations": [
+    "tests/distributed/simulator/",
+    "docs/architecture/ranks/"
+  ],
+  "work": "Define a bounded transition system for reserve, prepare, ordered work, decision, acknowledgment, publication and teardown. Permute duplicate messages and failures around each phase for two logical ranks.",
+  "accept": "No divergent collective order or partial publication is reachable in the enumerated cases. A dead participant triggers bounded group retirement. Record state coverage. Simulation never qualifies hardware.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

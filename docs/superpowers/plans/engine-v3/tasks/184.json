@@ -1,0 +1,26 @@
+{
+  "id": "184",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Prove bounded mapping on the small checkpoint",
+  "requires": [
+    "074"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/mapping/edge/",
+    "benchmarks/loading/edge/"
+  ],
+  "work": "Compare a small 0.5B mapped artifact with an owned buffered copy. Use the same 128-token input, budgets, shard metadata and generation identity. Sweep cold, warm and forced pressure. Limit simultaneous mappings and pinned memory.",
+  "accept": "Both readers match raw scores, IDs and exact refusal boundaries. Record peak committed, resident and touched bytes separately. A missing mapping facility still allows a bounded buffered profile.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

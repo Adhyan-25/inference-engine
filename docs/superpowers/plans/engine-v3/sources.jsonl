@@ -1,0 +1,40 @@
+{"id":"01","title":"Qwen checkpoint, tokenizer and generation settings","url":"https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775"}
+{"id":"02","title":"Qwen2 forward-pass conventions","url":"https://github.com/huggingface/transformers/blob/v4.51.3/src/transformers/models/qwen2/modeling_qwen2.py"}
+{"id":"03","title":"Safetensors format and byte offsets","url":"https://github.com/safetensors/safetensors#format"}
+{"id":"04","title":"CMake toolchains and cross-compilation","url":"https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html"}
+{"id":"05","title":"CMake optional language checks","url":"https://cmake.org/cmake/help/latest/module/CheckLanguage.html"}
+{"id":"06","title":"CUDA device compilation targets","url":"https://cmake.org/cmake/help/latest/prop_tgt/CUDA_ARCHITECTURES.html"}
+{"id":"07","title":"CUDA driver compatibility","url":"https://docs.nvidia.com/deploy/cuda-compatibility/latest/"}
+{"id":"08","title":"Compute Sanitizer checks","url":"https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html"}
+{"id":"09","title":"Tokenizers 0.21.4","url":"https://github.com/huggingface/tokenizers/releases/tag/v0.21.4"}
+{"id":"10","title":"Rust static library linkage","url":"https://doc.rust-lang.org/reference/linkage.html"}
+{"id":"11","title":"Microsoft · 64-bit data models","url":"https://learn.microsoft.com/en-us/windows/win32/winprog64/abstract-data-models"}
+{"id":"12","title":"Microsoft · Ownership across DLL boundaries","url":"https://learn.microsoft.com/en-us/cpp/c-runtime-library/potential-errors-passing-crt-objects-across-dll-boundaries?view=msvc-170"}
+{"id":"13","title":"Microsoft · Console and redirected output","url":"https://learn.microsoft.com/en-us/windows/console/writeconsole"}
+{"id":"14","title":"Microsoft · Process and host architecture","url":"https://learn.microsoft.com/en-us/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process2"}
+{"id":"15","title":"Linux kernel · cgroup v2 limits","url":"https://docs.kernel.org/admin-guide/cgroup-v2.html"}
+{"id":"16","title":"Linux manual · Pipes and closed consumers","url":"https://man7.org/linux/man-pages/man7/pipe.7.html"}
+{"id":"17","title":"Apple · Building universal macOS binaries","url":"https://developer.apple.com/documentation/apple-silicon/building-a-universal-macos-binary"}
+{"id":"18","title":"Tokenizers 0.21.4 · Native features","url":"https://raw.githubusercontent.com/huggingface/tokenizers/v0.21.4/tokenizers/Cargo.toml"}
+{"id":"19","title":"NVIDIA · Minor version compatibility and PTX","url":"https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html"}
+{"id":"20","title":"GCC · C++ library ABI and versioning","url":"https://gcc.gnu.org/onlinedocs/libstdc%2B%2B/manual/abi.html"}
+{"id":"21","title":"Qwen · 7B configuration and sharded tensor index","url":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28"}
+{"id":"22","title":"Salesforce · WikiText-2 raw v1, fixed revision","url":"https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1"}
+{"id":"23","title":"Microsoft · file mapping and view lifetimes","url":"https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping"}
+{"id":"24","title":"Microsoft · CPU instruction-set discovery","url":"https://learn.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex?view=msvc-170"}
+{"id":"25","title":"NVIDIA · CUDA C++ best practices for transfer and execution","url":"https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-best-practices-guide/index.html"}
+{"id":"26","title":"Dao et al. · FlashAttention, tiled exact attention","url":"https://arxiv.org/abs/2205.14135"}
+{"id":"27","title":"Kwon et al. · PagedAttention and KV memory management","url":"https://arxiv.org/abs/2309.06180"}
+{"id":"28","title":"NVIDIA · CUDA Graphs, capture and execution","url":"https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html"}
+{"id":"29","title":"Agrawal et al. · Sarathi-Serve and chunked prefill","url":"https://arxiv.org/abs/2403.02310"}
+{"id":"30","title":"Leviathan et al. · speculative sampling and verification","url":"https://arxiv.org/abs/2211.17192"}
+{"id":"31","title":"Shoeybi et al. · Megatron-LM tensor partitioning","url":"https://arxiv.org/abs/1909.08053"}
+{"id":"32","title":"Triton · supported platforms and hardware","url":"https://github.com/triton-lang/triton#compatibility"}
+{"id":"33","title":"Triton · tiled matrix multiplication and tuning","url":"https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html"}
+{"id":"34","title":"AMD · HIP language extensions and hardware wave widths","url":"https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_cpp_language_extensions.html"}
+{"id":"35","title":"NVIDIA · NCCL collective semantics","url":"https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html"}
+{"id":"36","title":"AMD · RCCL collective communication","url":"https://rocm.docs.amd.com/projects/rccl/en/latest/"}
+{"id":"37","title":"Zhong et al. · DistServe, goodput and latency objectives","url":"https://arxiv.org/abs/2401.09670"}
+{"id":"38","title":"Hugging Face · perplexity with finite context and overlapping windows","url":"https://huggingface.co/docs/transformers/en/perplexity"}
+{"id":"39","title":"llama.cpp · benchmark options and output fields","url":"https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md"}
+{"id":"40","title":"vLLM · benchmark workload and measurement options","url":"https://docs.vllm.ai/en/latest/benchmarking/cli/"}

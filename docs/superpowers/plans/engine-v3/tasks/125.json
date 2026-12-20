@@ -1,0 +1,26 @@
+{
+  "id": "125",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Inventory the topology",
+  "requires": [
+    "181"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/distributed/topology/",
+    "benchmarks/links/"
+  ],
+  "work": "Map stable device identities to host locality, reachable peers and supported communication paths. Measure small control messages, 14 KiB activation rows and larger chunks in both directions, alone and under concurrent compute. Establish a native eager baseline on each device before any group comparison.",
+  "accept": "Save latency distributions, effective bandwidth and staging costs per pair. Disable unavailable peer access and test the staged path separately.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

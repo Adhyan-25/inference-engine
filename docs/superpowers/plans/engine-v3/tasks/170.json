@@ -1,0 +1,25 @@
+{
+  "id": "170",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Implement the direct lookup comparator",
+  "requires": [
+    "086"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/study.md"
+  ],
+  "locations": [
+    "src/runtime/placement/lookup/",
+    "tests/placement/lookup/"
+  ],
+  "work": "With the same calibration budget as the stage predictor, select the best feasible measured row per workload bucket. Predeclare interpolation fallback and reject unsupported shape or memory changes.",
+  "accept": "A synthetic non-monotonic table selects a smaller suffix than the maximum policy. A held-out trace cannot update the lookup.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

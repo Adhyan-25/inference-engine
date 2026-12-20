@@ -1,0 +1,7 @@
+Start  3: feed-forward
+
+3: Test command: "<repo>/build/release-check/feed-forward.exe"
+3: Working Directory: <repo>/build/release-check
+3: Test timeout computed to be: 10000000
+3: PASS RMSNorm, stable SiLU, gate, down projection and residual order control
+ 3/14 Test  #3: feed-forward .....................   Passed    0.16 sec

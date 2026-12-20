@@ -1,0 +1,27 @@
+{
+  "id": "008",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Start portable integration checks",
+  "requires": [
+    "006",
+    "007"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tests.md",
+    "spec/ports.md"
+  ],
+  "locations": [
+    "tests/build/",
+    ".github/workflows/"
+  ],
+  "work": "Run the diagnostic, installed API consumer and text smoke test without a GPU SDK. Start with x86-64 and one independent native ARM64 lane as soon as available. Check build dependencies and record runner identities.",
+  "accept": "An accidental CUDA dependency, build-tree path or wrong-architecture library breaks the test. A build-only lane is labeled as such.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "max_subagents": 6,
+  "active_limit": "new assignments <= min(6 minus current subagents, free child slots, independent ready work)",
+  "default": "parent handles one bounded task inline unless parallelism or independent review adds value",
+  "model_choices": "preferred when available and allowed, otherwise use the permitted session model and the same role",
+  "roles": {
+    "luna-support": {
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "scope": "Routine fixture inventory, evidence collation, deterministic checks and documentation."
+    },
+    "sol-core": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scope": "Portable C++, platform and model integration, CPU kernels, loading and runtime."
+    },
+    "sol-device": {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scope": "SIMD and accelerator work, packed kernels, device traces and communication."
+    },
+    "sol-validation": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "scope": "Independent references, negative tests, measurement design and reproducibility."
+    },
+    "astra-design": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "scope": "Resolve semantic ambiguity in architecture, ownership, numerical or distributed invariants."
+    },
+    "astra-review": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "scope": "Read-only independent review of risky changes, proof gaps and release claims."
+    }
+  },
+  "avoid": [
+    "nested delegation",
+    "reviewing own work",
+    "overlapping writes",
+    "simultaneous benchmarks on shared hardware",
+    "copying entire histories"
+  ]
+}

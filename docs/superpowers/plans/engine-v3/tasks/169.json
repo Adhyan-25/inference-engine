@@ -1,0 +1,28 @@
+{
+  "id": "169",
+  "phase": 2,
+  "milestone": "M9",
+  "title": "Exercise the hybrid cut on a small model",
+  "requires": [
+    "165",
+    "163",
+    "026"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/working-set.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/hybrid/split/",
+    "benchmarks/hybrid/smoke/"
+  ],
+  "work": "Use both a simulated transport and a real forced CPU/CUDA split on 0.5B with synthetic low budgets. Deliberately replicate the tied matrix for the split and charge each physical copy. Keep one source identity. Reuse the 0.5B checkpoint, with the original FP16 path as the control.",
+  "accept": "Boundary residual, full scores and IDs agree with the unsplit path. An extra copy exceeding either cap is refused. This proves nothing about 7B residency.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

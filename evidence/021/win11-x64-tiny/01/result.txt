@@ -1,0 +1,33 @@
+-- GLOB mismatch!
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/windows-llvm
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object CMakeFiles/rotary.dir/tests/attention/rotary.cpp.obj
+[2/2] Linking CXX executable rotary.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 4
+    Start 4: rotary
+
+4: Test command: "<repo>/build/windows-llvm/rotary.exe"
+4: Working Directory: <repo>/build/windows-llvm
+4: Test timeout computed to be: 10000000
+4: PASS biased QKV, positions 0/1/17/4095, split halves, last pair, unrotated V and FP16 KV storage
+1/1 Test #4: rotary ...........................   Passed    0.27 sec
+
+The following tests passed:
+	rotary
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.30 sec

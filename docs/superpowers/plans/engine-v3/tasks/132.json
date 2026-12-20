@@ -1,0 +1,26 @@
+{
+  "id": "132",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Exercise watchdog and teardown",
+  "requires": [
+    "131"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/distributed/watchdog/",
+    "tests/distributed/recovery/"
+  ],
+  "work": "Monitor progress from outside blocked collectives. Bound the timeout, abort the communicator, retire the group and recreate clean workers. Test rank loss before output and after a delivered fragment.",
+  "accept": "A client receives one terminal outcome or an observable transport failure. No partial group is reused. Healthy independent replicas continue to serve.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "156",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Audit bottlenecks and reproducibility",
+  "requires": [
+    "108",
+    "171"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/workloads.md"
+  ],
+  "locations": [
+    "benchmarks/reports/",
+    "docs/verification/replay.md"
+  ],
+  "work": "For exploratory reports label missing confirmation explicitly. Recompute results from saved raw events in a clean environment. Compare isolated and combined features. Attribute first-text delay, scheduling stalls, memory pressure and delivery delay separately.",
+  "accept": "A reviewer reproduces counts and percentiles from the trace. The release report identifies one measured bottleneck, one rejected alternative and any unresolved uncertainty.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

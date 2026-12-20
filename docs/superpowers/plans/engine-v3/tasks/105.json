@@ -1,0 +1,28 @@
+{
+  "id": "105",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Add a loopback streaming adapter",
+  "requires": [
+    "101",
+    "032"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/commit.md",
+    "spec/service.md"
+  ],
+  "locations": [
+    "apps/server/",
+    "src/service/transport/",
+    "tests/service/http/"
+  ],
+  "work": "Specify a local HTTP endpoint for generation and cancellation. Stream ordered events with request ID, generation, sequence number, committed UTF-8 delta, delivered ID count and final reason. Reject unsupported protocol versions. Bind to loopback only by default. The service owns sessions and uses a private scheduling adapter for shared batching.",
+  "accept": "The local client and in-process API return the same IDs. Split network frames and multibyte characters correctly. Duplicate or missing event numbers are detected.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "111",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Recompute the final query row",
+  "requires": [
+    "110"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/commit.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "prefix_recompute"
+  ],
+  "locations": [
+    "src/runtime/prefill/reuse/",
+    "tests/cache/final_row/"
+  ],
+  "work": "Reuse the largest matched multiple of 16 strictly below the full prompt length. Process the remaining prompt privately. Keep enough information to compute the final logits even on an exact page boundary.",
+  "accept": "Lengths 15, 16, 17, 32 and 33 reuse 0, 0, 1, 1 and 2 pages respectively on complete matches. Each last row agrees with no sharing.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "076",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Repeat the quality screen for 7B",
+  "requires": [
+    "075",
+    "059"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/quality.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tools/evaluation/",
+    "tests/fixtures/qwen7b/",
+    "docs/verification/"
+  ],
+  "work": "Stream layers over fixed evaluation batches or use a larger host. Build source and independently unpacked references. Compare 7B logits, tokenizer controls and the validation metrics for each candidate.",
+  "accept": "Save boundary rows on both sides of representative cuts. Only approved formats enter placement search. Record any unscored profile as pending.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

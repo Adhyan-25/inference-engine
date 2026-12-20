@@ -1,0 +1,27 @@
+{
+  "id": "141",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Define the compiler boundary",
+  "requires": [
+    "178"
+  ],
+  "needs": "triton-cuda",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "tools/triton/",
+    "src/backends/triton/",
+    "tests/backends/"
+  ],
+  "work": "Keep Triton authoring and compilation in a separate build environment. Produce a kernel manifest with target, compiler, layouts, scratch, launch geometry and activation requirements. Keep Python outside the ordinary CPU executable.",
+  "accept": "A missing compiler, incompatible image or wrong layout cannot select this path. Show that a native CPU install still runs with the optional package removed.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

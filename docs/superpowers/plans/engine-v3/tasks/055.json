@@ -1,0 +1,26 @@
+{
+  "id": "055",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Freeze W8 and W4 byte fixtures",
+  "requires": [
+    "054"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/tiny.md"
+  ],
+  "locations": [
+    "tests/fixtures/packed/",
+    "tools/reference/"
+  ],
+  "work": "Use signed two’s-complement bytes and nibbles. Put the earlier W4 element in the low half. Reserve negative 128 and negative eight. Zero-pad tails and exclude padding from scale statistics.",
+  "accept": "With scale one, W4 values +7 and -7 form byte 0x97. Test every valid code pair, forbidden codes, byte order and truncated planes.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

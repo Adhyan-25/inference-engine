@@ -1,0 +1,16 @@
+test 3
+    Start 3: module-contract
+
+3: Test command: "<repo>/build/windows-llvm/module-contract.exe"
+3: Working Directory: <repo>/build/windows-llvm
+3: Test timeout computed to be: 10000000
+3: PASS module negotiation, failure containment and exactly one release per handle
+2/2 Test #3: module-contract ..................   Passed    0.16 sec
+
+The following tests passed:
+	precision
+	module-contract
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.45 sec

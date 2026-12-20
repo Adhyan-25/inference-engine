@@ -1,0 +1,26 @@
+{
+  "id": "101",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Define the request lifecycle",
+  "requires": [
+    "099"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "src/service/requests/",
+    "tests/service/state/"
+  ],
+  "work": "Validate model generation, template, IDs, limits, stop policy, deadline and sampling mode. Track waiting, admitted, prompt, decode, draining and terminal states. Accept greedy first. Keep arrivals separate from execution leases. Reject unavailable modes.",
+  "accept": "Invalid input fails without credits. Repeated cancellation, timeout at admission and shutdown each produce at most one terminal decision.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

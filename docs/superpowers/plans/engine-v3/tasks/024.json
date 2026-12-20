@@ -1,0 +1,29 @@
+{
+  "id": "024",
+  "phase": 1,
+  "milestone": "M2",
+  "title": "Verify uncached predictions on the real checkpoint",
+  "requires": [
+    "015",
+    "018",
+    "161"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/assets.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/decoder/",
+    "tests/negative/",
+    "docs/verification/"
+  ],
+  "work": "After the tiny pass, run all 24 real layers on the three anchors. Bound uncached scratch separately. Inject the four faults from 016 one at a time and save the first discrepancy in operator order. Exclude fault controls from release builds.",
+  "accept": "Meet raw-logit and margin gates on all anchors. Each mutation fails at its intended tensor. Record errors, prefixes and chosen IDs.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

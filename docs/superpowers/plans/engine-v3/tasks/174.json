@@ -1,0 +1,26 @@
+{
+  "id": "174",
+  "phase": 3,
+  "milestone": "M18",
+  "title": "Validate each enabled feature combination",
+  "requires": [
+    "108"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/composition.md",
+    "spec/failures.md"
+  ],
+  "locations": [
+    "tests/conformance/profiles/",
+    "docs/releases/combinations/"
+  ],
+  "work": "Require the route's selected feature roots in the same profile. Freeze the exact feature set, owner map, memory peaks and shape buckets. Execute adversarial interleavings for each shipped combination. Include eager fallback during graph eviction and rollback across a shared prefix where enabled.",
+  "accept": "A pair of individual passes never qualifies their combination. Unsupported combinations fail eligibility before binding. Every advertised profile has a native combined run. A baseline-only profile still needs a native no-feature run.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

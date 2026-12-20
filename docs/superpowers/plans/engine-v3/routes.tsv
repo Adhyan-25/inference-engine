@@ -1,0 +1,38 @@
+route	goals	steps	objective
+screen	187	4	Evaluate memory feasibility from dimensions only
+tiny	161	15	Predict a checkable token from synthetic tensors
+text	008,011	10	Test the native tokenizer boundary
+checkpoint	024	24	Verify a real uncached forward pass
+cpu-candidate	036	40	Create one installable offline CPU candidate
+cpu-release	052	51	Qualify one CPU package and its FP16 quality profile
+cuda-release	165	60	Complete Phase I on a named CUDA device
+packed-cpu	068	65	Select and optimize CPU formats
+edge	184	64	Verify the small checkpoint with a bounded mapped or buffered loader
+packed-cuda	067	70	Profile packed device projection and fusion
+split-small	169	61	Verify cross-owner execution before attempting 7B
+capacity	078	64	Screen a declared 7B configuration
+no-fit	180	5	Close an infeasible 7B study
+mapped-7b	076	69	Validate the bounded conversion and the 7B quality screen
+hybrid	084	98	Compare serialized execution and prompt overlap
+placement	092	108	Finish the Phase II placement study
+pages	099	58	Prove uncompressed paged attention and safe retirement
+kv-int8	100	63	Test a separate KV capacity profile
+service	108	71	Establish the eager CPU service baseline
+prefix	112	75	Test prefix reuse and final-row recomputation
+cuda-service	165,181	81	Prove a native eager CUDA service
+graphs	116	85	Measure CUDA graph replay
+graphs-prefix	116,112,174	90	Test graph replay with prefix reuse
+spec-greedy	124	76	Verify prompt lookup and target-only comparison
+spec-sampling	175,124	79	Verify the complete conditional distribution
+spec-learned	175,123,124	124	Evaluate a resident 0.5B draft on a 7B target
+rank-sim	126	73	Enumerate rank protocol failures without GPUs
+replicas	165,128	86	Establish the native multi-device replica baseline
+tensor	165,136	93	Evaluate tensor sharding and leader selection
+pipeline	165,139	91	Evaluate pipeline microbatches
+multi-cuda	165,140	99	Compare replicas, tensor and pipeline policies
+triton	144	75	Test optional compiled kernels against native CUDA
+hip	147	62	Prove custom ROCm/HIP on one AMD accelerator
+multi-amd	148	102	Qualify RCCL and the complete native AMD plan
+reliability	152,174,179	76	Exercise isolation, overload, partial restart and rollback
+tail	155,179	75	Confirm a declared service target
+release	160	81	Prepare a reproducible service demonstration

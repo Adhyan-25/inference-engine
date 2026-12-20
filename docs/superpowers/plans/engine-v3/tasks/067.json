@@ -1,0 +1,26 @@
+{
+  "id": "067",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Profile attention, fusion and the head",
+  "requires": [
+    "066"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/bottlenecks.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cuda/kernels/",
+    "benchmarks/ablation/"
+  ],
+  "work": "Time separate QKV, rotary, cache append, residual normalization, gate product and final projection. Trial one fusion at a time. Keep the residual live and preserve the defined rounding boundary.",
+  "accept": "Match layer checkpoints and report head time separately. Retain a fusion only if end-to-end improvement survives a paired test with stable memory use.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

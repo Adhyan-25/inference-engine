@@ -1,0 +1,62 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "022",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "022-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "021-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Mask, grouping, stable normalization and reference matched. 4096 scores with first or last maximum sum to 0.9999999861 in FP64 after compensated FP32 reduction. Independent recheck cleared.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/backends/cpu/attention.hpp sha256:7cbadab4151ae6f6ca47633f53b174f3786736dd165931a8f47525a674172cf7",
+      "tests/attention/causal.cpp sha256:bdfbd62e7f53acd3f11d273fb8e84fb583c9b6f35487dca34cbe3820f92a3585",
+      "docs/superpowers/plans/engine-v3/tasks/022.json sha256:6f696b30cce982b2aa30d9df5d61514eb5592b1c5ab4f0a0013508707ccf923e"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Implement causal grouped attention",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Changing a future token cannot affect an earlier row. Heads 6 and 7 access different KV groups in the synthetic real-shape fixture. Large scores remain finite and probabilities sum to one within tolerance.",
+      "expected": "Map each query head to its KV group. Scale by the inverse square root of head width, mask future keys and use stable FP32 softmax. Process one query row at a time to bound scratch. Include the current token.",
+      "actual": "Mask, grouping, stable normalization and reference matched. 4096 scores with first or last maximum sum to 0.9999999861 in FP64 after compensated FP32 reduction. Independent recheck cleared.",
+      "units": "pass/fail",
+      "negative_control": "Initial sequential sum failed the 1000 vs 4095 scores of 983 control. Changed future row leaves all earlier rows identical.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"causal\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "023"
+}

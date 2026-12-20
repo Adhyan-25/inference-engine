@@ -1,0 +1,27 @@
+{
+  "id": "060",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Approve a format shortlist",
+  "requires": [
+    "058",
+    "059"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/quality.md",
+    "spec/packing.md"
+  ],
+  "locations": [
+    "docs/verification/quality/",
+    "benchmarks/quality/"
+  ],
+  "work": "Compare FP16, W8 group 64, W4 groups 32 and 64, then mixed W4 with a W8 head. On 0.5B keep the tied input matrix in that same format. Save memory, quality and task failures per profile.",
+  "accept": "Each profile has a validation decision and a source baseline. Final test data remain sealed until configuration freeze. Repeat for 7B at 76.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

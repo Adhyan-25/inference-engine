@@ -1,0 +1,29 @@
+{
+  "id": "090",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Confirm the primary outcome",
+  "requires": [
+    "089",
+    "171"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/latency.md",
+    "spec/confirmation.md",
+    "spec/statistics.md"
+  ],
+  "locations": [
+    "benchmarks/placement/confirm/",
+    "docs/verification/"
+  ],
+  "work": "Use the timing and confirmation protocols. Keep a predictor only with at least 10% lower p99 maximum gap than the preselected simpler comparator, a paired 95% interval excluding zero and all confirmation gates. Report both simpler results.",
+  "accept": "Identical choices tie. Missing evidence stays exploratory. The placement study sets the primary comparison. If improvement is absent, retain the simpler eligible policy pending final quality and package checks and preserve the trace.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

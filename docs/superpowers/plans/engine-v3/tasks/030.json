@@ -1,0 +1,27 @@
+{
+  "id": "030",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Specify exact delivery and terminal rules",
+  "requires": [
+    "012"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/output/",
+    "src/text/stream/",
+    "tests/stream/"
+  ],
+  "work": "Start with 16 slots of 4 KiB each. Number events monotonically. Carry partial UTF-8 bytes between IDs. Replace invalid sequences with U+FFFD, including an incomplete suffix on normal end. Discard incomplete bytes on cancellation. Count committed IDs independently of visible text.",
+  "accept": "Split an emoji across events. Exercise malformed output, normal stop and cancellation mid-character. The client receives valid UTF-8 and a single terminal result.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

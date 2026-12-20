@@ -1,0 +1,40 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/windows-llvm
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+[0/2] Re-checking globbed directories...
+[1/8] Building CXX object CMakeFiles/feed-forward.dir/tests/operators/ffn.cpp.obj
+[2/8] Building CXX object CMakeFiles/causal.dir/tests/attention/causal.cpp.obj
+[3/8] Building CXX object CMakeFiles/linear.dir/tests/operators/linear.cpp.obj
+[4/8] Building CXX object CMakeFiles/rotary.dir/tests/attention/rotary.cpp.obj
+[5/8] Linking CXX executable feed-forward.exe
+[6/8] Linking CXX executable causal.exe
+[7/8] Linking CXX executable linear.exe
+[8/8] Linking CXX executable rotary.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 5
+    Start 5: causal
+
+5: Test command: "<repo>/build/windows-llvm/causal.exe"
+5: Working Directory: <repo>/build/windows-llvm
+5: Test timeout computed to be: 10000000
+5: peak 0, probability sum 0.9999999861
+5: peak 4095, probability sum 0.9999999861
+5: PASS causal mask, current key, all 14 query heads, stable normalized softmax and oracle
+1/1 Test #5: causal ...........................   Passed    0.25 sec
+
+The following tests passed:
+	causal
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.27 sec

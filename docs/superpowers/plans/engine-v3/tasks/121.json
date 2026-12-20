@@ -1,0 +1,26 @@
+{
+  "id": "121",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Specify baseline sampling",
+  "requires": [
+    "108"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/speculation.md",
+    "spec/joint.md"
+  ],
+  "locations": [
+    "src/runtime/sampling/",
+    "tests/sampling/"
+  ],
+  "work": "Mask invalid IDs, apply temperature, take top-k, then top-p over renormalized mass. Define deterministic ties. Give each request independent random streams for proposal, acceptance and target draws. Persist only committed state. Compare the target-only conditional distribution with enumerated tiny cases.",
+  "accept": "Fixed seeds reproduce the same path under batch reordering. Test zero temperature through greedy mode, empty support, one valid ID and numerical underflow.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "124",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Measure cost per delivered token",
+  "requires": [
+    "120",
+    "171"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/speculation.md",
+    "spec/latency.md"
+  ],
+  "locations": [
+    "benchmarks/speculation/",
+    "docs/decisions/speculation.md"
+  ],
+  "work": "Run separately for the selected proposal and sampling policy. Screen after 128 rounds with interleaved target-only windows. Record acceptance by depth, rollback, rewarming and delivery gaps. If a round costs 2.4 target steps, it must commit more than 2.4 tokens on average to break even.",
+  "accept": "Require at least 10% more delivered tokens per second in matched closed-loop tests, quality and tail compliance. Confirm on fresh traces before enabling.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

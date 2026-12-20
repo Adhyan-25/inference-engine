@@ -1,0 +1,27 @@
+{
+  "id": "074",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Separate trust and readiness",
+  "requires": [
+    "073",
+    "168"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/cuts.md"
+  ],
+  "locations": [
+    "src/store/verification/",
+    "tests/mapping/"
+  ],
+  "work": "Verify supplied artifacts fully before execution. For approved immutable local files verify the directory and each payload region before first use. Track metadata ready, verified bytes, first touch, pre-touch and first visible text.",
+  "accept": "A corrupt late segment cannot reach a kernel. Reject changing files and stale manifests. Warm timing starts only after the declared verification and residency policy.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

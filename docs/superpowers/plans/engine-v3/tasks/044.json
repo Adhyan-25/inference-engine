@@ -1,0 +1,26 @@
+{
+  "id": "044",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Integrate greedy reduction and the startup check",
+  "requires": [
+    "043"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/fallback.md",
+    "spec/tests.md"
+  ],
+  "locations": [
+    "src/backends/cuda/",
+    "tests/device/session/"
+  ],
+  "work": "Return one valid ID and completion status. Expose last-row scores in opt-in diagnostics. Compare the complete model on each native device with its forced CPU run. Define a bounded startup vector covering the required kernels. Enable the candidate policy for M5 only after forced device tests pass.",
+  "accept": "Hardware passes exact ties, error gates, streaming, cancellation and cleanup. Breaking the startup vector excludes the device from automatic use. The report proves which kernels ran.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

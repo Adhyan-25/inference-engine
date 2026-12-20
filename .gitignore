@@ -1,0 +1,13 @@
+/build/
+/out/
+/cmake-build-*/
+/CMakeUserPresets.json
+/.vs/
+/.vscode/
+__pycache__/
+.venv/
+*.safetensors
+*.gguf
+/assets/weights/
+/private/
+/.cache/

@@ -1,0 +1,26 @@
+{
+  "id": "057",
+  "phase": 2,
+  "milestone": "M6",
+  "title": "Add packed lookup and decode",
+  "requires": [
+    "056"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "src/backends/cpu/packed/",
+    "tests/operators/"
+  ],
+  "work": "Gather one token row directly. Multiply packed rows by one FP32 vector using group scales and bounded temporary storage. Test a tied embedding and output head plus an independent head.",
+  "accept": "Use an independent unpacker and an FP64 dot product on small groups. Check zero rows, odd tails and a dominant last element. No full dequantized matrix appears in production.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

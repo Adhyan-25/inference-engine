@@ -1,0 +1,25 @@
+{
+  "id": "168",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Validate a stable mapped generation",
+  "requires": [
+    "072"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md"
+  ],
+  "locations": [
+    "src/store/mapped/generation/",
+    "tests/mapping/lifetime/"
+  ],
+  "work": "Bind validated bytes to a versioned immutable source. If that guarantee is unavailable, copy bounded authenticated chunks to owned storage before execution or refuse. Isolate destructive file mutation fixtures in disposable test processes.",
+  "accept": "A rename cannot switch a live view. Truncation or a changed chunk cannot publish new weights. Retire active copies before unmapping. Record verification cost separately.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

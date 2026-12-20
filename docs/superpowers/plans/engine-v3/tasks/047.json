@@ -1,0 +1,27 @@
+{
+  "id": "047",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Verify text, numerical accuracy and identity",
+  "requires": [
+    "046"
+  ],
+  "needs": "native-cpu",
+  "read": [
+    "spec/tests.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/conformance/",
+    "tests/fixtures/",
+    "tests/device/"
+  ],
+  "work": "Verify installed CPU raw logits and text with the pinned fixtures. Force CPU, test auto selection and inject missing modules. Check intermediate tensors on a validation build from the same source. Task 165 repeats all applicable tests on CUDA.",
+  "accept": "Report exact IDs, worst logit and layer errors, margins and executing backend. Installed binaries pass without an accelerator. Diagnostic binaries alone cannot qualify an archive.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "041",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Move the simple operators first",
+  "requires": [
+    "040"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/numeric.md",
+    "spec/tests.md"
+  ],
+  "locations": [
+    "src/backends/cuda/kernels/",
+    "tests/device/operators/"
+  ],
+  "work": "Implement embedding lookup, residual add, RMS normalization, SiLU and gate multiplication. Keep FP32 accumulation. Use declared strides and mask tails without skipping required synchronization barriers.",
+  "accept": "Compare each output with the portable CPU and the independent reference. Exercise odd widths, nonzero offsets, all-zero inputs and inactive lanes.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

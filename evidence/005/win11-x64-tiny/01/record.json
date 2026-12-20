@@ -1,0 +1,66 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "005",
+  "route": "text",
+  "profile": "win11-x64-tiny",
+  "run_id": "005-win11-x64-tiny-01",
+  "prerequisite_results": [
+    "003-win11-x64-tiny-01"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Native x64 process matched host, steady clock, visible AVX2 and current RAM and commit. Hidden counters preserved as unknown. Exact 13-byte UTF-8 redirection verified and re-reviewed. Real job cap untested.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/platform/host.cpp sha256:1dbea8177b2f3324b1bead106e0c0928c5abe44d74e88f0d1a5ea6b992653fd5",
+      "src/platform/host.hpp sha256:d06ce6a4a928c6a1d28fbab71a4c47975da9009deb129787ff3e47861cb5d275",
+      "tests/platform/host.cpp sha256:c79482b70a8bed65614e28f73b6b5a77f4b05964d48c519fc6b2643e0f370cee",
+      "tests/platform/mixed.bin sha256:35d0e108529914a6597b9a306e8b91812b6d89cd3a24c33a9b83cdbc2f8a7c9c",
+      "tests/platform/redirect.cmake sha256:3831628d35e0553bdd766dafef0c7c6471d154fa8aef4b1f2dff280ae3b959e3",
+      "tests/platform/redirect.cpp sha256:962028a613977548abb9e9d75c7a47aa8b53a053ba7aee9923180035dc3436cb",
+      "docs/superpowers/plans/engine-v3/tasks/005.json sha256:04d4cc84a1e41767a00740fd9a59ab312ecbc466dab16ce12e8284f6f339fe7b"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Probe the host and its actual limits",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Hide optional CPU features and counters. The baseline still starts. Unsupported byte order or widths fail early. Test limits above and below the synthetic load size.",
+      "expected": "Record build target, host CPU, actual process architecture, OS, representation, clock, optional features and visible memory limits. Support an explicit cap. Preserve unknown values. Exercise native paths and redirected I/O in the portability tests.",
+      "actual": "Native x64 process matched host, steady clock, visible AVX2 and current RAM and commit. Hidden counters preserved as unknown. Exact 13-byte UTF-8 redirection verified and re-reviewed. Real job cap untested.",
+      "units": "pass/fail",
+      "negative_control": "Initial generated input normalized line endings and missed text-mode conversion. Binary fixture plus hex guard caught CRT changes to both LF bytes. 4095-byte cap rejected 4096-byte synthetic load. Unsupported representations rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"host-probe|redirected-io\"",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Synthetic checks only. Unspecified model, precision and seed fields do not apply to these deterministic checks."
+  ],
+  "next": "006"
+}

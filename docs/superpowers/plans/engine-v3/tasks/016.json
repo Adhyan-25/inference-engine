@@ -1,0 +1,26 @@
+{
+  "id": "016",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Prove the comparison harness can fail",
+  "requires": [
+    "014"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/negative/",
+    "docs/verification/"
+  ],
+  "work": "Create independent fixture variants with swapped rotary halves, a missing bias, a visible future key and a wrong KV group. Record the first tensor expected to disagree. Repeat against the integrated decoder in 161 and 024.",
+  "accept": "Each corrupted variant fails at its designated checkpoint before sampling. Unchanged controls pass. A missed mutation blocks the affected operator.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

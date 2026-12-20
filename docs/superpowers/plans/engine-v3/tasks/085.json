@@ -1,0 +1,26 @@
+{
+  "id": "085",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Preregister the search grid",
+  "requires": [
+    "084"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "benchmarks/placement/grid/",
+    "docs/experiments/placement.md"
+  ],
+  "work": "Use one 4K slot, W4 group 64, FP16 KV, 128 input and 64 output tokens. Try 15, 16 or 17 GPU blocks, 2, 3 or 4 workers and chunks of 32 or 128. Freeze remaining variables. Include the lookup baseline in the placement study.",
+  "accept": "List all 18 candidates before screening. Preserve every rejection reason. For other hosts declare a new grid before collecting any outcome data.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

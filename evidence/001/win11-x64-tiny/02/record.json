@@ -1,0 +1,64 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "001",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "001-win11-x64-tiny-02",
+  "prerequisite_results": [],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Six distinct planned CPU targets. Windows 11 x64 first. CPU 052 including 185, separate CUDA 165 and external comparison required for Phase I. Request and position limits match 001.",
+  "identity": {
+    "revision": "Pre-commit workspace, SHA-256 inputs below",
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": null,
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": null,
+    "backend": null,
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "docs/architecture/phase-1.md sha256:f42d9b390d7e16e1b59df518580dbf1cfa2acb87e1f5429dcb0fc819cf048722",
+      "docs/superpowers/plans/engine-v3/spec/qualification.md sha256:fed9e365fdfec68901101d9ceb0ed46c14e1df8af5cda247280198cb2b75d892",
+      "docs/superpowers/plans/engine-v3/spec/targets.md sha256:bfae9105a1edcfa2c9ef3e48e3e2c2232844790f93953f788cf272573d866f92",
+      "docs/superpowers/plans/engine-v3/tasks/001.json sha256:c96f966fefc1a41f7dc831e2c07422e8d3d0e41e46c2872b2efd7496638aed86"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Define the release contract",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A reviewer can distinguish a CPU package, a CUDA-qualified package and an untested port. Nothing is marked supported in advance.",
+      "expected": "Record the six targets in the target matrix. Limit each session to one active request with raw or single-user chat input, greedy decoding and 4,096 total positions. Pick one first native target. Track all other targets independently.",
+      "actual": "Six distinct planned CPU targets. Windows 11 x64 first. CPU 052 including 185, separate CUDA 165 and external comparison required for Phase I. Request and position limits match 001.",
+      "units": "pass/fail",
+      "negative_control": "Duplicate x64 replacing ARM64 and premature release-qualified labels both rejected.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "reproduction": "Compare the six native names in spec/targets.md against the first column in docs/architecture/phase-1.md, require six rows and planned in every state cell. Repeat with each negative substitution. Inspect session limits and gates against 001 and spec/qualification.md.",
+  "unknowns": [
+    "No package or hardware qualification. No tokenizer, device, placement, timing, memory capacity or dataset study in this scope.",
+    "Design review only. No executable, compiler, workload or numerical data required."
+  ],
+  "next": "002",
+  "raw_sha256": {
+    "result.txt": "01e31b478928749956cebf73b8a29577940ec5fd119ab682ee19aaec91ff7429"
+  }
+}

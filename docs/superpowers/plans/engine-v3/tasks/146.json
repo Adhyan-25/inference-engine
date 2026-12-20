@@ -1,0 +1,26 @@
+{
+  "id": "146",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Implement native HIP projections",
+  "requires": [
+    "145"
+  ],
+  "needs": "hip",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/backends/hip/kernels/linear/",
+    "tests/device/hip/"
+  ],
+  "work": "Write one-row and tiled projections, packed dequantization, embedding, residual and normalization. Query device wave size and specialize reductions, masks and local memory for each supported case [34].",
+  "accept": "Compare each supported wave-width variant on real matching hardware. Test inactive lanes, odd widths and known tie reductions. Leave untested variants unqualified.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

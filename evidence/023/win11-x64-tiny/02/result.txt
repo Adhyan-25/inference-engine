@@ -1,0 +1,14 @@
+Start  6: decoder
+
+6: Test command: "<repo>/build/release-check/decoder.exe"
+6: Working Directory: <repo>/build/release-check
+6: Test timeout computed to be: 10000000
+6: PASS raw 64 logits, repeat, tied head, invalid mask, ties, both stops and nonfinite rejection
+ 6/14 Test  #6: decoder ..........................   Passed    0.17 sec
+Start 14: diagnostic
+
+14: Test command: "<repo>/build/release-check/engine-diagnostic.exe"
+14: Working Directory: <repo>/build/release-check
+14: Test timeout computed to be: 10000000
+14: Synthetic CPU diagnostic | input 3 | score[3] 31.999996 | score[5] 63.999992 | token 5
+14/14 Test #14: diagnostic .......................   Passed    0.11 sec

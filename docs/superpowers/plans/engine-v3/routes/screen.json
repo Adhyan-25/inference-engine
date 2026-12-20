@@ -1,0 +1,9 @@
+{
+  "route": "screen",
+  "title": "Evaluate memory feasibility from dimensions only",
+  "scope": "Use synthetic inputs and checked arithmetic. No download, package or accelerator.",
+  "goals": [
+    "187"
+  ],
+  "order": ["001","002","003","187"]
+}

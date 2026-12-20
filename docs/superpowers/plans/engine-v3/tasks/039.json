@@ -1,0 +1,25 @@
+{
+  "id": "039",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Implement selection with fake providers",
+  "requires": [
+    "037"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/fallback.md"
+  ],
+  "locations": [
+    "src/runtime/planning/",
+    "tests/selection/"
+  ],
+  "work": "Test the fallback matrix before enabling a live GPU. Explicit choices must succeed on the requested backend or fail. In auto mode rank eligible accelerators by free headroom, then stable identity, then consider CPU. Recheck the selected plan at reservation.",
+  "accept": "Record mode, selected backend and every reason for rejection. Forced CPU makes no device query. A failed requested CUDA test never counts a CPU rerun as success.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

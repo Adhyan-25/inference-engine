@@ -1,0 +1,26 @@
+{
+  "id": "072",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Publish immutable versions safely",
+  "requires": [
+    "186"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/cuts.md"
+  ],
+  "locations": [
+    "tools/convert/publish/",
+    "tests/install/"
+  ],
+  "work": "Preflight space for inputs, temporary output and rollback. Finalize and verify bytes on the destination filesystem. Publish a versioned name and switch the active manifest safely using platform-specific replacement.",
+  "accept": "Interrupt at every stage, exhaust disk and keep the old file mapped on Windows. Recovery selects either a complete verified new version or the prior version.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

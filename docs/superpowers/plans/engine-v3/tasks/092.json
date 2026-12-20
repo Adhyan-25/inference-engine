@@ -1,0 +1,29 @@
+{
+  "id": "092",
+  "phase": 2,
+  "milestone": "M10",
+  "title": "Package the Phase II result",
+  "requires": [
+    "090",
+    "091",
+    "182"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/study.md",
+    "spec/qualification.md"
+  ],
+  "locations": [
+    "packaging/",
+    "docs/releases/",
+    "docs/decisions/"
+  ],
+  "work": "Repeat M5 for the packed or mapped build. Publish a memory-versus-split chart, a serialized and overlapped timeline, quality table, run manifest and the strongest negative result. Retain the working Phase I package.",
+  "accept": "A clean host can reproduce the selected profile or a documented refusal. The report distinguishes 7B feasibility, local deployment and statistical confirmation.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

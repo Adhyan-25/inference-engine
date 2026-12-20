@@ -1,0 +1,55 @@
+-- GLOB mismatch!
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/build/windows-llvm
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+[0/2] Re-checking globbed directories...
+[1/6] Building CXX object CMakeFiles/execution-plan.dir/tests/plan/plan.cpp.obj
+[2/6] Linking CXX executable execution-plan.exe
+[3/6] Building CXX object CMakeFiles/feed-forward.dir/tests/operators/ffn.cpp.obj
+[4/6] Building CXX object CMakeFiles/linear.dir/tests/operators/linear.cpp.obj
+[5/6] Linking CXX executable feed-forward.exe
+[6/6] Linking CXX executable linear.exe
+UpdateCTestConfiguration  from :<repo>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/windows-llvm/DartConfiguration.tcl
+Test project <repo>/build/windows-llvm
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: linear
+
+2: Test command: "<repo>/build/windows-llvm/linear.exe"
+2: Working Directory: <repo>/build/windows-llvm
+2: Test timeout computed to be: 10000000
+2: PASS nonsquare projection, bias, residual, 7 widths, embedding, Q and selected tied logits
+1/3 Test #2: linear ...........................   Passed    0.27 sec
+test 3
+    Start 3: feed-forward
+
+3: Test command: "<repo>/build/windows-llvm/feed-forward.exe"
+3: Working Directory: <repo>/build/windows-llvm
+3: Test timeout computed to be: 10000000
+3: PASS RMSNorm, stable SiLU, gate, down projection and residual order control
+2/3 Test #3: feed-forward .....................   Passed    0.27 sec
+test 4
+    Start 4: execution-plan
+
+4: Test command: "<repo>/build/windows-llvm/execution-plan.exe"
+4: Working Directory: <repo>/build/windows-llvm
+4: Test timeout computed to be: 10000000
+4: PASS preflight, step bounds, delayed reader, eager parity and two waits for 2 or 64 layers
+3/3 Test #4: execution-plan ...................   Passed    0.16 sec
+
+The following tests passed:
+	linear
+	feed-forward
+	execution-plan
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.75 sec

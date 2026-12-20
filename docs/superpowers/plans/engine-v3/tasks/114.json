@@ -1,0 +1,26 @@
+{
+  "id": "114",
+  "phase": 3,
+  "milestone": "M13",
+  "title": "Warm and capture outside serving",
+  "requires": [
+    "113"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/plan.md",
+    "spec/composition.md"
+  ],
+  "locations": [
+    "src/backends/cuda/graphs/capture/",
+    "tests/device/capture/"
+  ],
+  "work": "Resolve lazy initialization and kernel choices before capture. Use one dedicated stream. Keep allocations and blocking host callbacks outside capture. Charge driver and explicit storage against an initial 64 MiB graph allowance.",
+  "accept": "An unsupported operation or excess memory invalidates capture cleanly. The eager path remains available with independent scratch, or waits for a free lease.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

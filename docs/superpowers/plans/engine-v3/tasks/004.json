@@ -1,0 +1,27 @@
+{
+  "id": "004",
+  "phase": 1,
+  "milestone": "M0",
+  "title": "Define module boundaries and failure ownership",
+  "requires": [
+    "003"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/imports.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "include/inference/",
+    "src/backends/contract/",
+    "docs/architecture/"
+  ],
+  "work": "Offer a source-level C++ API for matched toolchains. Use a private C bridge with version, size, calling convention, fixed-width fields, opaque handles and paired release operations. Contain exceptions and Rust panics within their modules.",
+  "accept": "A fake module refuses an incompatible version, short table or missing operation. The owner releases each handle exactly once, even after a partially successful open.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

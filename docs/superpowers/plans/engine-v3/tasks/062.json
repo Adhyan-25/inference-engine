@@ -1,0 +1,27 @@
+{
+  "id": "062",
+  "phase": 2,
+  "milestone": "M7",
+  "title": "Optimize packed matrix-vector products",
+  "requires": [
+    "061",
+    "166"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/packing.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/backends/cpu/simd/",
+    "benchmarks/cpu/decode/"
+  ],
+  "work": "Unpack bytes or nibbles into registers. Compare two or four adjacent output rows and independent accumulators. Apply each scale to the correct group. Keep unaligned starts and scalar tails legal.",
+  "accept": "Widths around vector and group boundaries match scalar results. Report cycles per element, useful bytes per second and unpack cost at equal thread counts.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

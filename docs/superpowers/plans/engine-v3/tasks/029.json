@@ -1,0 +1,26 @@
+{
+  "id": "029",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Commit one completed operation",
+  "requires": [
+    "028"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/session/",
+    "tests/generation/"
+  ],
+  "work": "Serialize completion, cancellation and commit. Verify epoch, operation status and destination interval. Advance valid KV and set the next pending ID together. Intermediate prefill chunks advance KV only. A stop emits no token. Never cache a final ID solely to end the request.",
+  "accept": "Reproduce the 17 + 3 token trace. A stale or duplicate completion changes nothing. A first-ID stop gives one terminal event. Three output tokens require two decode calls after prefill.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

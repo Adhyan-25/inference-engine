@@ -1,0 +1,12 @@
+{
+  "profile": "windows-llvm",
+  "target": "x86_64-w64-windows-gnu",
+  "toolchain": "llvm-mingw-20250613-ucrt-x86_64.zip",
+  "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20250613/llvm-mingw-20250613-ucrt-x86_64.zip",
+  "sha256": "45145c035d9246e1de16f1873aa9afa863d93909f4a8f363e2eb38a04031d3c3",
+  "clang": "20.1.7",
+  "cmake": "3.25.2",
+  "ninja_pypi": "1.11.1.4",
+  "offline_python": "3.13.18",
+  "runtime_dependencies": []
+}

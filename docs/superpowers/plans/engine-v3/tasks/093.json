@@ -1,0 +1,26 @@
+{
+  "id": "093",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Define physical page layout",
+  "requires": [
+    "052"
+  ],
+  "needs": "simulation",
+  "read": [
+    "spec/working-set.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/runtime/cache/pages/",
+    "tests/cache/layout/"
+  ],
+  "work": "Start with 16 tokens per page. Store each layer’s K and V by physical page, KV head, position within page and channel. Keep logical-to-physical indices, generation, valid length and reference count.",
+  "accept": "Map logical pages to physical pages 8, 2, 5 and 1. Boundaries 15, 16, 17, 31 and 32 return the expected rotated key and unrotated value.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

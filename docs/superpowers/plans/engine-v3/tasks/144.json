@@ -1,0 +1,26 @@
+{
+  "id": "144",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Freeze tuning and compare",
+  "requires": [
+    "143"
+  ],
+  "needs": "triton-cuda",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "benchmarks/backends/triton/",
+    "docs/verification/triton.md"
+  ],
+  "work": "Tune offline on a calibration grid. Key results by device, driver, compiler, kernel source, dtype and shape. Preflight unknown shapes. Measure native and Triton variants on the same input IDs and device.",
+  "accept": "Save parity, compilation cost, cache misses, warm latency and workload coverage. Promote only individually validated kernels with a measurable benefit.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

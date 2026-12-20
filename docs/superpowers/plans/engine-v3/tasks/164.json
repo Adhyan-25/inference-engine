@@ -1,0 +1,32 @@
+{
+  "id": "164",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Establish event accounting before tuning",
+  "requires": [
+    "005",
+    "012"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/local-bench.md",
+    "spec/workloads.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "invisible_gap",
+    "disjoint_misses"
+  ],
+  "locations": [
+    "benchmarks/events/",
+    "tests/timing/"
+  ],
+  "work": "Freeze event identities and one monotonic client timeline. Implement a test sink and synthetic arrivals before the CLI benchmark. Allow a bounded lossy diagnostics ring with a dropped-record counter separate from token output.",
+  "accept": "The four-burst and disjoint-miss fixtures reproduce expected values. A dropped required client event invalidates the measurement. Disabling tracing leaves IDs unchanged.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

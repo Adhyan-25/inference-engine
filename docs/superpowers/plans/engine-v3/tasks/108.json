@@ -1,0 +1,28 @@
+{
+  "id": "108",
+  "phase": 3,
+  "milestone": "M12",
+  "title": "Freeze an eager service baseline",
+  "requires": [
+    "107",
+    "149",
+    "153"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/service.md",
+    "spec/workloads.md"
+  ],
+  "locations": [
+    "benchmarks/service/eager/",
+    "docs/operations/"
+  ],
+  "work": "Trace waiting and admitted requests, token credits, page use, completed steps, flush timing and rejected attempts. Replay steady arrivals, bursts, cancellations and mixed contexts with sharing and graphs disabled.",
+  "accept": "Save raw events, throughput, first text, per-request longest pause and goodput. A separate client reconstructs all outcomes including timeouts.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

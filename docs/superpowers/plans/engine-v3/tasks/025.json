@@ -1,0 +1,28 @@
+{
+  "id": "025",
+  "phase": 1,
+  "milestone": "M3",
+  "title": "Limit input before tokenization",
+  "requires": [
+    "012",
+    "024"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tokens.md",
+    "spec/memory.md"
+  ],
+  "locations": [
+    "include/inference/",
+    "src/text/",
+    "tests/api/"
+  ],
+  "work": "Accept one request per session. Propose a 64 KiB input-byte ceiling before normalization and bound the rendered bytes separately at 128 KiB. Validate UTF-8, controls and positive output count. Budget tokenization before invoking the adapter. Count the actual rendered IDs with overflow checks.",
+  "accept": "A concurrent submit returns busy. Oversize, empty raw and malformed input fail cleanly. Chat overhead counts. An exact 4,096-position total can proceed. A larger one fails before KV allocation.",
+  "assignment": {
+    "owner": "sol-core",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

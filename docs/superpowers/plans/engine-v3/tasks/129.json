@@ -1,0 +1,27 @@
+{
+  "id": "129",
+  "phase": 3,
+  "milestone": "M15",
+  "title": "Broadcast a versioned step plan",
+  "requires": [
+    "125",
+    "126"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/commit.md"
+  ],
+  "locations": [
+    "src/distributed/protocol/",
+    "tests/distributed/sequence/"
+  ],
+  "work": "The leader assigns a step number, request epochs, slots, shapes, page credits, cancellation mask and collective order. All ranks validate the same descriptor and reserve local ranges before launch.",
+  "accept": "A stale plan, different operation order or missing reservation aborts before numerical work. No rank skips a scheduled collective independently.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

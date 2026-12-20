@@ -1,0 +1,28 @@
+{
+  "id": "123",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Evaluate a learned draft only if it fits",
+  "requires": [
+    "120",
+    "081",
+    "122"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/joint.md",
+    "spec/working-set.md"
+  ],
+  "locations": [
+    "src/runtime/speculative/draft/",
+    "benchmarks/draft/"
+  ],
+  "work": "Add the 0.5B draft to the 7B target only after rechecking token identity, both KV pools, weight residency, verification rows and synchronization. Measure any slower target split required for the draft.",
+  "accept": "A forced budget failure leaves the target-only profile intact. Rebuild draft state after rejection and compare subsequent draft logits with a clean prefix.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

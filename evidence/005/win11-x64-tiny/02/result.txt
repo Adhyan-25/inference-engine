@@ -1,0 +1,14 @@
+Start 12: host-probe
+
+12: Test command: "<repo>/build/release-check/host-probe.exe"
+12: Working Directory: <repo>/build/release-check
+12: Test timeout computed to be: 10000000
+12: target=AMD64-Windows os=Windows host=x86_64 process=x86_64 steady=1 u8 little binary32 avx2=yes ram=5352099840 commit=5944414208 process_headroom=unknown job_limit=unknown bytes
+12: PASS unknown counters, cap 4095/4096/4097, representation and UTF-8 path
+12/14 Test #12: host-probe .......................   Passed    0.30 sec
+Start 13: redirected-io
+
+13: Test command: <tools>/build-tools/cmake/data/bin/cmake.exe "-DECHO=<repo>/build/release-check/redirect-fixture.exe" "-P" "<repo>/tests/platform/redirect.cmake"
+13: Working Directory: <repo>/build/release-check
+13: Test timeout computed to be: 10000000
+13/14 Test #13: redirected-io ....................   Passed    0.28 sec

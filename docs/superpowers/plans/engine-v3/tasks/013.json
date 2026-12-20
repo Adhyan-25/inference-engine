@@ -1,0 +1,26 @@
+{
+  "id": "013",
+  "phase": 1,
+  "milestone": "M1",
+  "title": "Specify the tiny model",
+  "requires": [
+    "003"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/tiny.md",
+    "spec/numeric.md"
+  ],
+  "locations": [
+    "tests/fixtures/tiny/",
+    "docs/numerics/"
+  ],
+  "work": "Use two blocks, width 32, four query and two KV heads, head width eight, MLP width 48 and 64 vocabulary rows. Set local stop IDs 62 and 63. Freeze the asymmetric fixtures and ties in the tiny fixtures. Include nonzero Q, K and V biases. Keep a separate real-shape grouped-attention case.",
+  "accept": "Check shapes by hand. The tiny grouping is two queries per KV head. The real grouping is seven. A test hardwired to either ratio must fail on the other.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "medium",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

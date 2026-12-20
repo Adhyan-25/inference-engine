@@ -1,0 +1,28 @@
+{
+  "id": "075",
+  "phase": 2,
+  "milestone": "M8",
+  "title": "Account for real working sets",
+  "requires": [
+    "074",
+    "184",
+    "071"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/working-set.md",
+    "spec/cuts.md"
+  ],
+  "locations": [
+    "src/runtime/planning/",
+    "benchmarks/loading/"
+  ],
+  "work": "Verify the four-shard output through the publication and loader checks in 072–074. Charge CPU-resident pages, host KV, bounded staging buffers where used, private scratch and planned device allocations to the correct pools. Measure resident bytes, hard faults, file reads and copy completion across repeated CPU reads. Recheck physical GPU costs at 079.",
+  "accept": "A mapped size alone never counts as resident memory. Recurrent model reads fail warm-residency qualification. Label a cold or streaming-only baseline explicitly.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "sol-core",
+    "review_effort": "medium"
+  }
+}

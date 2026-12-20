@@ -1,0 +1,27 @@
+{
+  "id": "135",
+  "phase": 3,
+  "milestone": "M16",
+  "title": "Reduce before each residual",
+  "requires": [
+    "134",
+    "177"
+  ],
+  "needs": "multi-device",
+  "read": [
+    "spec/groups.md",
+    "spec/bottlenecks.md"
+  ],
+  "locations": [
+    "src/distributed/tensor/reduce/",
+    "benchmarks/collectives/"
+  ],
+  "work": "Sum attention output partials before residual addition and repeat for the down projection. Use one leader token decision and broadcast it. A 28-layer 7B step needs 56 such sums with 14 KiB logical input per rank at batch one.",
+  "accept": "Trace all 56 sums plus the decision. Compare per-layer values and final logits within the declared limits. Report real wire traffic separately from logical input.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

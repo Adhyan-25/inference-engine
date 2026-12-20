@@ -1,0 +1,9 @@
+{
+  "route": "checkpoint",
+  "title": "Verify a real uncached forward pass",
+  "scope": "Compare raw logits under teacher forcing.",
+  "goals": [
+    "024"
+  ],
+  "order": ["001","002","003","004","005","006","009","011","010","013","014","162","015","017","018","016","019","020","021","022","163","023","161","024"]
+}

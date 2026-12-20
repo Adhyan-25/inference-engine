@@ -1,0 +1,27 @@
+{
+  "id": "148",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Qualify AMD communication independently",
+  "requires": [
+    "147",
+    "140"
+  ],
+  "needs": "multi-amd",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/distributed/transport/rccl/",
+    "benchmarks/distributed/amd/"
+  ],
+  "work": "After M15 and M16, reuse the rank protocol with RCCL on two compatible AMD GPUs. Benchmark transfers, ordered reductions, leader decisions and group failure. Keep single-device HIP qualification independent.",
+  "accept": "Repeat sharded parity, lost-rank tests and goodput comparisons. Do not extrapolate from NCCL results or advertise a mixed-vendor collective group.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

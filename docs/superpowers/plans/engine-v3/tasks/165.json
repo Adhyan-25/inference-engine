@@ -1,0 +1,28 @@
+{
+  "id": "165",
+  "phase": 1,
+  "milestone": "M5",
+  "title": "Qualify the CUDA companion independently",
+  "requires": [
+    "052",
+    "044"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/qualification.md",
+    "spec/tests.md",
+    "spec/fallback.md"
+  ],
+  "locations": [
+    "tests/install/cuda/",
+    "docs/support/cuda/"
+  ],
+  "work": "Repeat the installed-package checks 045 through 051 plus 185 against the actual CPU and CUDA pair. Bind results to both digests, driver, device, architecture and forced execution. Capture a distinct CPU comparison.",
+  "accept": "A missing module, device reset or zero kernel count fails this row. Replaying a CPU report cannot qualify CUDA. The standalone CPU row remains valid.",
+  "assignment": {
+    "owner": "sol-validation",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}

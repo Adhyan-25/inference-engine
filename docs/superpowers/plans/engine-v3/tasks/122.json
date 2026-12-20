@@ -1,0 +1,31 @@
+{
+  "id": "122",
+  "phase": 3,
+  "milestone": "M14",
+  "title": "Correct draft disagreements",
+  "requires": [
+    "120",
+    "121"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/speculation.md",
+    "spec/joint.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "no_joint_match"
+  ],
+  "locations": [
+    "src/runtime/speculative/sampling/",
+    "tests/sampling/residual/"
+  ],
+  "work": "For a draft draw of positive probability q, accept with the smaller of 1 and p divided by q. On rejection draw from normalized positive target-minus-draft mass. Use actual filtered distributions. Recompute degenerate mass at higher precision or abort before commit.",
+  "accept": "Use four-token cases with identical, overlapping, disjoint and point-mass drafts. Verify the conditional law analytically and require total variation at most 0.01 over 100,000 first draws per case.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

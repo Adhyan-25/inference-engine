@@ -1,0 +1,27 @@
+{
+  "id": "160",
+  "phase": 3,
+  "milestone": "M19",
+  "title": "Record the project demonstration",
+  "requires": [
+    "158",
+    "159"
+  ],
+  "needs": "profile",
+  "read": [
+    "spec/demo.md",
+    "spec/qualification.md"
+  ],
+  "locations": [
+    "docs/demo/",
+    "docs/releases/limitations.md"
+  ],
+  "work": "Follow the five-minute demonstration. Show a successful run, a deliberate resource refusal and recovery. Demonstrate optional paths only where verified. Retain one result that changed the design.",
+  "accept": "A viewer can see correctness, the limiting resource and the measured consequence of one choice. The backlog names remaining hardware, tests and next experiments.",
+  "assignment": {
+    "owner": "luna-support",
+    "effort": "low",
+    "reviewer": "parent",
+    "review_effort": "inline"
+  }
+}

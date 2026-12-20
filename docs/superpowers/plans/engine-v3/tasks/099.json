@@ -1,0 +1,30 @@
+{
+  "id": "099",
+  "phase": 3,
+  "milestone": "M11",
+  "title": "Commit or retire the entire step",
+  "requires": [
+    "098"
+  ],
+  "needs": "cpu",
+  "read": [
+    "spec/commit.md",
+    "spec/service.md",
+    "fixtures/counterexamples.json"
+  ],
+  "cases": [
+    "ragged_step"
+  ],
+  "locations": [
+    "src/runtime/cache/transaction/",
+    "tests/lifecycle/pages/"
+  ],
+  "work": "Publish valid lengths, pending ID, sampler state and page references together after all fences succeed. Cancel before commit discards tentative work. After commit suppress undelivered bytes and retire outstanding readers.",
+  "accept": "Cancel at 15, 16 and 17 with a delayed event. Reuse a numeric request ID under a new epoch. Clean output and pool counts match an isolated execution.",
+  "assignment": {
+    "owner": "astra-design",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "xhigh"
+  }
+}

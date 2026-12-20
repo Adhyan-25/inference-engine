@@ -1,0 +1,26 @@
+{
+  "id": "042",
+  "phase": 1,
+  "milestone": "M4",
+  "title": "Implement the dense projections",
+  "requires": [
+    "041"
+  ],
+  "needs": "cuda",
+  "read": [
+    "spec/numeric.md",
+    "spec/tests.md"
+  ],
+  "locations": [
+    "src/backends/cuda/kernels/",
+    "tests/device/linear/"
+  ],
+  "work": "Write a one-row matrix-vector path for decode and a tiled multi-row matrix multiplication path for prefill. Start with a broadly supported CUDA-core implementation. Test bias and the final selected-row vocabulary projection separately.",
+  "accept": "Compare non-square shapes and partial tiles. Use the real 896- and 4,864-wide inputs. Verify one-row and multi-row paths agree on the same selected row.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "sol-validation",
+    "review_effort": "medium"
+  }
+}

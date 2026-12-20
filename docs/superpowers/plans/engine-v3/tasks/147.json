@@ -1,0 +1,26 @@
+{
+  "id": "147",
+  "phase": 3,
+  "milestone": "M17",
+  "title": "Complete a real AMD decode",
+  "requires": [
+    "146"
+  ],
+  "needs": "hip",
+  "read": [
+    "spec/groups.md",
+    "spec/plan.md"
+  ],
+  "locations": [
+    "src/backends/hip/kernels/attention/",
+    "tests/conformance/hip/"
+  ],
+  "work": "Port SiLU, rotary, cache append, causal grouped attention and valid-ID selection. Validate eager contiguous storage first. Qualify paged attention and mixed-length service separately in 181.",
+  "accept": "Run 0.5B raw and chat anchors, cancellation and warm memory tests. Record forced-HIP operation counts. Compare Triton only when the same host supports both paths.",
+  "assignment": {
+    "owner": "sol-device",
+    "effort": "high",
+    "reviewer": "astra-review",
+    "review_effort": "high"
+  }
+}
