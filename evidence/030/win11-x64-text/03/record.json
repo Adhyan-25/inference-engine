@@ -1,0 +1,66 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "030",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "030-win11-x64-text-03",
+  "prerequisite_results": [
+    "012-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "The 16-slot queue staged complete UTF-8 events with 4096 bytes per slot and independent committed-ID counts. Split emoji survived four IDs, incomplete normal termination emitted U+FFFD and cancellation discarded partial bytes. One numbered terminal event was delivered.",
+  "identity": {
+    "revision": "6a016285a8a264ac8820c0407695ff5d7fe9ca23",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/runtime/output/queue.hpp sha256:1a329f7c15c80dda9c7a70d0376ce17227b473d45eee230b6cabb1ed3e3af5a0",
+      "src/text/stream/utf8.hpp sha256:c591bbf15c3b224b7ce84dbe015cfedefa509f5288c340102dda26d137414946",
+      "tests/stream/output.cpp sha256:4986befb4cc96e275d9d7bc79e691b82f1880aa24a77d9bd7577718ac1b2137c",
+      "docs/superpowers/plans/engine-v3/tasks/030.json sha256:4538919120f41554d6be785c5b564cd59d4223c2a669c07c86e7e4d0f116a73f"
+    ],
+    "tokenizer": null,
+    "layout_precision": null,
+    "workload": "Specify exact delivery and terminal rules",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Split an emoji across events. Exercise malformed output, normal stop and cancellation mid-character. The client receives valid UTF-8 and a single terminal result.",
+      "expected": "Start with 16 slots of 4 KiB each. Number events monotonically. Carry partial UTF-8 bytes between IDs. Replace invalid sequences with U+FFFD, including an incomplete suffix on normal end. Discard incomplete bytes on cancellation. Count committed IDs independently of visible text.",
+      "actual": "The 16-slot queue staged complete UTF-8 events with 4096 bytes per slot and independent committed-ID counts. Split emoji survived four IDs, incomplete normal termination emitted U+FFFD and cancellation discarded partial bytes. One numbered terminal event was delivered.",
+      "units": "pass/fail",
+      "negative_control": "Rejected superseded, repeated, foreign and reused-address publications. Exercised invalid scalars, overlong encodings, full queue cancellation, first-ID stop and atomic retry after insufficient credit.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "494686f60a9653d78a930ccba97823e18d91e33b8fd20fe5ff0b0ab1c091f75b"
+  },
+  "reproduction": "Run tools/build/text.ps1 with the pinned tools. Configure cmake -S tests/runtime -B build/runtime -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release -DENGINE_ADMISSION=ON, then cmake --build build/runtime and ctest --test-dir build/runtime -V -R output-queue",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "031"
+}

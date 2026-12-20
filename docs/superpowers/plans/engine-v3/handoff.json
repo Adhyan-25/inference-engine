@@ -5,7 +5,7 @@
   "default_route": "routes/cpu-candidate.json",
   "profile": "win11-x64-text",
   "first_packaging_target": "Windows 11 x64",
-  "next": "tasks/025.json",
+  "next": "tasks/026.json",
   "completed_tasks": [
     "001",
     "002",
@@ -33,7 +33,9 @@
     "163",
     "023",
     "161",
-    "024"
+    "024",
+    "025",
+    "030"
   ],
   "completed_evidence": [
     "001-win11-x64-tiny-02",
@@ -62,7 +64,9 @@
     "163-win11-x64-tiny-02",
     "023-win11-x64-tiny-03",
     "161-win11-x64-tiny-03",
-    "024-win11-x64-text-03"
+    "024-win11-x64-text-03",
+    "025-win11-x64-text-03",
+    "030-win11-x64-text-03"
   ],
   "evidence_path": "evidence/<task>/<profile>/<run>/record.json",
   "qualified_profiles": [],
@@ -71,7 +75,7 @@
   "team_guide": "AGENT-GUIDE.md",
   "maximum_subagents": 6,
   "pending_reviews": [],
-  "next_action": "Bound admission before tokenization. Count actual rendered IDs, then reserve memory for the complete request.",
+  "next_action": "Admit the full prompt and output reservation against configured and incremental limits before allocating the cache. Output queue checks passed independently.",
   "completed_routes": [
     "tiny",
     "text",

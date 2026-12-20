@@ -1,0 +1,11 @@
+Start 2: admission
+
+2: Test command: <python>/python.exe "-I" "-B" "<repo>/tests/api/verify_admission.py" "<repo>/build/runtime/admission.exe"
+2: Working Directory: <repo>/build/runtime
+2: Test timeout computed to be: 10000000
+2: PASS 64 KiB input and 128 KiB rendered caps, malformed input, controls, tokenizer budget, 30+4066 chat, 4095+1 raw, overflows, busy and recovery
+2/2 Test #2: admission ........................   Passed    2.93 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   3.00 sec
