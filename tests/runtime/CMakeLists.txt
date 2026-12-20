@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.25)
+project(runtime_checks LANGUAGES CXX)
+get_filename_component(root "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+include("${root}/cmake/Portable.cmake")
+enable_testing()
+
+function(runtime_check name source)
+  add_executable(${name} "${root}/tests/${source}")
+  target_include_directories(${name} PRIVATE "${root}" "${root}/include" "${root}/src")
+  target_link_libraries(${name} PRIVATE engine_portable)
+  add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+runtime_check(output-queue stream/output.cpp)
+
+option(ENGINE_ADMISSION "Include real tokenizer admission checks on Windows" OFF)
+if(ENGINE_ADMISSION)
+  find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+  set(archive "${root}/build/tokenizer/cargo/release/libinference_tokenizer.a")
+  if(NOT EXISTS "${archive}")
+    message(FATAL_ERROR "Run tools/build/text.ps1 first")
+  endif()
+  add_executable(admission "${root}/tests/api/admission.cpp")
+  target_include_directories(admission PRIVATE "${root}/include" "${root}/src" "${root}/adapters/tokenizer")
+  target_link_libraries(admission PRIVATE engine_portable "${archive}" userenv ws2_32 ntdll bcrypt dbghelp)
+  add_test(NAME admission COMMAND Python3::Interpreter -I -B
+    "${root}/tests/api/verify_admission.py" $<TARGET_FILE:admission>)
+endif()
