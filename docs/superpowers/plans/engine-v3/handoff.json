@@ -5,7 +5,7 @@
   "default_route": "routes/cpu-candidate.json",
   "profile": "win11-x64-text",
   "first_packaging_target": "Windows 11 x64",
-  "next": "tasks/027.json",
+  "next": "tasks/028.json",
   "completed_tasks": [
     "001",
     "002",
@@ -36,6 +36,7 @@
     "024",
     "025",
     "026",
+    "027",
     "030",
     "164"
   ],
@@ -69,6 +70,7 @@
     "024-win11-x64-text-03",
     "025-win11-x64-text-03",
     "026-win11-x64-text-03",
+    "027-win11-x64-text-03",
     "030-win11-x64-text-03",
     "164-win11-x64-text-03"
   ],
@@ -79,7 +81,7 @@
   "team_guide": "AGENT-GUIDE.md",
   "maximum_subagents": 6,
   "pending_reviews": [],
-  "next_action": "Allocate an epoch-bound contiguous FP16 KV buffer after admission. Verify the exact write interval and cache reuse.",
+  "next_action": "Compare causal chunked prefill against recomputation at absolute positions and ensure only the final chunk predicts.",
   "completed_routes": [
     "tiny",
     "text",
