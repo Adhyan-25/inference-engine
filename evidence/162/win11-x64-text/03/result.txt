@@ -1,0 +1,17 @@
+test_disjoint_prefixes_and_seven_heads_per_group (__main__.OracleTests.test_disjoint_prefixes_and_seven_heads_per_group) ... ok
+test_order_and_half_rounding (__main__.OracleTests.test_order_and_half_rounding) ... ok
+test_source_identity (__main__.OracleTests.test_source_identity) ... ok
+test_split_rotation (__main__.OracleTests.test_split_rotation) ... ok
+test_tie_and_valid_ids (__main__.OracleTests.test_tie_and_valid_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.298s
+
+OK
+source 163 arrays 05f56950597c8aca13b2581759bf76f6b943b1117d45ef92e94a95ba7f7583ca 37.47s
+stored 163 arrays 3332ecd5e71ed6d04902fb84aff93d101c972e2a592f4f980d5382629de22508 43.20s
+raw/logits.f32 271 271 max_abs 0.002902984619140625 stored margin 1.240056037902832
+chat/logits.f32 9707 9707 max_abs 0.021069049835205078 stored margin 5.535951614379883
+uneven/logits.p8.f32 13 13 max_abs 0.0715489387512207 stored margin 0.013368606567382812
+uneven/logits.f32 3555 3555 max_abs 0.0336766242980957 stored margin 0.49654388427734375
+PASS manifest 5b8ebf458cb0e2bf1e323c06761abbcb5bc238bbccbc128abc042225e074eddb

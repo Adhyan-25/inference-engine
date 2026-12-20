@@ -1,0 +1,73 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "015",
+  "route": "checkpoint",
+  "profile": "win11-x64-text",
+  "run_id": "015-win11-x64-text-03",
+  "prerequisite_results": [
+    "011-win11-x64-text-03",
+    "162-win11-x64-text-03"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Verified both sets of 163 arrays without importing the model runtime. Individual rows for layers 0, 12 and 23 and full final logits are available by position. Lengths 1, 30 and 17 include a 16+1 boundary. Uneven position 8 has stored margin 0.01336861.",
+  "identity": {
+    "revision": "94c941b4386f38b66bc160467aca27b36b3096bd",
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": "CPython 3.13.18 standard library",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "tools/reference/qwen/anchors.py sha256:e95fa3dfded3ad63b8a00dea34d0fda575c16134085a2e9c3d522645e66c0f81",
+      "tools/reference/qwen/test_anchors.py sha256:7c5acf67a21bcd1b9365f5467d6aff14f4a81ceb4ab9e97d5b91b30f2b83d477",
+      "tests/fixtures/qwen/anchors.json sha256:bee996a08fab454a27eaea0237d908acaf56da101ab37c5ebdc541657fdcfced",
+      "tests/fixtures/qwen/README.md sha256:d05129684b597c553d18e2f8f62364960495d1ecd13dff1df43979b09bef20ea",
+      "docs/superpowers/plans/engine-v3/tasks/015.json sha256:4e4ed274dd2737207a38b86d641081c70c2d25c3434bd2d44cbf68edab9e6899"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Separate source BF16/FP32 KV and stored FP16 weights/FP16 KV, sequential FP32, little-endian",
+    "workload": "Add real-model anchors",
+    "seeds": [],
+    "calibration_split": [
+      "raw",
+      "uneven"
+    ],
+    "held_out_split": [
+      "chat"
+    ]
+  },
+  "checks": [
+    {
+      "criterion": "Manifest records checkpoint, input IDs, position, oracle revision and rounding rules. Tests can compare one layer without loading the entire reference runtime.",
+      "expected": "Choose a short raw prompt, a templated prompt and an uneven-length sequence. Save selected intermediate rows at the first, middle and last layers plus the final full logit row. Keep calibration and held-out prompts separate. Include near ties and an input crossing a chunk boundary.",
+      "actual": "Verified both sets of 163 arrays without importing the model runtime. Individual rows for layers 0, 12 and 23 and full final logits are available by position. Lengths 1, 30 and 17 include a 16+1 boundary. Uneven position 8 has stored margin 0.01336861.",
+      "units": "pass/fail",
+      "negative_control": "Rejected wrong precision, changed or missing data, unselected positions and out-of-range rows. Proved one layer can be read in isolation.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "727034a6766b9234aee5f2de4debb961bd7cac74ffa3e71043d3a3bf354ee397"
+  },
+  "reproduction": "Run tools/reference/qwen/anchors.py for stored and --mode source. Run python -B tools/reference/qwen/test_anchors.py -v per tests/fixtures/qwen/README.md.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "024"
+}

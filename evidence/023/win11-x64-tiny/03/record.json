@@ -1,0 +1,70 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "023",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "023-win11-x64-tiny-03",
+  "prerequisite_results": [
+    "020-win11-x64-tiny-02",
+    "022-win11-x64-tiny-02",
+    "163-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "The shared decoder snapshot, tied head, all 64 raw scores, repeat, ties, both stops and diagnostic passed. Independent review cleared immutable binding after the retained-row regression.",
+  "identity": {
+    "revision": "94c941b4386f38b66bc160467aca27b36b3096bd",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "apps/diagnostic/main.cpp sha256:4c22541e681356dc3d8afbb7289f9cbf9de4519b15b9d683b71d41ebd995c762",
+      "src/models/qwen2/decoder.hpp sha256:fc3a226f7e9ae17237923aa7c4fcca6cc5f3ac1edaaa7b2676aa038c233d0a5f",
+      "src/runtime/sampling/greedy.hpp sha256:d901dc4494d1afb4240e1c2a533dc951a1e806ee67f0129dacccb3b56fbff833",
+      "tests/decoder/fixture.hpp sha256:661afa85d3a920f1761b3ae627a77cb0a31d0e2dbed997fc9cdc2321d14d068c",
+      "tests/decoder/greedy.cpp sha256:2a696b648cc20ef1a03d4c25d408c8e34c64296196e61143a3f817c17829cb20",
+      "docs/superpowers/plans/engine-v3/tasks/023.json sha256:fe233f548e3c8e87ae4c2d920335d2965cc3158805b786aa6c8e33bf40d1c5cc"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Tiny dense FP32 and FP16 KV",
+    "workload": "Assemble a single decoder and greedy selector",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Compare unfiltered scores. A padded maximum cannot win. Exercise an empty valid set, nonfinite values, exact ties and both stop IDs.",
+      "expected": "Apply both residuals, final normalization and tied output projection in one backend-neutral definition. Retain the final required score row. Check all scores for nonfinite values. Apply the fixture-specific valid-ID mask and choose the lowest ID on a tie.",
+      "actual": "The shared decoder snapshot, tied head, all 64 raw scores, repeat, ties, both stops and diagnostic passed. Independent review cleared immutable binding after the retained-row regression.",
+      "units": "pass/fail",
+      "negative_control": "Retaining a writable embedding row across rvalue binding cannot change the predicted ID. Empty valid set, masked maximum, nonfinite scores, invalid dimensions and token IDs checked.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "f75e0064b8bc8dc828d98090c200bbb4a9632868c4aa550c0eda8cddb24aa790"
+  },
+  "reproduction": "cmake --preset windows-llvm && cmake --build --preset windows-llvm -j 4 && ctest --preset windows-llvm -V",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "161"
+}

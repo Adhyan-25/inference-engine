@@ -1,0 +1,75 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "162",
+  "route": "checkpoint",
+  "profile": "win11-x64-text",
+  "run_id": "162-win11-x64-text-03",
+  "prerequisite_results": [
+    "010-win11-x64-text-03",
+    "014-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Separate CPython processes regenerated the frozen manifest with matching SHA-256 for both indexes. Independent review verified 326 arrays and all four logit rows. Maximum storage drift 0.07154894 on the nine-token prefix, with no nonfinite values or winner changes. This measures storage drift only.",
+  "identity": {
+    "revision": "a561b7d985e7b397899d3866030686ac04597a50",
+    "archive_digests": [],
+    "compiler_flags": null,
+    "dependencies": "CPython 3.13.18, NumPy 2.2.6, threadpoolctl 3.6.0, OpenBLAS 0.3.29 single-threaded",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "AMD64, private reference environment per manifest",
+    "backend": "NumPy CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "tools/reference/qwen/oracle.py sha256:94e2c79dd0a558e62169bca44b8480170aab204fca2e0a84f7725e4c00619a73",
+      "tools/reference/qwen/freeze.py sha256:1a80948316a73347db62e9bf4c4ace3a6876617523cbf0a57be87871d9335bea",
+      "tools/reference/qwen/test_oracle.py sha256:c7ea02483b2d5717a27d82066c69e49faf7410acd4ed485af3a086b5c1ce3e74",
+      "tools/reference/qwen/README.md sha256:4009e4754b193a48ae10d43fd8bcd5c9af523bb2f796a9da1ec5ae5499bce067",
+      "tests/fixtures/qwen/inputs.json sha256:08564bd3e9b667c33c7611d2eb117214f6edca7e55413aa43bed99d5c7741b83",
+      "tests/fixtures/qwen/manifest.json sha256:5b8ebf458cb0e2bf1e323c06761abbcb5bc238bbccbc128abc042225e074eddb",
+      "docs/superpowers/plans/engine-v3/tasks/162.json sha256:8f0f0f83a9eb1342ce53a29774b1b04b2e6d3256d7a7e3eca0f2260995effd8f"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Separate source BF16/FP32 KV and stored FP16 weights/FP16 KV, sequential FP32, little-endian",
+    "workload": "Freeze the real-model reference",
+    "seeds": [],
+    "calibration_split": [
+      "raw",
+      "uneven"
+    ],
+    "held_out_split": [
+      "chat"
+    ]
+  },
+  "checks": [
+    {
+      "criterion": "Two generations in the locked environment agree. The stored-precision path and source-quality path have distinct identities and artifacts.",
+      "expected": "Independently decode the pinned source. Compare FP32 over widened BF16 with FP32 over rounded FP16 weights and rounded KV. Record exact rounding points, teacher-forced IDs and private reference environment.",
+      "actual": "Separate CPython processes regenerated the frozen manifest with matching SHA-256 for both indexes. Independent review verified 326 arrays and all four logit rows. Maximum storage drift 0.07154894 on the nine-token prefix, with no nonfinite values or winner changes. This measures storage drift only.",
+      "units": "pass/fail",
+      "negative_control": "Changed input bytes, ties, half rounding, cumulative sum order, disjoint prefixes, split-half RoPE, seven-head groups and padded IDs checked independently.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "16751560a5a32ac2cf50d55604b73db10ca74962aa6efc70a07ec70a79cef1bd"
+  },
+  "reproduction": "Follow tools/reference/qwen/README.md. Execute test_oracle.py and run freeze.py twice in separate processes with the pinned environment. Check both index identities against tests/fixtures/qwen/manifest.json.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "015"
+}

@@ -1,0 +1,10 @@
+PASS 163 stored arrays, raw/chat IDs, 16+1 chunk, splits and near tie
+PASS 163 source arrays, raw/chat IDs, 16+1 chunk, splits and near tie
+test_logits_positions_and_splits (__main__.AnchorTests.test_logits_positions_and_splits) ... ok
+test_single_file_and_wrong_row (__main__.AnchorTests.test_single_file_and_wrong_row) ... ok
+test_wrong_precision_and_changed_array (__main__.AnchorTests.test_wrong_precision_and_changed_array) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.195s
+
+OK
