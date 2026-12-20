@@ -1,0 +1,66 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "027",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "027-win11-x64-text-04",
+  "prerequisite_results": [
+    "026-win11-x64-text-04"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "A single aligned 245760-byte buffer held 20 positions of FP16 K and V for 24 layers and two heads. Verified independent physical offsets for interior slabs 2 and 49 and the final slab. Positions 15, 16 and 17 stayed distinct. Every append preserved earlier rows and unused tail sentinels. Reusing the allocation created a fresh epoch with no visible prefix or pending ID.",
+  "identity": {
+    "revision": "0e895f12cd7333beee22b1ce4d7c26394fe37fc4",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": null,
+    "file_digests": [
+      "src/runtime/cache/contiguous.hpp sha256:3c03d21f18606b79f8de73666e074f0e796ebfc91533bd8218d956ecb3fe82a7",
+      "tests/cache/contiguous.cpp sha256:2c0597f0014e6b17854098563b651ee3375c7f01c067f7139b0ab53fee4c075a",
+      "docs/superpowers/plans/engine-v3/tasks/027.json sha256:e040515847e1e2c14f11510e6a07f61de41e48b2834f432afe2f30ae00a80e3a"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Contiguous FP16 [K/V,24 layers,2 heads,positions,64 channels]",
+    "workload": "Allocate one contiguous KV cache",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Sentinel checks catch writes outside the planned interval. Tokens 15, 16 and 17 land at distinct positions. Reusing a session resets valid length and cannot expose prior content.",
+      "expected": "After admission reserve a single FP16 buffer in K/V, layer, KV head, position, channel order. Channels are contiguous. Keep cache capacity, valid length and pending token separate. Store rotated K and unrotated V at the agreed precision. Assign an epoch to each new request.",
+      "actual": "A single aligned 245760-byte buffer held 20 positions of FP16 K and V for 24 layers and two heads. Verified independent physical offsets for interior slabs 2 and 49 and the final slab. Positions 15, 16 and 17 stayed distinct. Every append preserved earlier rows and unused tail sentinels. Reusing the allocation created a fresh epoch with no visible prefix or pending ID.",
+      "units": "pass/fail",
+      "negative_control": "Forced allocation and FP16 conversion failures, incomplete operations, stale epochs, duplicate commits, uncommitted reads and out-of-bounds writes were rejected. Independent review cleared the strengthened sentinel checks.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "533abdda10b5073a79ab4e802401e661cb85a097073a4d15caed601d3901bb60"
+  },
+  "reproduction": "Run tools/build/text.ps1 with the pinned tools. Configure cmake -S tests/runtime -B build/runtime -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release -DENGINE_ADMISSION=ON, then cmake --build build/runtime and ctest --test-dir build/runtime -V -R contiguous-cache",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "028",
+  "supersedes": "027-win11-x64-text-03"
+}

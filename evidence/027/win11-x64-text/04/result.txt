@@ -1,0 +1,7 @@
+Start 4: contiguous-cache
+
+4: Test command: "<repo>/build/runtime/contiguous-cache.exe"
+4: Working Directory: <repo>/build/runtime
+4: Test timeout computed to be: 10000000
+4: PASS 245760 bytes, contiguous FP16 K/V, 24 layers, positions 15/16/17, guards, rollback and isolated epochs
+4/5 Test #4: contiguous-cache .................   Passed    0.07 sec

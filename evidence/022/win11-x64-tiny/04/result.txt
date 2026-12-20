@@ -1,0 +1,10 @@
+Start  5: causal
+
+5: Test command: "<repo>/build/windows-llvm/causal.exe"
+5: Working Directory: <repo>/build/windows-llvm
+5: Test timeout computed to be: 10000000
+5: PASS absolute suffix [4,6), mismatched lengths and invalid past
+5: peak 0, probability sum 0.9999999861
+5: peak 4095, probability sum 0.9999999861
+5: PASS causal mask, current key, all 14 query heads, stable normalized softmax and oracle
+ 5/14 Test  #5: causal ...........................   Passed    0.07 sec

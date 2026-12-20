@@ -1,0 +1,70 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "025",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "025-win11-x64-text-04",
+  "prerequisite_results": [
+    "012-win11-x64-text-03",
+    "024-win11-x64-text-04"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "With the pinned real tokenizer the admission gate counted 4095 raw IDs plus one output and 30 chat IDs plus 4066 outputs. A concurrent submission returned busy. The slot was usable after exceptions. The 64 KiB user and 128 KiB rendered byte limits and separate tokenizer allowance were checked before encoding.",
+  "identity": {
+    "revision": "0e895f12cd7333beee22b1ce4d7c26394fe37fc4",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "Clang 20.1.7 LLVM-MinGW 20250613, Tokenizers 0.21.4 Rust 1.90.0, CPython 3.13.18",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/runtime/session/admission.hpp sha256:20abdf47de0e4fc43d609b44ed7fa137cfbf10aeccea64431d81556a572d405f",
+      "src/text/input.hpp sha256:7b4564d502a9988b46dda144bd8b88a8b4ab639f770e438a020f310618215531",
+      "src/text/stream/utf8.hpp sha256:c591bbf15c3b224b7ce84dbe015cfedefa509f5288c340102dda26d137414946",
+      "tests/api/admission.cpp sha256:d34c065fab164705c17bc5a8621a96413db2cd3e3d9128406e0d9dda96623eb9",
+      "tests/api/verify_admission.py sha256:a660be5ac0488adeb7c893bf0942ea84ae77e3bc25ac50618d962f02cdff2581",
+      "docs/superpowers/plans/engine-v3/tasks/025.json sha256:d3047432b3e998c30277e791f6d9c95e328c98c50d0ca36d7c274628436cb4bc"
+    ],
+    "tokenizer": "Tokenizers 0.21.4",
+    "layout_precision": null,
+    "workload": "Limit input before tokenization",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "A concurrent submit returns busy. Oversize, empty raw and malformed input fail cleanly. Chat overhead counts. An exact 4,096-position total can proceed. A larger one fails before KV allocation.",
+      "expected": "Accept one request per session. Propose a 64 KiB input-byte ceiling before normalization and bound the rendered bytes separately at 128 KiB. Validate UTF-8, controls and positive output count. Budget tokenization before invoking the adapter. Count the actual rendered IDs with overflow checks.",
+      "actual": "With the pinned real tokenizer the admission gate counted 4095 raw IDs plus one output and 30 chat IDs plus 4066 outputs. A concurrent submission returned busy. The slot was usable after exceptions. The 64 KiB user and 128 KiB rendered byte limits and separate tokenizer allowance were checked before encoding.",
+      "units": "pass/fail",
+      "negative_control": "Both 4097-position totals failed before the callback. Rejected excessive byte lengths, reserved controls, malformed UTF-8, negative or zero limits and an allowance one byte short. Private tokenizer memory is budgeted by estimate.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "558f1e5cffa925012778eed25674b5dcb64aec5f2c94b913a013ac9dfc5b52d0"
+  },
+  "reproduction": "Run tools/build/text.ps1 with the pinned tools. Configure cmake -S tests/runtime -B build/runtime -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_RC_COMPILER=llvm-windres -DCMAKE_BUILD_TYPE=Release -DENGINE_ADMISSION=ON, then cmake --build build/runtime and ctest --test-dir build/runtime -V -R admission",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "026",
+  "supersedes": "025-win11-x64-text-03"
+}

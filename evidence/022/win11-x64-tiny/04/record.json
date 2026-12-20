@@ -1,0 +1,69 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "022",
+  "route": "tiny",
+  "profile": "win11-x64-tiny",
+  "run_id": "022-win11-x64-tiny-04",
+  "prerequisite_results": [
+    "021-win11-x64-tiny-02"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Mask, grouping, stable normalization and reference matched. 4096 scores with first or last maximum sum to 0.9999999861 in FP64 after compensated FP32 reduction. Independent recheck cleared. Suffix queries for rows 4 and 5 matched the full computation and bad past offsets failed.",
+  "identity": {
+    "revision": "0e895f12cd7333beee22b1ce4d7c26394fe37fc4",
+    "archive_digests": [],
+    "compiler_flags": "Release, C++20, -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613 UCRT Clang 20.1.7 x86_64-w64-windows-gnu, CMake 3.25.2, Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253, native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": null,
+    "binary_sha256": {
+      "causal": "0fcbaf2939c779cf994ef76cde0949506646ab3a2874e6162b57bb5b10c01103"
+    }
+  },
+  "inputs": {
+    "model_revision": "tiny-v1",
+    "file_digests": [
+      "src/backends/cpu/attention.hpp sha256:caa73840072b81f271287a106aea02747795a218b86e4e067cf81de2f7cb63fa",
+      "tests/attention/causal.cpp sha256:7d59c31961c88f8ea6af3e69dccdc0fa3935409a12bdacb804fa306384e96f10",
+      "docs/superpowers/plans/engine-v3/tasks/022.json sha256:6f696b30cce982b2aa30d9df5d61514eb5592b1c5ab4f0a0013508707ccf923e"
+    ],
+    "tokenizer": null,
+    "layout_precision": "Row-major, FP32 fixture inputs. Storage-matched path uses FP16 weights and KV widened to FP32.",
+    "workload": "Implement causal grouped attention",
+    "seeds": [],
+    "calibration_split": null,
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "Changing a future token cannot affect an earlier row. Heads 6 and 7 access different KV groups in the synthetic real-shape fixture. Large scores remain finite and probabilities sum to one within tolerance.",
+      "expected": "Map each query head to its KV group. Scale by the inverse square root of head width, mask future keys and use stable FP32 softmax. Process one query row at a time to bound scratch. Include the current token.",
+      "actual": "Mask, grouping, stable normalization and reference matched. 4096 scores with first or last maximum sum to 0.9999999861 in FP64 after compensated FP32 reduction. Independent recheck cleared. Suffix queries for rows 4 and 5 matched the full computation and bad past offsets failed.",
+      "units": "pass/fail",
+      "negative_control": "Initial sequential sum failed the 1000 vs 4095 scores of 983 control. Changed future row leaves all earlier rows identical.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "3126901a7d1407f2f65104e45e6bb40188daf1da7cae290efca786b007309d6d"
+  },
+  "reproduction": "Use locked tools on PATH. cmake --preset windows-llvm && cmake --build --preset windows-llvm && ctest --preset windows-llvm -V -R \"causal\"",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "023",
+  "supersedes": "022-win11-x64-tiny-02"
+}

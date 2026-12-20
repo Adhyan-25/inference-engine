@@ -1,0 +1,10 @@
+Start 3: request-memory
+
+3: Test command: "<repo>/build/runtime/request-memory.exe"
+3: Working Directory: <repo>/build/runtime
+3: Test timeout computed to be: 10000000
+3: PASS waiting IDs stay charged, two exact claims, independent cap, headroom and ID limits
+3: cpu_exact positions=1511 slack=256 bytes
+3: cpu_exact positions=1512 slack=-12032 bytes
+3: PASS cap=993377792 incremental=5312128 exact, one-byte short, rollback, double claim, explicit 32->1 and unchanged output
+3/5 Test #3: request-memory ...................   Passed    0.16 sec

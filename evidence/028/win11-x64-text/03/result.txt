@@ -1,0 +1,13 @@
+Start 5: prefill
+
+5: Test command: <python>/python.exe "-I" "-B" "<repo>/tests/cache/prefixes.py" "<repo>/build/runtime/prefill.exe"
+5: Working Directory: <repo>/build/runtime
+5: Test timeout computed to be: 10000000
+5: CPU prefix=17 chunk=1 scratch=3346096 intervals=[0,1)[1,2)[2,3)[3,4)[4,5)[5,6)[6,7)[7,8)[8,9)[9,10)[10,11)[11,12)[12,13)[13,14)[14,15)[15,16)[16,17) scores=151936 max_abs=0 heads=1 id=3555
+5: CPU prefix=17 chunk=7 scratch=16808176 intervals=[0,7)[7,14)[14,17) scores=151936 max_abs=0 heads=1 id=3555
+5: CPU prefix=17 chunk=16 scratch=37001296 intervals=[0,16)[16,17) scores=151936 max_abs=0 heads=1 id=3555
+5: CPU prefix=17 chunk=32 scratch=72900176 intervals=[0,17) scores=151936 max_abs=0 heads=1 id=3555
+5: CPU prefix=17 chunk=17 scratch=39244976 intervals=[0,17) scores=151936 max_abs=0 heads=1 id=3555
+5: CPU prefix=33 chunk=32 scratch=72916624 intervals=[0,32)[32,33) scores=151936 max_abs=0 heads=1 id=108386
+5: PASS cached prefixes match full recomputation and only the final row predicts
+5/6 Test #5: prefill ..........................   Passed   93.39 sec

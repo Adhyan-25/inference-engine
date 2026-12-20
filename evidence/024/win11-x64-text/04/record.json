@@ -1,0 +1,79 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "024",
+  "route": "checkpoint",
+  "profile": "win11-x64-text",
+  "run_id": "024-win11-x64-text-04",
+  "prerequisite_results": [
+    "015-win11-x64-text-03",
+    "018-win11-x64-text-03",
+    "161-win11-x64-tiny-04"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "Windows CPU completed 24 uncached layers, 53 saved intermediate comparisons and all 151936 logits on each of four teacher-forced rows. Maximum raw error 0.009028912, worst relative L2 0.00062137 and minimum cosine 0.999999816454. IDs 271, 13, 3555 and 9707 matched the independently pinned ranking, including the near tie. All scores repeated. Independent review cleared lifetimes and the 68392256-byte scratch estimate. Rechecked after adding cached suffix attention and intermediate score suppression.",
+  "identity": {
+    "revision": "0e895f12cd7333beee22b1ce4d7c26394fe37fc4",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": 1073741824
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/store/weights/half_matrix.hpp sha256:485c196f8c76fc58069710e8216341ca9e66671272319f7f891ff633a972930a",
+      "src/backends/cpu/half.hpp sha256:71b48cb7f5c4164b29b0162db690240c010cf0a2d2e055de91ffaef1ce626d1b",
+      "src/models/qwen2/checkpoint.hpp sha256:92f48c8e4486088b70f4ad4542ba24a9e4a3565c72e1a9b813c82abf1df8ff2a",
+      "tests/decoder/real/check.py sha256:8a4a1206d087043970741f54ed588bea636b10e2b7884e9dcc5c073074d1f070",
+      "tests/decoder/real/CMakeLists.txt sha256:5b0a5a8380632bf9b4d031e43eae36cf7447f1ac3ab63fc2ac275a05aca4636c",
+      "tests/decoder/real/forward.cpp sha256:8eb13606d682d2f700be0a54aeb04bdaf48467cb604ab81782e5bdb9e68e9d8c",
+      "tests/negative/checkpoint.hpp sha256:816b396d34782930a83e1eca6fedeb37b2a0f66eee7f59746069fc4d94d487c6",
+      "docs/verification/checkpoint.md sha256:e2383c286c7e01f9bb3fe2f70fd14f32ed7942ce65a7f8a5520fa7c97415c7d7",
+      "docs/superpowers/plans/engine-v3/tasks/024.json sha256:af332fee19c33b4eef1a993bde9a8f7c8890f14cd29303f691a6752e4eb0e854"
+    ],
+    "tokenizer": null,
+    "layout_precision": "FP16 weight storage, FP16 rotated K and unrotated V, FP32 computation and raw scores",
+    "workload": "Verify uncached predictions on the real checkpoint",
+    "seeds": [],
+    "calibration_split": [
+      "raw",
+      "uneven"
+    ],
+    "held_out_split": [
+      "chat"
+    ]
+  },
+  "checks": [
+    {
+      "criterion": "Meet raw-logit and margin gates on all anchors. Each mutation fails at its intended tensor. Record errors, prefixes and chosen IDs.",
+      "expected": "After the tiny pass, run all 24 real layers on the three anchors. Bound uncached scratch separately. Inject the four faults from 016 one at a time and save the first discrepancy in operator order. Exclude fault controls from release builds.",
+      "actual": "Windows CPU completed 24 uncached layers, 53 saved intermediate comparisons and all 151936 logits on each of four teacher-forced rows. Maximum raw error 0.009028912, worst relative L2 0.00062137 and minimum cosine 0.999999816454. IDs 271, 13, 3555 and 9707 matched the independently pinned ranking, including the near tie. All scores repeated. Independent review cleared lifetimes and the 68392256-byte scratch estimate. Rechecked after adding cached suffix attention and intermediate score suppression.",
+      "units": "pass/fail",
+      "negative_control": "Missing bias, reversed RoPE, future key and wrong group first differed in b0.q[0,0], b0.q_rot[1,0], b0.attention[0,0] and b0.attention[0,64]. Rejected an oversized prefix and an out-of-range embedding row. Moved views retained ownership after the source closed.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "b79f9abd2c96de1a70bce440ac7fea0946a8cca81a0de4bddfd2869a9a8e1eef"
+  },
+  "reproduction": "Prepare the local references, then follow docs/verification/checkpoint.md using the locked tools. Compiler settings and all commands are recorded there.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "025",
+  "supersedes": "024-win11-x64-text-03"
+}

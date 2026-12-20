@@ -1,0 +1,19 @@
+Start  7: tiny-forward
+
+7: Test command: "<repo>/build/windows-llvm/tiny-forward.exe"
+7: Working Directory: <repo>/build/windows-llvm
+7: Test timeout computed to be: 10000000
+7: identity prefix=1 max_abs=0 relative_l2=0 cosine=1.0000000000 margin=31.99999619 token=5
+7: tie prefix=1 max_abs=0 relative_l2=0 cosine=1.0000000000 margin=0.00000000 token=4
+7: masked prefix=1 max_abs=0 relative_l2=0 cosine=1.0000000000 margin=0.00000000 token=4
+7: asymmetric prefix=1 max_abs=0 relative_l2=0 cosine=1.0000000000 near-tie reference=62 match margin=0.04431319 token=62
+7: asymmetric prefix=2 max_abs=0 relative_l2=0 cosine=1.0000000000 margin=1.28887761 token=17
+7: asymmetric prefix=3 max_abs=4.7683716e-07 relative_l2=1.8270536e-07 cosine=1.0000000000 margin=1.15318298 token=5
+7: asymmetric prefix=4 max_abs=3.5762787e-07 relative_l2=1.588281e-07 cosine=1.0000000000 margin=1.59175777 token=29
+7: asymmetric prefix=5 max_abs=2.3841858e-07 relative_l2=1.2319925e-07 cosine=1.0000000000 margin=1.51048231 token=17
+7: asymmetric prefix=6 max_abs=3.5762787e-07 relative_l2=1.2711283e-07 cosine=1.0000000000 margin=1.15659988 token=61
+7: first difference b0.q[0,0]
+7: first difference b0.q_rot[1,0]
+7: first difference b0.attention[0,0]
+7: first difference b0.attention[0,8]
+ 7/14 Test  #7: tiny-forward .....................   Passed    0.62 sec

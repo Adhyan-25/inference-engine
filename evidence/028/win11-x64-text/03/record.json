@@ -1,0 +1,71 @@
+{
+  "template": false,
+  "plan": "engine-v3",
+  "task": "028",
+  "route": "cpu-candidate",
+  "profile": "win11-x64-text",
+  "run_id": "028-win11-x64-text-03",
+  "prerequisite_results": [
+    "027-win11-x64-text-04"
+  ],
+  "execution_status": "passed",
+  "support": "planned",
+  "decision": "accepted",
+  "reason": "The Windows x64 CPU matched all 151936 logits exactly with 1, 7, 16, 32 and 17-token chunks on the 17-token raw sequence. A 33-token chat prefix ran as [0,32) and [32,33). Every schedule made one output projection and chose the same ID as recomputation (3555 and 108386). Independent review cleared scratch and position calculations.",
+  "identity": {
+    "revision": "e02fe194b69623902a8c1aabcd300dcf6a0697b4",
+    "archive_digests": [],
+    "compiler_flags": "Release C++20 -O3 -DNDEBUG -fno-fast-math -ffp-contract=off",
+    "dependencies": "LLVM-MinGW 20250613, Clang 20.1.7, pinned CMake 3.25.2 and Ninja 1.11.1.4",
+    "os_arch": "Windows 11 26H2 26300.10253 native x64",
+    "cpu_isa": "x86-64 baseline",
+    "backend": "CPU",
+    "driver_device": null,
+    "topology": null,
+    "features": [],
+    "placement": null,
+    "limits_bytes": 1342177280
+  },
+  "inputs": {
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "file_digests": [
+      "src/runtime/prefill/chunks.hpp sha256:99b1b9bf50c9346a8696cad11eeefc936eb24bacef65e082c41a25befbea53d3",
+      "tests/cache/prefill.cpp sha256:cbeceb52d5e5cfda20f5b7927264216e2c6483dd8383f07b0bb7b916e51d3895",
+      "tests/cache/prefixes.py sha256:b5cf1a7590ccb1b9a00aacb532c65ac6bc0e869b15a4d4aa83a84e434fde06c1",
+      "tests/fixtures/qwen/inputs.json sha256:08564bd3e9b667c33c7611d2eb117214f6edca7e55413aa43bed99d5c7741b83",
+      "tests/fixtures/text/qwen2.5-0.5b.json sha256:d7041e23027f9e7a6aa77d1ac59eeac09632d172dc52f7b57a2d49e07e2401b3",
+      "docs/superpowers/plans/engine-v3/tasks/028.json sha256:528b91585d999db9ffd1ddef3a544fee843331bf49fc79551115b682a395559a"
+    ],
+    "tokenizer": "Pinned ID traces from Tokenizers 0.21.4",
+    "layout_precision": "Contiguous FP16 KV, FP16 weights, FP32 active scores",
+    "workload": "Prefill in bounded chunks",
+    "seeds": [],
+    "calibration_split": [
+      "uneven",
+      "chinese single_user"
+    ],
+    "held_out_split": null
+  },
+  "checks": [
+    {
+      "criterion": "For fixed prefixes, chunks of 1, 7, 16, 32 and the full short prompt agree with recomputation. A 33-token prompt predicts once after chunks of 32 and 1.",
+      "expected": "Process the rendered prompt with absolute offsets. Start with a 32-token chunk and a shorter last chunk. Select scores only for the last row of the final chunk. Keep a one-token fallback for small memory budgets.",
+      "actual": "The Windows x64 CPU matched all 151936 logits exactly with 1, 7, 16, 32 and 17-token chunks on the 17-token raw sequence. A 33-token chat prefix ran as [0,32) and [32,33). Every schedule made one output projection and chose the same ID as recomputation (3555 and 108386). Independent review cleared scratch and position calculations.",
+      "units": "pass/fail",
+      "negative_control": "Reject a mismatched prompt length, projection before the final chunk, a repeated prefill after sampling, a different absolute offset or any raw score mismatch. Borrowed IDs must stay unchanged through prefill.",
+      "status": "passed"
+    }
+  ],
+  "raw_artifacts": [
+    "result.txt"
+  ],
+  "raw_sha256": {
+    "result.txt": "5f3e82372810992d8f000a912ed6a098d57be3064d9232753b1ac1a21a1ebc67"
+  },
+  "reproduction": "Run the real cache suite in docs/verification/runtime.md after preparing the pinned checkpoint. Filter ctest --test-dir build/runtime -V -R prefill.",
+  "unknowns": [
+    "No release archive, GPU test, placement, performance or quality claim. Deterministic controls need no random seed.",
+    "Null model, tokenizer or precision fields indicate they are outside this task's check."
+  ],
+  "next": "029"
+}
