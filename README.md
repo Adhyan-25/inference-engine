@@ -8,6 +8,12 @@ generate local text with Qwen2.5-0.5B-Instruct on CPU. The
 against a separate offline reference. The lightweight two-block diagnostic
 predicts token **5** from input **3** without a model download.
 
+<p align="center">
+  <img src="docs/media/demo.gif" width="880" alt="The synthetic CPU diagnostic takes token 3 and selects token 5 with the higher score.">
+</p>
+
+[Recorded CPU diagnostic](evidence/023/win11-x64-tiny/04/result.txt) using the tiny test model.
+
 ## Run the CPU model
 
 Prepare the [five pinned files](tools/assets/README.md) and the text build
